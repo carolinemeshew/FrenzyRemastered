@@ -46,5 +46,5 @@ maze MAZE(.clk(CLOCK_50), .rst(KEY[0]), .new_room(new_room), .read_row(read_row)
 
 maze_renderer RENDERER(.pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active),
 							  .cell_data(cell_data), .read_row(read_row), .read_col(read_col), 
-							  .VGA_R(VGA_R),.VGA_G(VGA_G), .VGA_B(VGA_B))
+							  .VGA_R(VGA_R),.VGA_G(VGA_G), .VGA_B(VGA_B));
 endmodule

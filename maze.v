@@ -1,4 +1,3 @@
-
 module maze(input clk, input rst, input new_room, input [4:0] read_row, input [4:0] read_col, output wire [1:0] cell_data, output wire generation_complete);
 // Additional Features: Extended room progression, destructible wall updates
 
@@ -15,8 +14,8 @@ reg [4:0] potential_row;
 reg [4:0] potential_col;
 reg [4:0] exit_row;
 reg [4:0] exit_col;
-reg [2:0] state;
-reg [2:0] next_state;
+reg [3:0] state;
+reg [3:0] next_state;
 reg [15:0] lfsr;
 reg path_found;
 reg [9:0] path_stack [0:639];
@@ -36,15 +35,15 @@ parameter EMPTY = 2'b00,
           PLAYER_SPAWN = 2'b11;
 			 
 // Maze generation states
-parameter IDLE = 3'b000,
-          CLEAR_GRID = 3'b001,
-          CREATE_BORDER = 3'b010,
-          RESERVE_LOCATIONS = 3'b011,
-          GENERATE_EXIT = 3'b100,
-          MAKE_EXIT = 3'b101,
-          CREATE_PATH = 3'b110,
-          MARK_PATH = 3'b111;
-parameter GENERATE_WALLS = 4'b1000,
+parameter IDLE = 4'b000,
+          CLEAR_GRID = 4'b001,
+          CREATE_BORDER = 4'b010,
+          RESERVE_LOCATIONS = 4'b011,
+          GENERATE_EXIT = 4'b100,
+          MAKE_EXIT = 4'b101,
+          CREATE_PATH = 4'b110,
+          MARK_PATH = 4'b111,
+			 GENERATE_WALLS = 4'b1000,
           DONE = 4'b1001;
 
 always @(*) begin
@@ -281,12 +280,6 @@ always @(posedge clk or negedge rst) begin
                     end
                 end
             end
-            DONE: begin
-                if (new_room)
-						  next_state = CLEAR_GRID;
-					 else
-						  next_state = DONE;
-								end
         endcase
     end
 end

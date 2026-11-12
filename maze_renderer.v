@@ -60,7 +60,7 @@ always @(*) begin
 		b = 8'd0;
 	end
 	else begin
-		case (cell_data):
+		case (cell_data)
 			EMPTY: begin
 				r = 8'd0;
 				g = 8'd0;
