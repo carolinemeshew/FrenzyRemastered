@@ -54,15 +54,13 @@ always @(*) begin
 end
 
 always @(*) begin
+	pixel_x = h_count;
+	pixel_y = v_count;
 	if (h_count < 640 && v_count < 480) begin // inside of screen area
 		display_active = 1'b1;
-		pixel_x = h_count;
-		pixel_y = v_count;
 	end
 	else begin // outside of screen area
 		display_active = 1'b0;
-		pixel_x = 10'd0;
-		pixel_y = 10'd0;
 	end
 end
 
