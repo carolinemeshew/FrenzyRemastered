@@ -2,30 +2,37 @@ module maze_renderer(
 input [9:0] pixel_x, 
 input [9:0] pixel_y, 
 input display_active, 
-input [1:0] cell_data, 
+input [2:0] cell_data, 
 output wire [4:0] read_row, 
 output wire [4:0] read_col, 
 output wire [7:0] VGA_R, 
 output wire [7:0] VGA_G, 
-output wire [7:0] VGA_B);
+output wire [7:0] VGA_B
+);
 // Draws maze, player, robots, and lasers
 // Additional Features: Explosive death animations, special wall graphics
 
 // Maze Portion
 parameter MAZE_COLS = 6'd32,
 			 MAZE_ROWS = 6'd20,
-			 CELL_SIZE = 5'd16,
-			 MAZE_START_X = 7'd64,
+			 CELL_W = 5'd18,
+			 CELL_H = 5'd16,
+			 WALL_THICKNESS = 3'd5,
+			 MAZE_START_X = 7'd32,
 			 MAZE_START_Y = 7'd40,
-			 MAZE_W = 10'd512,
+			 MAZE_W = 10'd576,
 			 MAZE_H = 10'd320;
-parameter EMPTY = 2'b00,
-			 WALL = 2'b01,
-			 EXIT = 2'b10,
-			 PLAYER_SPAWN = 2'b11;
+parameter EMPTY = 3'b000,
+          WALL_H = 3'b001,
+          WALL_V = 3'b010,
+          EXIT = 3'b011,
+          PLAYER_SPAWN = 3'b100,
+          WALL_CROSS = 3'b101;
 			 
 reg [4:0] maze_row;
 reg [4:0] maze_col;
+reg [4:0] local_x;
+reg [3:0] local_y;
 reg in_maze_pixel;
 reg [7:0] r;
 reg [7:0] g;
@@ -41,13 +48,17 @@ end
 
 always @(*) begin
 	if (in_maze_pixel) begin
-		maze_col = (pixel_x - MAZE_START_X) / CELL_SIZE;
-		maze_row = (pixel_y - MAZE_START_Y) / CELL_SIZE;
-	end
-	else begin
-		maze_col = 5'd0;
-		maze_row = 5'd0;
-	end
+      maze_col = (pixel_x - MAZE_START_X) / CELL_W;
+      maze_row = (pixel_y - MAZE_START_Y) / CELL_H;
+      local_x = (pixel_x - MAZE_START_X) % CELL_W;
+      local_y = (pixel_y - MAZE_START_Y) % CELL_H;
+    end
+    else begin
+        maze_col = 5'd0;
+        maze_row = 5'd0;
+        local_x = 5'd0;
+        local_y = 4'd0;
+    end
 end
 
 assign read_row = maze_row;
@@ -66,10 +77,42 @@ always @(*) begin
 				g = 8'd0;
 				b = 8'd0;
 			end
-			WALL: begin // Base game: Solid Walls
-				r = 8'd255;
-				g = 8'd0;
-				b = 8'd255;
+			WALL_H: begin // Base game: Solid Walls
+				if (local_y >= (CELL_H - WALL_THICKNESS) / 2 && local_y < ((CELL_H - WALL_THICKNESS) / 2) + WALL_THICKNESS) begin
+					  r = 8'd255;
+					  g = 8'd0;
+					  b = 8'd255;
+            end
+			   else begin
+					  r = 8'd0;
+					  g = 8'd0;
+					  b = 8'd0;
+				end
+			 end
+			WALL_V: begin // Base game: Solid Walls
+				 if (local_x >= (CELL_W - WALL_THICKNESS) / 2 && local_x < ((CELL_W - WALL_THICKNESS) / 2) + WALL_THICKNESS) begin
+					  r = 8'd255;
+					  g = 8'd0;
+					  b = 8'd255;
+				 end
+				 else begin
+					  r = 8'd0;
+					  g = 8'd0;
+					  b = 8'd0;
+				 end
+			end
+			WALL_CROSS: begin // Base game: Solid Walls
+				 if ((local_y >= (CELL_H - WALL_THICKNESS) / 2 && local_y < ((CELL_H - WALL_THICKNESS) / 2) + WALL_THICKNESS) ||
+					  (local_x >= (CELL_W - WALL_THICKNESS) / 2 && local_x < ((CELL_W - WALL_THICKNESS) / 2) + WALL_THICKNESS)) begin
+					  r = 8'd255;
+					  g = 8'd0;
+					  b = 8'd255;
+				 end
+				 else begin
+					  r = 8'd0;
+					  g = 8'd0;
+					  b = 8'd0;
+				 end
 			end
 			EXIT: begin
 				r = 8'd0;

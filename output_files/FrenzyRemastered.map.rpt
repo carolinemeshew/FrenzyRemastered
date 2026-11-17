@@ -1,6 +1,6 @@
 Analysis & Synthesis report for FrenzyRemastered
-Thu Nov 12 13:40:46 2026
-Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+Mon Nov 16 23:42:35 2026
+Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
 ---------------------
@@ -20,26 +20,28 @@ Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
  12. Inverted Register Statistics
  13. Registers Added for RAM Pass-Through Logic
  14. Multiplexer Restructuring Statistics (Restructuring Performed)
- 15. Source assignments for maze:MAZE|altsyncram:maze_memory_rtl_0|altsyncram_q5n1:auto_generated
- 16. Source assignments for maze:MAZE|altsyncram:path_memory_rtl_0|altsyncram_o5n1:auto_generated
- 17. Parameter Settings for User Entity Instance: maze:MAZE
- 18. Parameter Settings for User Entity Instance: maze_renderer:RENDERER
- 19. Parameter Settings for Inferred Entity Instance: maze:MAZE|altsyncram:maze_memory_rtl_0
- 20. Parameter Settings for Inferred Entity Instance: maze:MAZE|altsyncram:path_memory_rtl_0
- 21. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod0
- 22. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod1
- 23. altsyncram Parameter Settings by Entity Instance
- 24. Port Connectivity Checks: "maze:MAZE"
- 25. Post-Synthesis Netlist Statistics for Top Partition
- 26. Elapsed Time Per Partition
- 27. Analysis & Synthesis Messages
+ 15. Source assignments for maze:MAZE|altsyncram:path_memory_rtl_0|altsyncram_o5n1:auto_generated
+ 16. Parameter Settings for User Entity Instance: maze:MAZE
+ 17. Parameter Settings for User Entity Instance: maze_renderer:RENDERER
+ 18. Parameter Settings for Inferred Entity Instance: maze:MAZE|altsyncram:path_memory_rtl_0
+ 19. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod1
+ 20. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod0
+ 21. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Div0
+ 22. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Mod0
+ 23. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod3
+ 24. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod2
+ 25. altsyncram Parameter Settings by Entity Instance
+ 26. Port Connectivity Checks: "maze:MAZE"
+ 27. Post-Synthesis Netlist Statistics for Top Partition
+ 28. Elapsed Time Per Partition
+ 29. Analysis & Synthesis Messages
 
 
 
 ----------------
 ; Legal Notice ;
 ----------------
-Copyright (C) 2024  Intel Corporation. All rights reserved.
+Copyright (C) 2023  Intel Corporation. All rights reserved.
 Your use of Intel Corporation's design tools, logic functions 
 and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
@@ -59,16 +61,16 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Thu Nov 12 13:40:46 2026          ;
-; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
+; Analysis & Synthesis Status     ; Successful - Mon Nov 16 23:42:34 2026          ;
+; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
 ; Revision Name                   ; FrenzyRemastered                               ;
 ; Top-level Entity Name           ; FrenzyRemastered                               ;
 ; Family                          ; Cyclone V                                      ;
 ; Logic utilization (in ALMs)     ; N/A                                            ;
-; Total registers                 ; 8470                                           ;
+; Total registers                 ; 8456                                           ;
 ; Total pins                      ; 44                                             ;
 ; Total virtual pins              ; 0                                              ;
-; Total block memory bits         ; 1,920                                          ;
+; Total block memory bits         ; 640                                            ;
 ; Total DSP Blocks                ; 0                                              ;
 ; Total HSSI RX PCSs              ; 0                                              ;
 ; Total HSSI PMA RX Deserializers ; 0                                              ;
@@ -171,52 +173,54 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 28          ;
+; Number detected on machine ; 24          ;
 ; Maximum allowed            ; 16          ;
 ;                            ;             ;
-; Average used               ; 1.01        ;
+; Average used               ; 1.20        ;
 ; Maximum used               ; 16          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   0.1%      ;
-;     Processor 3            ;   0.1%      ;
-;     Processor 4            ;   0.1%      ;
-;     Processor 5            ;   0.1%      ;
-;     Processor 6            ;   0.1%      ;
-;     Processor 7            ;   0.0%      ;
-;     Processor 8            ;   0.0%      ;
-;     Processors 9-16        ;   0.0%      ;
+;     Processor 2            ;   9.0%      ;
+;     Processor 3            ;   7.6%      ;
+;     Processor 4            ;   3.3%      ;
+;     Processors 5-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                                          ;
-+----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------+---------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                      ; Library ;
-+----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------+---------+
-; FrenzyRemastered.v               ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v         ;         ;
-; vga_controller.v                 ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/vga_controller.v           ;         ;
-; maze.v                           ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v                     ;         ;
-; maze_renderer.v                  ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze_renderer.v            ;         ;
-; altsyncram.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf          ;         ;
-; stratix_ram_block.inc            ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/stratix_ram_block.inc   ;         ;
-; lpm_mux.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_mux.inc             ;         ;
-; lpm_decode.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_decode.inc          ;         ;
-; aglobal231.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/aglobal231.inc          ;         ;
-; a_rdenreg.inc                    ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/a_rdenreg.inc           ;         ;
-; altrom.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altrom.inc              ;         ;
-; altram.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altram.inc              ;         ;
-; altdpram.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altdpram.inc            ;         ;
-; db/altsyncram_q5n1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/altsyncram_q5n1.tdf     ;         ;
-; db/altsyncram_o5n1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/altsyncram_o5n1.tdf     ;         ;
-; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_divide.tdf          ;         ;
-; abs_divider.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/abs_divider.inc         ;         ;
-; sign_div_unsign.inc              ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/sign_div_unsign.inc     ;         ;
-; db/lpm_divide_62m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/lpm_divide_62m.tdf      ;         ;
-; db/sign_div_unsign_9kh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/sign_div_unsign_9kh.tdf ;         ;
-; db/alt_u_div_ose.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/alt_u_div_ose.tdf       ;         ;
-+----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------+---------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                           ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                       ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------+---------+
+; FrenzyRemastered.v               ; yes             ; User Verilog HDL File        ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v         ;         ;
+; vga_controller.v                 ; yes             ; User Verilog HDL File        ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/vga_controller.v           ;         ;
+; maze.v                           ; yes             ; User Verilog HDL File        ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v                     ;         ;
+; maze_renderer.v                  ; yes             ; User Verilog HDL File        ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v            ;         ;
+; altsyncram.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf                           ;         ;
+; stratix_ram_block.inc            ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/stratix_ram_block.inc                    ;         ;
+; lpm_mux.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_mux.inc                              ;         ;
+; lpm_decode.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_decode.inc                           ;         ;
+; aglobal231.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/aglobal231.inc                           ;         ;
+; a_rdenreg.inc                    ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/a_rdenreg.inc                            ;         ;
+; altrom.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altrom.inc                               ;         ;
+; altram.inc                       ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altram.inc                               ;         ;
+; altdpram.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altdpram.inc                             ;         ;
+; db/altsyncram_o5n1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/altsyncram_o5n1.tdf     ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_divide.tdf                           ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/abs_divider.inc                          ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/sign_div_unsign.inc                      ;         ;
+; db/lpm_divide_62m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/lpm_divide_62m.tdf      ;         ;
+; db/sign_div_unsign_9kh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/sign_div_unsign_9kh.tdf ;         ;
+; db/alt_u_div_ose.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/alt_u_div_ose.tdf       ;         ;
+; db/lpm_divide_52m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/lpm_divide_52m.tdf      ;         ;
+; db/sign_div_unsign_8kh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/sign_div_unsign_8kh.tdf ;         ;
+; db/alt_u_div_mse.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/alt_u_div_mse.tdf       ;         ;
+; db/lpm_divide_fbm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/lpm_divide_fbm.tdf      ;         ;
+; db/sign_div_unsign_llh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/sign_div_unsign_llh.tdf ;         ;
+; db/alt_u_div_gve.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/alt_u_div_gve.tdf       ;         ;
+; db/lpm_divide_i3m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/lpm_divide_i3m.tdf      ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------+---------+
 
 
 +--------------------------------------------------------------+
@@ -224,52 +228,66 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 7675           ;
+; Estimate of Logic utilization (ALMs needed) ; 14123          ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 7413           ;
-;     -- 7 input functions                    ; 689            ;
-;     -- 6 input functions                    ; 4229           ;
-;     -- 5 input functions                    ; 1725           ;
-;     -- 4 input functions                    ; 142            ;
-;     -- <=3 input functions                  ; 628            ;
+; Combinational ALUT usage for logic          ; 16010          ;
+;     -- 7 input functions                    ; 625            ;
+;     -- 6 input functions                    ; 5218           ;
+;     -- 5 input functions                    ; 4500           ;
+;     -- 4 input functions                    ; 5280           ;
+;     -- <=3 input functions                  ; 387            ;
 ;                                             ;                ;
-; Dedicated logic registers                   ; 8470           ;
+; Dedicated logic registers                   ; 8456           ;
 ;                                             ;                ;
 ; I/O pins                                    ; 44             ;
 ; Total MLAB memory bits                      ; 0              ;
-; Total block memory bits                     ; 1920           ;
+; Total block memory bits                     ; 640            ;
 ;                                             ;                ;
 ; Total DSP Blocks                            ; 0              ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 8453           ;
-; Total fan-out                               ; 66093          ;
-; Average fan-out                             ; 4.14           ;
+; Maximum fan-out                             ; 8437           ;
+; Total fan-out                               ; 118557         ;
+; Average fan-out                             ; 4.83           ;
 +---------------------------------------------+----------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                   ;
-+-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
-; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                         ; Entity Name         ; Library Name ;
-+-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
-; |FrenzyRemastered                         ; 7413 (1)            ; 8470 (2)                  ; 1920              ; 0          ; 44   ; 0            ; |FrenzyRemastered                                                                                                           ; FrenzyRemastered    ; work         ;
-;    |maze:MAZE|                            ; 7366 (7354)         ; 8447 (8447)               ; 1920              ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE                                                                                                 ; maze                ; work         ;
-;       |altsyncram:maze_memory_rtl_0|      ; 0 (0)               ; 0 (0)                     ; 1280              ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|altsyncram:maze_memory_rtl_0                                                                    ; altsyncram          ; work         ;
-;          |altsyncram_q5n1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 1280              ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|altsyncram:maze_memory_rtl_0|altsyncram_q5n1:auto_generated                                     ; altsyncram_q5n1     ; work         ;
-;       |altsyncram:path_memory_rtl_0|      ; 0 (0)               ; 0 (0)                     ; 640               ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|altsyncram:path_memory_rtl_0                                                                    ; altsyncram          ; work         ;
-;          |altsyncram_o5n1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 640               ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|altsyncram:path_memory_rtl_0|altsyncram_o5n1:auto_generated                                     ; altsyncram_o5n1     ; work         ;
-;       |lpm_divide:Mod0|                   ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
-;          |lpm_divide_62m:auto_generated|  ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_62m:auto_generated                                                   ; lpm_divide_62m      ; work         ;
-;             |sign_div_unsign_9kh:divider| ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider                       ; sign_div_unsign_9kh ; work         ;
-;                |alt_u_div_ose:divider|    ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_ose:divider ; alt_u_div_ose       ; work         ;
-;       |lpm_divide:Mod1|                   ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1                                                                                 ; lpm_divide          ; work         ;
-;          |lpm_divide_62m:auto_generated|  ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1|lpm_divide_62m:auto_generated                                                   ; lpm_divide_62m      ; work         ;
-;             |sign_div_unsign_9kh:divider| ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider                       ; sign_div_unsign_9kh ; work         ;
-;                |alt_u_div_ose:divider|    ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_ose:divider ; alt_u_div_ose       ; work         ;
-;    |maze_renderer:RENDERER|               ; 17 (17)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER                                                                                    ; maze_renderer       ; work         ;
-;    |vga_controller:VGA|                   ; 29 (29)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|vga_controller:VGA                                                                                        ; vga_controller      ; work         ;
-+-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                      ; Entity Name         ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |FrenzyRemastered                         ; 16010 (1)           ; 8456 (2)                  ; 640               ; 0          ; 44   ; 0            ; |FrenzyRemastered                                                                                                                        ; FrenzyRemastered    ; work         ;
+;    |maze:MAZE|                            ; 15813 (15777)       ; 8433 (8433)               ; 640               ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE                                                                                                              ; maze                ; work         ;
+;       |altsyncram:path_memory_rtl_0|      ; 0 (0)               ; 0 (0)                     ; 640               ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|altsyncram:path_memory_rtl_0                                                                                 ; altsyncram          ; work         ;
+;          |altsyncram_o5n1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 640               ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|altsyncram:path_memory_rtl_0|altsyncram_o5n1:auto_generated                                                  ; altsyncram_o5n1     ; work         ;
+;       |lpm_divide:Mod0|                   ; 16 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0                                                                                              ; lpm_divide          ; work         ;
+;          |lpm_divide_52m:auto_generated|  ; 16 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated                                                                ; lpm_divide_52m      ; work         ;
+;             |sign_div_unsign_8kh:divider| ; 16 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated|sign_div_unsign_8kh:divider                                    ; sign_div_unsign_8kh ; work         ;
+;                |alt_u_div_mse:divider|    ; 16 (16)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_mse:divider              ; alt_u_div_mse       ; work         ;
+;       |lpm_divide:Mod1|                   ; 8 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1                                                                                              ; lpm_divide          ; work         ;
+;          |lpm_divide_62m:auto_generated|  ; 8 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1|lpm_divide_62m:auto_generated                                                                ; lpm_divide_62m      ; work         ;
+;             |sign_div_unsign_9kh:divider| ; 8 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider                                    ; sign_div_unsign_9kh ; work         ;
+;                |alt_u_div_ose:divider|    ; 8 (8)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_ose:divider              ; alt_u_div_ose       ; work         ;
+;       |lpm_divide:Mod2|                   ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod2                                                                                              ; lpm_divide          ; work         ;
+;          |lpm_divide_62m:auto_generated|  ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod2|lpm_divide_62m:auto_generated                                                                ; lpm_divide_62m      ; work         ;
+;             |sign_div_unsign_9kh:divider| ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod2|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider                                    ; sign_div_unsign_9kh ; work         ;
+;                |alt_u_div_ose:divider|    ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod2|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_ose:divider              ; alt_u_div_ose       ; work         ;
+;       |lpm_divide:Mod3|                   ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod3                                                                                              ; lpm_divide          ; work         ;
+;          |lpm_divide_62m:auto_generated|  ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod3|lpm_divide_62m:auto_generated                                                                ; lpm_divide_62m      ; work         ;
+;             |sign_div_unsign_9kh:divider| ; 6 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod3|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider                                    ; sign_div_unsign_9kh ; work         ;
+;                |alt_u_div_ose:divider|    ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod3|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_ose:divider              ; alt_u_div_ose       ; work         ;
+;    |maze_renderer:RENDERER|               ; 166 (22)            ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER                                                                                                 ; maze_renderer       ; work         ;
+;       |lpm_divide:Div0|                   ; 72 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div0                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_fbm:auto_generated|  ; 72 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div0|lpm_divide_fbm:auto_generated                                                   ; lpm_divide_fbm      ; work         ;
+;             |sign_div_unsign_llh:divider| ; 72 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div0|lpm_divide_fbm:auto_generated|sign_div_unsign_llh:divider                       ; sign_div_unsign_llh ; work         ;
+;                |alt_u_div_gve:divider|    ; 72 (72)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div0|lpm_divide_fbm:auto_generated|sign_div_unsign_llh:divider|alt_u_div_gve:divider ; alt_u_div_gve       ; work         ;
+;       |lpm_divide:Mod0|                   ; 72 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_i3m:auto_generated|  ; 72 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_i3m:auto_generated                                                   ; lpm_divide_i3m      ; work         ;
+;             |sign_div_unsign_llh:divider| ; 72 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider                       ; sign_div_unsign_llh ; work         ;
+;                |alt_u_div_gve:divider|    ; 72 (72)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_i3m:auto_generated|sign_div_unsign_llh:divider|alt_u_div_gve:divider ; alt_u_div_gve       ; work         ;
+;    |vga_controller:VGA|                   ; 30 (30)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|vga_controller:VGA                                                                                                     ; vga_controller      ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
@@ -278,28 +296,28 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
 ; Name                                                                             ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF  ;
 +----------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
-; maze:MAZE|altsyncram:maze_memory_rtl_0|altsyncram_q5n1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 640          ; 2            ; 640          ; 2            ; 1280 ; None ;
 ; maze:MAZE|altsyncram:path_memory_rtl_0|altsyncram_o5n1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 640          ; 1            ; 640          ; 1            ; 640  ; None ;
 +----------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
 
 
 Encoding Type:  One-Hot
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; State Machine - |FrenzyRemastered|maze:MAZE|state                                                                                                                                                                         ;
-+-------------------------+------------+----------------------+-----------------+-------------------+-----------------+---------------------+-------------------------+---------------------+------------------+------------+
-; Name                    ; state.DONE ; state.GENERATE_WALLS ; state.MARK_PATH ; state.CREATE_PATH ; state.MAKE_EXIT ; state.GENERATE_EXIT ; state.RESERVE_LOCATIONS ; state.CREATE_BORDER ; state.CLEAR_GRID ; state.IDLE ;
-+-------------------------+------------+----------------------+-----------------+-------------------+-----------------+---------------------+-------------------------+---------------------+------------------+------------+
-; state.IDLE              ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                   ; 0                ; 0          ;
-; state.CLEAR_GRID        ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                   ; 1                ; 1          ;
-; state.CREATE_BORDER     ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 1                   ; 0                ; 1          ;
-; state.RESERVE_LOCATIONS ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 1                       ; 0                   ; 0                ; 1          ;
-; state.GENERATE_EXIT     ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 1                   ; 0                       ; 0                   ; 0                ; 1          ;
-; state.MAKE_EXIT         ; 0          ; 0                    ; 0               ; 0                 ; 1               ; 0                   ; 0                       ; 0                   ; 0                ; 1          ;
-; state.CREATE_PATH       ; 0          ; 0                    ; 0               ; 1                 ; 0               ; 0                   ; 0                       ; 0                   ; 0                ; 1          ;
-; state.MARK_PATH         ; 0          ; 0                    ; 1               ; 0                 ; 0               ; 0                   ; 0                       ; 0                   ; 0                ; 1          ;
-; state.GENERATE_WALLS    ; 0          ; 1                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                   ; 0                ; 1          ;
-; state.DONE              ; 1          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                   ; 0                ; 1          ;
-+-------------------------+------------+----------------------+-----------------+-------------------+-----------------+---------------------+-------------------------+---------------------+------------------+------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |FrenzyRemastered|maze:MAZE|state                                                                                                                                                                                              ;
++-------------------------+------------+----------------------+-----------------+-------------------+-----------------+---------------------+-------------------------+--------------------+---------------------+------------------+------------+
+; Name                    ; state.DONE ; state.GENERATE_WALLS ; state.MARK_PATH ; state.CREATE_PATH ; state.MAKE_EXIT ; state.GENERATE_EXIT ; state.RESERVE_LOCATIONS ; state.SELECT_SPAWN ; state.CREATE_BORDER ; state.CLEAR_GRID ; state.IDLE ;
++-------------------------+------------+----------------------+-----------------+-------------------+-----------------+---------------------+-------------------------+--------------------+---------------------+------------------+------------+
+; state.IDLE              ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                  ; 0                   ; 0                ; 0          ;
+; state.CLEAR_GRID        ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                  ; 0                   ; 1                ; 1          ;
+; state.CREATE_BORDER     ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                  ; 1                   ; 0                ; 1          ;
+; state.SELECT_SPAWN      ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 1                  ; 0                   ; 0                ; 1          ;
+; state.RESERVE_LOCATIONS ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 1                       ; 0                  ; 0                   ; 0                ; 1          ;
+; state.GENERATE_EXIT     ; 0          ; 0                    ; 0               ; 0                 ; 0               ; 1                   ; 0                       ; 0                  ; 0                   ; 0                ; 1          ;
+; state.MAKE_EXIT         ; 0          ; 0                    ; 0               ; 0                 ; 1               ; 0                   ; 0                       ; 0                  ; 0                   ; 0                ; 1          ;
+; state.CREATE_PATH       ; 0          ; 0                    ; 0               ; 1                 ; 0               ; 0                   ; 0                       ; 0                  ; 0                   ; 0                ; 1          ;
+; state.MARK_PATH         ; 0          ; 0                    ; 1               ; 0                 ; 0               ; 0                   ; 0                       ; 0                  ; 0                   ; 0                ; 1          ;
+; state.GENERATE_WALLS    ; 0          ; 1                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                  ; 0                   ; 0                ; 1          ;
+; state.DONE              ; 1          ; 0                    ; 0               ; 0                 ; 0               ; 0                   ; 0                       ; 0                  ; 0                   ; 0                ; 1          ;
++-------------------------+------------+----------------------+-----------------+-------------------+-----------------+---------------------+-------------------------+--------------------+---------------------+------------------+------------+
 
 
 +------------------------------------------------------------+
@@ -307,11 +325,12 @@ Encoding Type:  One-Hot
 +---------------------------------------+--------------------+
 ; Register name                         ; Reason for Removal ;
 +---------------------------------------+--------------------+
+; maze:MAZE|exit_side[0]                ; Lost fanout        ;
 ; maze:MAZE|state~4                     ; Lost fanout        ;
 ; maze:MAZE|state~5                     ; Lost fanout        ;
 ; maze:MAZE|state~6                     ; Lost fanout        ;
 ; maze:MAZE|state~7                     ; Lost fanout        ;
-; Total Number of Removed Registers = 4 ;                    ;
+; Total Number of Removed Registers = 5 ;                    ;
 +---------------------------------------+--------------------+
 
 
@@ -320,12 +339,12 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 8470  ;
-; Number of registers using Synchronous Clear  ; 32    ;
-; Number of registers using Synchronous Load   ; 9     ;
-; Number of registers using Asynchronous Clear ; 122   ;
+; Total registers                              ; 8456  ;
+; Number of registers using Synchronous Clear  ; 30    ;
+; Number of registers using Synchronous Load   ; 6410  ;
+; Number of registers using Asynchronous Clear ; 123   ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 7716  ;
+; Number of registers using Clock Enable       ; 8371  ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
@@ -335,8 +354,8 @@ Encoding Type:  One-Hot
 +----------------------------------------+---------+
 ; Inverted Register                      ; Fan out ;
 +----------------------------------------+---------+
-; maze:MAZE|lfsr[6]                      ; 6       ;
-; maze:MAZE|lfsr[2]                      ; 9       ;
+; maze:MAZE|lfsr[2]                      ; 12      ;
+; maze:MAZE|lfsr[6]                      ; 8       ;
 ; Total number of inverted registers = 2 ;         ;
 +----------------------------------------+---------+
 
@@ -346,29 +365,6 @@ Encoding Type:  One-Hot
 +----------------------------------------+-----------------------------+
 ; Register Name                          ; RAM Name                    ;
 +----------------------------------------+-----------------------------+
-; maze:MAZE|maze_memory_rtl_0_bypass[0]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[1]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[2]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[3]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[4]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[5]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[6]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[7]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[8]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[9]  ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[10] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[11] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[12] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[13] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[14] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[15] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[16] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[17] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[18] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[19] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[20] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[21] ; maze:MAZE|maze_memory_rtl_0 ;
-; maze:MAZE|maze_memory_rtl_0_bypass[22] ; maze:MAZE|maze_memory_rtl_0 ;
 ; maze:MAZE|path_memory_rtl_0_bypass[0]  ; maze:MAZE|path_memory_rtl_0 ;
 ; maze:MAZE|path_memory_rtl_0_bypass[1]  ; maze:MAZE|path_memory_rtl_0 ;
 ; maze:MAZE|path_memory_rtl_0_bypass[2]  ; maze:MAZE|path_memory_rtl_0 ;
@@ -399,27 +395,22 @@ Encoding Type:  One-Hot
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------+
+; 5:1                ; 10 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |FrenzyRemastered|maze:MAZE|mark_index[0] ;
+; 5:1                ; 10 bits   ; 30 LEs        ; 20 LEs               ; 10 LEs                 ; Yes        ; |FrenzyRemastered|maze:MAZE|path_col[4]   ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|stack_pointer ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux14         ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux16         ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux37         ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux41         ;
+; 5:1                ; 10 bits   ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|next_col[1]   ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Selector1950  ;
+; 6:1                ; 5 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; No         ; |FrenzyRemastered|maze:MAZE|Selector1953  ;
+; 640:1              ; 2 bits    ; 852 LEs       ; 852 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux55         ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Selector1294  ;
+; 640:1              ; 2 bits    ; 852 LEs       ; 852 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux57         ;
 ; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |FrenzyRemastered|maze:MAZE|exit_row[1]   ;
-; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |FrenzyRemastered|maze:MAZE|exit_col[0]   ;
-; 5:1                ; 10 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |FrenzyRemastered|maze:MAZE|mark_index[3] ;
-; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |FrenzyRemastered|maze:MAZE|path_row[1]   ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|maze_memory   ;
-; 3:1                ; 17 bits   ; 34 LEs        ; 34 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|stack_pointer ;
-; 5:1                ; 10 bits   ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|next_col[4]   ;
-; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Selector7     ;
-; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Selector694   ;
-; 6:1                ; 5 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; No         ; |FrenzyRemastered|maze:MAZE|Selector698   ;
-; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Selector38    ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |FrenzyRemastered|maze:MAZE|exit_col[4]   ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------+
-
-
-+----------------------------------------------------------------------------------------------+
-; Source assignments for maze:MAZE|altsyncram:maze_memory_rtl_0|altsyncram_q5n1:auto_generated ;
-+---------------------------------+--------------------+------+--------------------------------+
-; Assignment                      ; Value              ; From ; To                             ;
-+---------------------------------+--------------------+------+--------------------------------+
-; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                              ;
-+---------------------------------+--------------------+------+--------------------------------+
 
 
 +----------------------------------------------------------------------------------------------+
@@ -436,22 +427,23 @@ Encoding Type:  One-Hot
 +-------------------+-------+----------------------------+
 ; Parameter Name    ; Value ; Type                       ;
 +-------------------+-------+----------------------------+
-; SPAWN_ROW         ; 01010 ; Unsigned Binary            ;
-; SPAWN_COL         ; 00010 ; Unsigned Binary            ;
-; EMPTY             ; 00    ; Unsigned Binary            ;
-; WALL              ; 01    ; Unsigned Binary            ;
-; EXIT              ; 10    ; Unsigned Binary            ;
-; PLAYER_SPAWN      ; 11    ; Unsigned Binary            ;
+; EMPTY             ; 000   ; Unsigned Binary            ;
+; WALL_H            ; 001   ; Unsigned Binary            ;
+; WALL_V            ; 010   ; Unsigned Binary            ;
+; EXIT              ; 011   ; Unsigned Binary            ;
+; PLAYER_SPAWN      ; 100   ; Unsigned Binary            ;
+; WALL_CROSS        ; 101   ; Unsigned Binary            ;
 ; IDLE              ; 0000  ; Unsigned Binary            ;
 ; CLEAR_GRID        ; 0001  ; Unsigned Binary            ;
 ; CREATE_BORDER     ; 0010  ; Unsigned Binary            ;
-; RESERVE_LOCATIONS ; 0011  ; Unsigned Binary            ;
-; GENERATE_EXIT     ; 0100  ; Unsigned Binary            ;
-; MAKE_EXIT         ; 0101  ; Unsigned Binary            ;
-; CREATE_PATH       ; 0110  ; Unsigned Binary            ;
-; MARK_PATH         ; 0111  ; Unsigned Binary            ;
-; GENERATE_WALLS    ; 1000  ; Unsigned Binary            ;
-; DONE              ; 1001  ; Unsigned Binary            ;
+; SELECT_SPAWN      ; 0011  ; Unsigned Binary            ;
+; RESERVE_LOCATIONS ; 0100  ; Unsigned Binary            ;
+; GENERATE_EXIT     ; 0101  ; Unsigned Binary            ;
+; MAKE_EXIT         ; 0110  ; Unsigned Binary            ;
+; CREATE_PATH       ; 0111  ; Unsigned Binary            ;
+; MARK_PATH         ; 1000  ; Unsigned Binary            ;
+; GENERATE_WALLS    ; 1001  ; Unsigned Binary            ;
+; DONE              ; 1010  ; Unsigned Binary            ;
 +-------------------+-------+----------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
@@ -463,77 +455,20 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+------------+---------------------------------------+
 ; MAZE_COLS      ; 100000     ; Unsigned Binary                       ;
 ; MAZE_ROWS      ; 010100     ; Unsigned Binary                       ;
-; CELL_SIZE      ; 10000      ; Unsigned Binary                       ;
-; MAZE_START_X   ; 1000000    ; Unsigned Binary                       ;
+; CELL_W         ; 10010      ; Unsigned Binary                       ;
+; CELL_H         ; 10000      ; Unsigned Binary                       ;
+; WALL_THICKNESS ; 101        ; Unsigned Binary                       ;
+; MAZE_START_X   ; 0100000    ; Unsigned Binary                       ;
 ; MAZE_START_Y   ; 0101000    ; Unsigned Binary                       ;
-; MAZE_W         ; 1000000000 ; Unsigned Binary                       ;
+; MAZE_W         ; 1001000000 ; Unsigned Binary                       ;
 ; MAZE_H         ; 0101000000 ; Unsigned Binary                       ;
-; EMPTY          ; 00         ; Unsigned Binary                       ;
-; WALL           ; 01         ; Unsigned Binary                       ;
-; EXIT           ; 10         ; Unsigned Binary                       ;
-; PLAYER_SPAWN   ; 11         ; Unsigned Binary                       ;
+; EMPTY          ; 000        ; Unsigned Binary                       ;
+; WALL_H         ; 001        ; Unsigned Binary                       ;
+; WALL_V         ; 010        ; Unsigned Binary                       ;
+; EXIT           ; 011        ; Unsigned Binary                       ;
+; PLAYER_SPAWN   ; 100        ; Unsigned Binary                       ;
+; WALL_CROSS     ; 101        ; Unsigned Binary                       ;
 +----------------+------------+---------------------------------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
-
-
-+-----------------------------------------------------------------------------------------+
-; Parameter Settings for Inferred Entity Instance: maze:MAZE|altsyncram:maze_memory_rtl_0 ;
-+------------------------------------+----------------------+-----------------------------+
-; Parameter Name                     ; Value                ; Type                        ;
-+------------------------------------+----------------------+-----------------------------+
-; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                     ;
-; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                  ;
-; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                ;
-; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                ;
-; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE              ;
-; WIDTH_BYTEENA                      ; 1                    ; Untyped                     ;
-; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                     ;
-; WIDTH_A                            ; 2                    ; Untyped                     ;
-; WIDTHAD_A                          ; 10                   ; Untyped                     ;
-; NUMWORDS_A                         ; 640                  ; Untyped                     ;
-; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                     ;
-; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                     ;
-; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                     ;
-; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                     ;
-; INDATA_ACLR_A                      ; NONE                 ; Untyped                     ;
-; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                     ;
-; WIDTH_B                            ; 2                    ; Untyped                     ;
-; WIDTHAD_B                          ; 10                   ; Untyped                     ;
-; NUMWORDS_B                         ; 640                  ; Untyped                     ;
-; INDATA_REG_B                       ; CLOCK1               ; Untyped                     ;
-; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                     ;
-; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                     ;
-; ADDRESS_REG_B                      ; CLOCK0               ; Untyped                     ;
-; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                     ;
-; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                     ;
-; INDATA_ACLR_B                      ; NONE                 ; Untyped                     ;
-; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                     ;
-; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                     ;
-; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                     ;
-; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                     ;
-; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                     ;
-; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                     ;
-; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                     ;
-; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                     ;
-; BYTE_SIZE                          ; 8                    ; Untyped                     ;
-; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA             ; Untyped                     ;
-; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                     ;
-; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                     ;
-; INIT_FILE                          ; UNUSED               ; Untyped                     ;
-; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                     ;
-; MAXIMUM_DEPTH                      ; 0                    ; Untyped                     ;
-; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                     ;
-; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                     ;
-; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                     ;
-; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                     ;
-; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                     ;
-; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                     ;
-; ENABLE_ECC                         ; FALSE                ; Untyped                     ;
-; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                     ;
-; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                     ;
-; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                     ;
-; CBXI_PARAMETER                     ; altsyncram_q5n1      ; Untyped                     ;
-+------------------------------------+----------------------+-----------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -599,7 +534,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 
 +----------------------------------------------------------------------------+
-; Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod0 ;
+; Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod1 ;
 +------------------------+----------------+----------------------------------+
 ; Parameter Name         ; Value          ; Type                             ;
 +------------------------+----------------+----------------------------------+
@@ -622,7 +557,99 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 
 +----------------------------------------------------------------------------+
-; Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod1 ;
+; Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod0 ;
++------------------------+----------------+----------------------------------+
+; Parameter Name         ; Value          ; Type                             ;
++------------------------+----------------+----------------------------------+
+; LPM_WIDTHN             ; 5              ; Untyped                          ;
+; LPM_WIDTHD             ; 4              ; Untyped                          ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                          ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                          ;
+; LPM_PIPELINE           ; 0              ; Untyped                          ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                          ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                          ;
+; CBXI_PARAMETER         ; lpm_divide_52m ; Untyped                          ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                          ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                          ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                   ;
++------------------------+----------------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Div0 ;
++------------------------+----------------+-----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                          ;
++------------------------+----------------+-----------------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                                       ;
+; LPM_WIDTHD             ; 5              ; Untyped                                       ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                       ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                       ;
+; CBXI_PARAMETER         ; lpm_divide_fbm ; Untyped                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                ;
++------------------------+----------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Mod0 ;
++------------------------+----------------+-----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                          ;
++------------------------+----------------+-----------------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                                       ;
+; LPM_WIDTHD             ; 5              ; Untyped                                       ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                       ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                       ;
+; CBXI_PARAMETER         ; lpm_divide_i3m ; Untyped                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                ;
++------------------------+----------------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod3 ;
++------------------------+----------------+----------------------------------+
+; Parameter Name         ; Value          ; Type                             ;
++------------------------+----------------+----------------------------------+
+; LPM_WIDTHN             ; 5              ; Untyped                          ;
+; LPM_WIDTHD             ; 5              ; Untyped                          ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                          ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                          ;
+; LPM_PIPELINE           ; 0              ; Untyped                          ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                          ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                          ;
+; CBXI_PARAMETER         ; lpm_divide_62m ; Untyped                          ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                          ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                          ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                   ;
++------------------------+----------------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod2 ;
 +------------------------+----------------+----------------------------------+
 ; Parameter Name         ; Value          ; Type                             ;
 +------------------------+----------------+----------------------------------+
@@ -649,18 +676,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------------------+----------------------------------------+
 ; Name                                      ; Value                                  ;
 +-------------------------------------------+----------------------------------------+
-; Number of entity instances                ; 2                                      ;
-; Entity Instance                           ; maze:MAZE|altsyncram:maze_memory_rtl_0 ;
-;     -- OPERATION_MODE                     ; DUAL_PORT                              ;
-;     -- WIDTH_A                            ; 2                                      ;
-;     -- NUMWORDS_A                         ; 640                                    ;
-;     -- OUTDATA_REG_A                      ; UNREGISTERED                           ;
-;     -- WIDTH_B                            ; 2                                      ;
-;     -- NUMWORDS_B                         ; 640                                    ;
-;     -- ADDRESS_REG_B                      ; CLOCK0                                 ;
-;     -- OUTDATA_REG_B                      ; UNREGISTERED                           ;
-;     -- RAM_BLOCK_TYPE                     ; AUTO                                   ;
-;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                               ;
+; Number of entity instances                ; 1                                      ;
 ; Entity Instance                           ; maze:MAZE|altsyncram:path_memory_rtl_0 ;
 ;     -- OPERATION_MODE                     ; DUAL_PORT                              ;
 ;     -- WIDTH_A                            ; 1                                      ;
@@ -675,13 +691,14 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------------------+----------------------------------------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "maze:MAZE"                                                                                         ;
-+---------------------+--------+----------+-------------------------------------------------------------------------------------+
-; Port                ; Type   ; Severity ; Details                                                                             ;
-+---------------------+--------+----------+-------------------------------------------------------------------------------------+
-; generation_complete ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+---------------------+--------+----------+-------------------------------------------------------------------------------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "maze:MAZE"                                                                                                                                                                           ;
++---------------------+--------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port                ; Type   ; Severity ; Details                                                                                                                                                               ;
++---------------------+--------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; cell_data           ; Output ; Warning  ; Output or bidir port (2 bits) is smaller than the port expression (3 bits) it drives.  The 1 most-significant bit(s) in the port expression will be connected to GND. ;
+; generation_complete ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                                                                   ;
++---------------------+--------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
 +-----------------------------------------------------+
@@ -689,35 +706,40 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 8470                        ;
-;     CLR               ; 79                          ;
+; arriav_ff             ; 8456                        ;
+;     CLR               ; 62                          ;
 ;     CLR SCLR          ; 10                          ;
-;     ENA               ; 7683                        ;
-;     ENA CLR           ; 2                           ;
-;     ENA CLR SCLR      ; 22                          ;
-;     ENA CLR SLD       ; 9                           ;
-;     plain             ; 665                         ;
-; arriav_lcell_comb     ; 7414                        ;
-;     arith             ; 50                          ;
-;         1 data inputs ; 50                          ;
-;     extend            ; 689                         ;
-;         7 data inputs ; 689                         ;
-;     normal            ; 6663                        ;
+;     ENA               ; 1920                        ;
+;     ENA CLR           ; 21                          ;
+;     ENA CLR SCLR      ; 20                          ;
+;     ENA CLR SLD       ; 10                          ;
+;     ENA SLD           ; 6400                        ;
+;     plain             ; 13                          ;
+; arriav_lcell_comb     ; 16012                       ;
+;     arith             ; 177                         ;
+;         0 data inputs ; 28                          ;
+;         1 data inputs ; 89                          ;
+;         2 data inputs ; 9                           ;
+;         3 data inputs ; 29                          ;
+;         4 data inputs ; 22                          ;
+;     extend            ; 625                         ;
+;         7 data inputs ; 625                         ;
+;     normal            ; 15204                       ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 8                           ;
+;         2 data inputs ; 111                         ;
+;         3 data inputs ; 108                         ;
+;         4 data inputs ; 5258                        ;
+;         5 data inputs ; 4500                        ;
+;         6 data inputs ; 5218                        ;
+;     shared            ; 6                           ;
 ;         0 data inputs ; 1                           ;
 ;         1 data inputs ; 5                           ;
-;         2 data inputs ; 64                          ;
-;         3 data inputs ; 497                         ;
-;         4 data inputs ; 142                         ;
-;         5 data inputs ; 1725                        ;
-;         6 data inputs ; 4229                        ;
-;     shared            ; 12                          ;
-;         0 data inputs ; 2                           ;
-;         1 data inputs ; 10                          ;
 ; boundary_port         ; 44                          ;
-; stratixv_ram_block    ; 3                           ;
+; stratixv_ram_block    ; 1                           ;
 ;                       ;                             ;
-; Max LUT depth         ; 12.00                       ;
-; Average LUT depth     ; 8.13                        ;
+; Max LUT depth         ; 18.60                       ;
+; Average LUT depth     ; 7.73                        ;
 +-----------------------+-----------------------------+
 
 
@@ -726,7 +748,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:09     ;
+; Top            ; 00:00:28     ;
 +----------------+--------------+
 
 
@@ -735,81 +757,71 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------+
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
-    Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Thu Nov 12 13:40:31 2026
+    Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+    Info: Processing started: Mon Nov 16 23:41:58 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off FrenzyRemastered -c FrenzyRemastered
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
-Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file frenzyremastered.v
-    Info (12023): Found entity 1: FrenzyRemastered File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 1
+    Info (12023): Found entity 1: FrenzyRemastered File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_controller.v
-    Info (12023): Found entity 1: vga_controller File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/vga_controller.v Line: 1
+    Info (12023): Found entity 1: vga_controller File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/vga_controller.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file maze.v
-    Info (12023): Found entity 1: maze File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 1
+    Info (12023): Found entity 1: maze File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file maze_renderer.v
-    Info (12023): Found entity 1: maze_renderer File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze_renderer.v Line: 1
+    Info (12023): Found entity 1: maze_renderer File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file player.v
-    Info (12023): Found entity 1: player File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/player.v Line: 1
+    Info (12023): Found entity 1: player File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/player.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file robot.v
-    Info (12023): Found entity 1: robot File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/robot.v Line: 1
+    Info (12023): Found entity 1: robot File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/robot.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file laser.v
-    Info (12023): Found entity 1: laser File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/laser.v Line: 1
+    Info (12023): Found entity 1: laser File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/laser.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file score.v
-    Info (12023): Found entity 1: score File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/score.v Line: 1
+    Info (12023): Found entity 1: score File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/score.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file game_controls.v
-    Info (12023): Found entity 1: game_controls File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/game_controls.v Line: 1
+    Info (12023): Found entity 1: game_controls File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/game_controls.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file collision.v
-    Info (12023): Found entity 1: collision File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/collision.v Line: 1
+    Info (12023): Found entity 1: collision File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/collision.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file special_walls.v
-    Info (12023): Found entity 1: special_walls File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/special_walls.v Line: 1
+    Info (12023): Found entity 1: special_walls File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/special_walls.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file tank.v
-    Info (12023): Found entity 1: tank File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/tank.v Line: 1
+    Info (12023): Found entity 1: tank File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/tank.v Line: 1
 Info (12127): Elaborating entity "FrenzyRemastered" for the top level hierarchy
-Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_controller:VGA" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 43
-Warning (10230): Verilog HDL assignment warning at vga_controller.v(38): truncated value with size 32 to match size of target (10) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/vga_controller.v Line: 38
-Warning (10230): Verilog HDL assignment warning at vga_controller.v(41): truncated value with size 32 to match size of target (10) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/vga_controller.v Line: 41
-Info (12128): Elaborating entity "maze" for hierarchy "maze:MAZE" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 45
-Warning (10230): Verilog HDL assignment warning at maze.v(127): truncated value with size 32 to match size of target (2) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 127
-Warning (10230): Verilog HDL assignment warning at maze.v(132): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 132
-Warning (10230): Verilog HDL assignment warning at maze.v(134): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 134
-Warning (10230): Verilog HDL assignment warning at maze.v(136): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 136
-Warning (10230): Verilog HDL assignment warning at maze.v(138): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 138
-Warning (10230): Verilog HDL assignment warning at maze.v(169): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 169
-Warning (10230): Verilog HDL assignment warning at maze.v(173): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 173
-Warning (10230): Verilog HDL assignment warning at maze.v(186): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 186
-Warning (10230): Verilog HDL assignment warning at maze.v(190): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 190
-Warning (10230): Verilog HDL assignment warning at maze.v(211): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 211
-Warning (10230): Verilog HDL assignment warning at maze.v(215): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 215
-Warning (10230): Verilog HDL assignment warning at maze.v(218): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 218
-Warning (10230): Verilog HDL assignment warning at maze.v(222): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 222
-Warning (10230): Verilog HDL assignment warning at maze.v(272): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 272
-Warning (10230): Verilog HDL assignment warning at maze.v(276): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 276
-Info (10264): Verilog HDL Case Statement information at maze.v(163): all case item expressions in this case statement are onehot File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 163
-Info (12128): Elaborating entity "maze_renderer" for hierarchy "maze_renderer:RENDERER" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 49
-Warning (10230): Verilog HDL assignment warning at maze_renderer.v(44): truncated value with size 10 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze_renderer.v Line: 44
-Warning (10230): Verilog HDL assignment warning at maze_renderer.v(45): truncated value with size 10 to match size of target (5) File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze_renderer.v Line: 45
-Warning (276020): Inferred RAM node "maze:MAZE|maze_memory_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_controller:VGA" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 43
+Warning (10230): Verilog HDL assignment warning at vga_controller.v(38): truncated value with size 32 to match size of target (10) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/vga_controller.v Line: 38
+Warning (10230): Verilog HDL assignment warning at vga_controller.v(41): truncated value with size 32 to match size of target (10) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/vga_controller.v Line: 41
+Info (12128): Elaborating entity "maze" for hierarchy "maze:MAZE" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 45
+Warning (10230): Verilog HDL assignment warning at maze.v(141): truncated value with size 32 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 141
+Warning (10230): Verilog HDL assignment warning at maze.v(185): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 185
+Warning (10230): Verilog HDL assignment warning at maze.v(202): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 202
+Warning (10230): Verilog HDL assignment warning at maze.v(204): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 204
+Warning (10230): Verilog HDL assignment warning at maze.v(206): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 206
+Warning (10230): Verilog HDL assignment warning at maze.v(226): truncated value with size 32 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 226
+Warning (10230): Verilog HDL assignment warning at maze.v(227): truncated value with size 32 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 227
+Warning (10230): Verilog HDL assignment warning at maze.v(230): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 230
+Warning (10230): Verilog HDL assignment warning at maze.v(244): truncated value with size 32 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 244
+Warning (10230): Verilog HDL assignment warning at maze.v(248): truncated value with size 32 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 248
+Warning (10230): Verilog HDL assignment warning at maze.v(251): truncated value with size 32 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 251
+Warning (10230): Verilog HDL assignment warning at maze.v(255): truncated value with size 32 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 255
+Warning (10230): Verilog HDL assignment warning at maze.v(261): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 261
+Warning (10230): Verilog HDL assignment warning at maze.v(263): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 263
+Warning (10230): Verilog HDL assignment warning at maze.v(266): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 266
+Warning (10230): Verilog HDL assignment warning at maze.v(303): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 303
+Warning (10230): Verilog HDL assignment warning at maze.v(305): truncated value with size 3 to match size of target (2) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 305
+Info (10264): Verilog HDL Case Statement information at maze.v(183): all case item expressions in this case statement are onehot File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 183
+Info (12128): Elaborating entity "maze_renderer" for hierarchy "maze_renderer:RENDERER" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 49
+Warning (10230): Verilog HDL assignment warning at maze_renderer.v(51): truncated value with size 10 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 51
+Warning (10230): Verilog HDL assignment warning at maze_renderer.v(52): truncated value with size 10 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 52
+Warning (10230): Verilog HDL assignment warning at maze_renderer.v(53): truncated value with size 10 to match size of target (5) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 53
+Warning (10230): Verilog HDL assignment warning at maze_renderer.v(54): truncated value with size 10 to match size of target (4) File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 54
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "cell_data[2]" is missing source, defaulting to GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 21
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "cell_data[2]" is missing source, defaulting to GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 21
 Warning (276020): Inferred RAM node "maze:MAZE|path_memory_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
-Info (276014): Found 2 instances of uninferred RAM logic
-    Info (276007): RAM logic "maze:MAZE|maze_memory" is uninferred due to asynchronous read logic File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 4
-    Info (276007): RAM logic "maze:MAZE|path_stack" is uninferred due to asynchronous read logic File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 21
-Info (19000): Inferred 2 megafunctions from design logic
-    Info (276029): Inferred altsyncram megafunction from the following design logic: "maze:MAZE|maze_memory_rtl_0" 
-        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
-        Info (286033): Parameter WIDTH_A set to 2
-        Info (286033): Parameter WIDTHAD_A set to 10
-        Info (286033): Parameter NUMWORDS_A set to 640
-        Info (286033): Parameter WIDTH_B set to 2
-        Info (286033): Parameter WIDTHAD_B set to 10
-        Info (286033): Parameter NUMWORDS_B set to 640
-        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
-        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
-        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
-        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
-        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
-        Info (286033): Parameter INDATA_ACLR_A set to NONE
-        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
-        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276007): RAM logic "maze:MAZE|path_stack" is uninferred due to asynchronous read logic File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 32
+Info (19000): Inferred 1 megafunctions from design logic
     Info (276029): Inferred altsyncram megafunction from the following design logic: "maze:MAZE|path_memory_rtl_0" 
         Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
         Info (286033): Parameter WIDTH_A set to 1
@@ -826,28 +838,13 @@ Info (19000): Inferred 2 megafunctions from design logic
         Info (286033): Parameter INDATA_ACLR_A set to NONE
         Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
         Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
-Info (278001): Inferred 2 megafunctions from design logic
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod0" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 215
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod1" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 222
-Info (12130): Elaborated megafunction instantiation "maze:MAZE|altsyncram:maze_memory_rtl_0"
-Info (12133): Instantiated megafunction "maze:MAZE|altsyncram:maze_memory_rtl_0" with the following parameter:
-    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
-    Info (12134): Parameter "WIDTH_A" = "2"
-    Info (12134): Parameter "WIDTHAD_A" = "10"
-    Info (12134): Parameter "NUMWORDS_A" = "640"
-    Info (12134): Parameter "WIDTH_B" = "2"
-    Info (12134): Parameter "WIDTHAD_B" = "10"
-    Info (12134): Parameter "NUMWORDS_B" = "640"
-    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
-    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
-    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
-    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
-    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
-    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
-    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
-    Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_q5n1.tdf
-    Info (12023): Found entity 1: altsyncram_q5n1 File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/altsyncram_q5n1.tdf Line: 28
+Info (278001): Inferred 6 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod1" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 227
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod0" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 226
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Div0" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 51
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Mod0" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 53
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod3" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 255
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod2" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 248
 Info (12130): Elaborated megafunction instantiation "maze:MAZE|altsyncram:path_memory_rtl_0"
 Info (12133): Instantiated megafunction "maze:MAZE|altsyncram:path_memory_rtl_0" with the following parameter:
     Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
@@ -866,53 +863,100 @@ Info (12133): Instantiated megafunction "maze:MAZE|altsyncram:path_memory_rtl_0"
     Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
     Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_o5n1.tdf
-    Info (12023): Found entity 1: altsyncram_o5n1 File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/altsyncram_o5n1.tdf Line: 28
-Info (12130): Elaborated megafunction instantiation "maze:MAZE|lpm_divide:Mod0" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 215
-Info (12133): Instantiated megafunction "maze:MAZE|lpm_divide:Mod0" with the following parameter: File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 215
+    Info (12023): Found entity 1: altsyncram_o5n1 File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/altsyncram_o5n1.tdf Line: 28
+Info (12130): Elaborated megafunction instantiation "maze:MAZE|lpm_divide:Mod1" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 227
+Info (12133): Instantiated megafunction "maze:MAZE|lpm_divide:Mod1" with the following parameter: File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 227
     Info (12134): Parameter "LPM_WIDTHN" = "5"
     Info (12134): Parameter "LPM_WIDTHD" = "5"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
     Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
 Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_62m.tdf
-    Info (12023): Found entity 1: lpm_divide_62m File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/lpm_divide_62m.tdf Line: 25
+    Info (12023): Found entity 1: lpm_divide_62m File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/lpm_divide_62m.tdf Line: 25
 Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_9kh.tdf
-    Info (12023): Found entity 1: sign_div_unsign_9kh File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/sign_div_unsign_9kh.tdf Line: 25
+    Info (12023): Found entity 1: sign_div_unsign_9kh File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/sign_div_unsign_9kh.tdf Line: 25
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ose.tdf
-    Info (12023): Found entity 1: alt_u_div_ose File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/db/alt_u_div_ose.tdf Line: 23
-Info (12130): Elaborated megafunction instantiation "maze:MAZE|lpm_divide:Mod1" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 222
-Info (12133): Instantiated megafunction "maze:MAZE|lpm_divide:Mod1" with the following parameter: File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 222
+    Info (12023): Found entity 1: alt_u_div_ose File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/alt_u_div_ose.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "maze:MAZE|lpm_divide:Mod0" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 226
+Info (12133): Instantiated megafunction "maze:MAZE|lpm_divide:Mod0" with the following parameter: File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 226
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_52m.tdf
+    Info (12023): Found entity 1: lpm_divide_52m File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/lpm_divide_52m.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_8kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_8kh File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/sign_div_unsign_8kh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_mse.tdf
+    Info (12023): Found entity 1: alt_u_div_mse File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/alt_u_div_mse.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "maze_renderer:RENDERER|lpm_divide:Div0" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 51
+Info (12133): Instantiated megafunction "maze_renderer:RENDERER|lpm_divide:Div0" with the following parameter: File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 51
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_fbm.tdf
+    Info (12023): Found entity 1: lpm_divide_fbm File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/lpm_divide_fbm.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_llh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_llh File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/sign_div_unsign_llh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_gve.tdf
+    Info (12023): Found entity 1: alt_u_div_gve File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/alt_u_div_gve.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "maze_renderer:RENDERER|lpm_divide:Mod0" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 53
+Info (12133): Instantiated megafunction "maze_renderer:RENDERER|lpm_divide:Mod0" with the following parameter: File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze_renderer.v Line: 53
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_i3m.tdf
+    Info (12023): Found entity 1: lpm_divide_i3m File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/db/lpm_divide_i3m.tdf Line: 25
+Info (12130): Elaborated megafunction instantiation "maze:MAZE|lpm_divide:Mod3" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 255
+Info (12133): Instantiated megafunction "maze:MAZE|lpm_divide:Mod3" with the following parameter: File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 255
     Info (12134): Parameter "LPM_WIDTHN" = "5"
     Info (12134): Parameter "LPM_WIDTHD" = "5"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
     Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12130): Elaborated megafunction instantiation "maze:MAZE|lpm_divide:Mod2" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 248
+Info (12133): Instantiated megafunction "maze:MAZE|lpm_divide:Mod2" with the following parameter: File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/maze.v Line: 248
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "VGA_SYNC_N" is stuck at GND File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 11
+    Warning (13410): Pin "VGA_G[0]" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 6
+    Warning (13410): Pin "VGA_G[1]" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 6
+    Warning (13410): Pin "VGA_G[2]" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 6
+    Warning (13410): Pin "VGA_G[3]" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 6
+    Warning (13410): Pin "VGA_G[4]" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 6
+    Warning (13410): Pin "VGA_G[5]" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 6
+    Warning (13410): Pin "VGA_G[6]" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 6
+    Warning (13410): Pin "VGA_G[7]" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 6
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at GND File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 11
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 4 registers lost all their fanouts during netlist optimizations.
+Info (17049): 5 registers lost all their fanouts during netlist optimizations.
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
 Warning (21074): Design contains 12 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 3
-    Warning (15610): No output dependent on input pin "KEY[2]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 3
-    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 3
-    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
-Info (21057): Implemented 15213 device resources after synthesis - the final resource count might be different
+    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 3
+    Warning (15610): No output dependent on input pin "KEY[2]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 3
+    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 3
+    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/Owner/Desktop/ECE 287/Final Project Repo/ece-287-final-project/FrenzyRemastered.v Line: 4
+Info (21057): Implemented 22506 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 29 output pins
-    Info (21061): Implemented 15166 logic cells
-    Info (21064): Implemented 3 RAM segments
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 37 warnings
-    Info: Peak virtual memory: 5034 megabytes
-    Info: Processing ended: Thu Nov 12 13:40:46 2026
-    Info: Elapsed time: 00:00:15
-    Info: Total CPU time (on all processors): 00:00:21
+    Info (21061): Implemented 22461 logic cells
+    Info (21064): Implemented 1 RAM segments
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 53 warnings
+    Info: Peak virtual memory: 5098 megabytes
+    Info: Processing ended: Mon Nov 16 23:42:35 2026
+    Info: Elapsed time: 00:00:37
+    Info: Total CPU time (on all processors): 00:00:48
 
 

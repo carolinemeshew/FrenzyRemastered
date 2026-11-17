@@ -1,13 +1,14 @@
 
 State Machine - |FrenzyRemastered|maze:MAZE|state
-Name state.DONE state.GENERATE_WALLS state.MARK_PATH state.CREATE_PATH state.MAKE_EXIT state.GENERATE_EXIT state.RESERVE_LOCATIONS state.CREATE_BORDER state.CLEAR_GRID state.IDLE 
-state.IDLE 0 0 0 0 0 0 0 0 0 0 
-state.CLEAR_GRID 0 0 0 0 0 0 0 0 1 1 
-state.CREATE_BORDER 0 0 0 0 0 0 0 1 0 1 
-state.RESERVE_LOCATIONS 0 0 0 0 0 0 1 0 0 1 
-state.GENERATE_EXIT 0 0 0 0 0 1 0 0 0 1 
-state.MAKE_EXIT 0 0 0 0 1 0 0 0 0 1 
-state.CREATE_PATH 0 0 0 1 0 0 0 0 0 1 
-state.MARK_PATH 0 0 1 0 0 0 0 0 0 1 
-state.GENERATE_WALLS 0 1 0 0 0 0 0 0 0 1 
-state.DONE 1 0 0 0 0 0 0 0 0 1 
+Name state.DONE state.GENERATE_WALLS state.MARK_PATH state.CREATE_PATH state.MAKE_EXIT state.GENERATE_EXIT state.RESERVE_LOCATIONS state.SELECT_SPAWN state.CREATE_BORDER state.CLEAR_GRID state.IDLE 
+state.IDLE 0 0 0 0 0 0 0 0 0 0 0 
+state.CLEAR_GRID 0 0 0 0 0 0 0 0 0 1 1 
+state.CREATE_BORDER 0 0 0 0 0 0 0 0 1 0 1 
+state.SELECT_SPAWN 0 0 0 0 0 0 0 1 0 0 1 
+state.RESERVE_LOCATIONS 0 0 0 0 0 0 1 0 0 0 1 
+state.GENERATE_EXIT 0 0 0 0 0 1 0 0 0 0 1 
+state.MAKE_EXIT 0 0 0 0 1 0 0 0 0 0 1 
+state.CREATE_PATH 0 0 0 1 0 0 0 0 0 0 1 
+state.MARK_PATH 0 0 1 0 0 0 0 0 0 0 1 
+state.GENERATE_WALLS 0 1 0 0 0 0 0 0 0 0 1 
+state.DONE 1 0 0 0 0 0 0 0 0 0 1 
