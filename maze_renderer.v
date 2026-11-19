@@ -34,6 +34,8 @@ reg [4:0] maze_col;
 reg [4:0] local_x;
 reg [3:0] local_y;
 reg in_maze_pixel;
+reg h_line;
+reg v_line;
 reg [7:0] r;
 reg [7:0] g;
 reg [7:0] b;
@@ -64,6 +66,15 @@ end
 assign read_row = maze_row;
 assign read_col = maze_col;
 
+// Walls are drawn on the top edge (horizontal) and left edge (vertical) of a cell.
+// In the last column / last row the line is trimmed so the outer corners stay square.
+always @(*) begin
+	h_line = (local_y < WALL_THICKNESS) &&
+				(local_x < ((maze_col == MAZE_COLS - 1) ? WALL_THICKNESS : CELL_W));
+	v_line = (local_x < WALL_THICKNESS) &&
+				(local_y < ((maze_row == MAZE_ROWS - 1) ? WALL_THICKNESS : CELL_H));
+end
+
 always @(*) begin
 	if (!display_active || !in_maze_pixel) begin
 		r = 8'd0;
@@ -78,7 +89,7 @@ always @(*) begin
 				b = 8'd0;
 			end
 			WALL_H: begin // Base game: Solid Walls
-				if (local_y >= (CELL_H - WALL_THICKNESS) / 2 && local_y < ((CELL_H - WALL_THICKNESS) / 2) + WALL_THICKNESS) begin
+				if (h_line) begin
 					  r = 8'd255;
 					  g = 8'd0;
 					  b = 8'd255;
@@ -90,7 +101,7 @@ always @(*) begin
 				end
 			 end
 			WALL_V: begin // Base game: Solid Walls
-				 if (local_x >= (CELL_W - WALL_THICKNESS) / 2 && local_x < ((CELL_W - WALL_THICKNESS) / 2) + WALL_THICKNESS) begin
+				 if (v_line) begin
 					  r = 8'd255;
 					  g = 8'd0;
 					  b = 8'd255;
@@ -102,8 +113,7 @@ always @(*) begin
 				 end
 			end
 			WALL_CROSS: begin // Base game: Solid Walls
-				 if ((local_y >= (CELL_H - WALL_THICKNESS) / 2 && local_y < ((CELL_H - WALL_THICKNESS) / 2) + WALL_THICKNESS) ||
-					  (local_x >= (CELL_W - WALL_THICKNESS) / 2 && local_x < ((CELL_W - WALL_THICKNESS) / 2) + WALL_THICKNESS)) begin
+				 if (h_line || v_line) begin
 					  r = 8'd255;
 					  g = 8'd0;
 					  b = 8'd255;

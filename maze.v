@@ -9,7 +9,7 @@ output wire generation_complete
 );
 // Additional Features: Extended room progression, destructible wall updates
 
-reg [1:0] maze_memory [0:639];
+reg [2:0] maze_memory [0:639];
 reg path_memory [0:639];
 reg visited_memory [0:639];
 reg [4:0] gen_row;
@@ -28,6 +28,7 @@ reg [1:0] exit_side;
 reg [3:0] state;
 reg [3:0] next_state;
 reg [15:0] lfsr;
+reg [23:0] wall_seed; // one random bit per wall segment
 reg path_found;
 reg [9:0] path_stack [0:639];
 reg [9:0] stack_pointer;
@@ -36,6 +37,15 @@ reg [9:0] next_address;
 reg found_neighbor;
 integer i;
 reg [1:0] test_direction;
+
+// Wall generation helpers
+reg [2:0] current_cell;
+reg [2:0] new_cell;
+reg near_spawn;
+reg [4:0] h_seg;
+reg [4:0] v_seg;
+reg wall_h_here;
+reg wall_v_here;
 
 // Cell types
 parameter EMPTY = 3'b000,
@@ -151,8 +161,7 @@ always @(*) begin
             2'b11: // RIGHT
                 potential_col = path_col + 5'd1;
         endcase
-        if (potential_row > 0 && potential_row < 19 &&
-            potential_col > 0 && potential_col < 31) begin
+        if (potenial_row < 19 && potential_col < 31) begin
             if (visited_memory[{potential_row, potential_col}] == 1'b0 &&
                 !found_neighbor) begin
                 next_row = potential_row;
@@ -161,6 +170,37 @@ always @(*) begin
                 found_neighbor = 1'b1;
             end
 			end
+    end
+end
+
+always @(*) begin
+    current_cell = maze_memory[{gen_row, gen_col}];
+    near_spawn = (gen_row >= spawn_row && gen_row <= spawn_row + 5'd3 &&
+                  gen_col >= spawn_col && gen_col <= spawn_col + 5'd3);
+    h_seg = ((gen_row / 5) - 1) * 4 + (gen_col / 8);
+    v_seg = 12 + ((gen_col / 8) - 1) * 4 + (gen_row / 5);
+    wall_h_here = 1'b0;
+    wall_v_here = 1'b0;
+    if (!near_spawn && current_cell != EXIT && current_cell != PLAYER_SPAWN) begin
+        if ((gen_row == 5 || gen_row == 10 || gen_row == 15) && gen_col < 31 &&
+            wall_seed[h_seg] &&
+            !(path_memory[{gen_row, gen_col}] && path_memory[{gen_row - 5'd1, gen_col}]))
+            wall_h_here = 1'b1;
+        if ((gen_col == 8 || gen_col == 16 || gen_col == 24) && gen_row < 19 &&
+            wall_seed[v_seg] &&
+            !(path_memory[{gen_row, gen_col}] && path_memory[{gen_row, gen_col - 5'd1}]))
+            wall_v_here = 1'b1;
+    end
+    // Merge with whatever is already in the cell (border walls)
+    new_cell = current_cell;
+    if (wall_h_here || wall_v_here) begin
+        if ((wall_h_here || current_cell == WALL_H || current_cell == WALL_CROSS) &&
+            (wall_v_here || current_cell == WALL_V || current_cell == WALL_CROSS))
+            new_cell = WALL_CROSS;
+        else if (wall_h_here || current_cell == WALL_H)
+            new_cell = WALL_H;
+        else
+            new_cell = WALL_V;
     end
 end
 
@@ -178,6 +218,7 @@ always @(posedge clk or negedge rst) begin
         stack_pointer <= 10'd0;
         mark_index <= 10'd0;
         path_found <= 1'b0;
+		  wall_seed <= 24'hA5C3F1;
     end
     else begin
         case (state)
@@ -193,7 +234,6 @@ always @(posedge clk or negedge rst) begin
                         gen_row <= gen_row + 1'b1;
                     else begin
                         gen_row <= 5'd0;
-                        gen_col <= 5'd0;
                     end
                 end
             end
@@ -210,16 +250,8 @@ always @(posedge clk or negedge rst) begin
                     gen_col <= 5'd0;
                     if (gen_row < 19)
                         gen_row <= gen_row + 1'b1;
-                    else begin
-                        gen_col <= 5'd0;
-
-								if (gen_row < 19)
-									gen_row <= gen_row + 1'b1;
-								else begin
-									gen_row <= 5'd0;
-									gen_col <= 5'd0;
-								end
-                    end
+                    else
+								gen_row <= 5'd0;
                 end
             end
 				SELECT_SPAWN: begin
@@ -230,6 +262,7 @@ always @(posedge clk or negedge rst) begin
                 maze_memory[{spawn_row, spawn_col}] <= PLAYER_SPAWN;
                 path_memory[{spawn_row, spawn_col}] <= 1'b1;
                 visited_memory[{spawn_row, spawn_col}] <= 1'b1;
+					 visited_memory[{spawn_row, spawn_col} + 10'd33] <= 1'b1;
                 path_row <= spawn_row + 5'd1;
                 path_col <= spawn_col + 5'd1;
                 path_stack[0] <= {spawn_row, spawn_col} + 10'd33;
@@ -272,8 +305,14 @@ always @(posedge clk or negedge rst) begin
                     visited_memory[next_address] <= 1'b1;
                     path_stack[stack_pointer + 1'b1] <= next_address;
                     stack_pointer <= stack_pointer + 1'b1;
-                    if ((next_row == exit_row && ((next_col + 5'd1 == exit_col) || (next_col == exit_col + 5'd1))) ||
-						   	(next_col == exit_col && ((next_row + 5'd1 == exit_row) || (next_row == exit_row + 5'd1)))) begin
+                    if ((exit_side == 2'b00 && next_row == 5'd0 &&
+                            (next_col == exit_col || next_col == exit_col + 5'd1)) ||
+                        (exit_side == 2'b01 && next_row == 5'd18 &&
+                            (next_col == exit_col || next_col == exit_col + 5'd1)) ||
+                        (exit_side == 2'b10 && next_col == 5'd0 &&
+                            (next_row == exit_row || next_row == exit_row + 5'd1)) ||
+                        (exit_side == 2'b11 && next_col == 5'd30 &&
+                            (next_row == exit_row || next_row == exit_row + 5'd1))) begin
                         path_found <= 1'b1;
                         mark_index <= 10'd0;
                     end
@@ -294,17 +333,8 @@ always @(posedge clk or negedge rst) begin
                 end
             end
             GENERATE_WALLS: begin
-					 if (gen_row > 0 && gen_row < 19 && gen_col > 0 && gen_col < 31 &&
-                    maze_memory[{gen_row, gen_col}] == EMPTY && path_memory[{gen_row, gen_col}] == 1'b0 &&
-						  !(gen_row >= spawn_row && gen_row <= spawn_row + 5'd2 && gen_col >= spawn_col &&
-                    gen_col <= spawn_col + 5'd2)) begin
-                    if (lfsr[7:0] < 8'd55) begin
-                        if (lfsr[8])
-                            maze_memory[{gen_row, gen_col}] <= WALL_H;
-                        else
-                            maze_memory[{gen_row, gen_col}] <= WALL_V;
-                    end
-                end
+                if (wall_h_here || wall_v_here)
+                    maze_memory[{gen_row, gen_col}] <= new_cell;
                 if (gen_col < 31)
                     gen_col <= gen_col + 1'b1;
                 else begin
