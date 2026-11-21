@@ -5,7 +5,12 @@ module maze(
     input [4:0] read_row,
     input [4:0] read_col,
     output wire [3:0] cell_data,
-    output wire generation_complete
+    output wire generation_complete,
+	 output wire [9:0] spawn_x,
+    output wire [9:0] spawn_y,
+	 input [9:0] player_x,
+	 input [9:0] player_y,
+	 output wire exit_reached
 );
     // ------------------------------------------------------------
     // Maze memory and generation registers
@@ -204,30 +209,40 @@ module maze(
     // obstacle is started at each eligible cell.
     // ------------------------------------------------------------
     always @(*) begin
-    current_cell = maze_memory[(gen_row * 12) + gen_col];
-    near_spawn = (gen_row >= spawn_row) && (gen_row <= spawn_row + 5'd3) && (gen_col >= spawn_col) && (gen_col <= spawn_col + 5'd3);
-    wall_h_here = 1'b0;
-    wall_v_here = 1'b0;
-    new_cell = current_cell;
-    if ((gen_row > 5'd1) && (gen_row < 5'd10) && (gen_col > 5'd1) && (gen_col < 5'd10) && !near_spawn && (current_cell == EMPTY)) begin
-        // HORIZONTAL WALL
-        if ((gen_col < 5'd10) &&  (lfsr[3:0] < 4'd5) && (maze_memory[(gen_row * 12) + gen_col + 1] == EMPTY) && (maze_memory[(gen_row * 12) + gen_col - 1] == EMPTY) &&
-            (maze_memory[((gen_row - 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row - 1) * 12) + gen_col + 1] == EMPTY) &&
-            (maze_memory[((gen_row + 1) * 12) + gen_col + 1] == EMPTY) && !((gen_row >= spawn_row) && (gen_row <= spawn_row + 5'd3) && (gen_col + 5'd1 >= spawn_col) && (gen_col + 5'd1 <= spawn_col + 5'd3)))
-            wall_h_here = 1'b1;
-        // VERTICAL WALL
-        if ((gen_row < 5'd10) && (lfsr[7:4] < 4'd5) && (maze_memory[((gen_row + 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row - 1) * 12) + gen_col] == EMPTY) &&
-            (maze_memory[(gen_row * 12) + gen_col - 1] == EMPTY) && (maze_memory[(gen_row * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col - 1] == EMPTY) &&
-            (maze_memory[((gen_row + 1) * 12) + gen_col + 1] == EMPTY) && !((gen_row + 5'd1 >= spawn_row) && (gen_row + 5'd1 <= spawn_row + 5'd3) && (gen_col >= spawn_col) && (gen_col <= spawn_col + 5'd3)))
-            wall_v_here = 1'b1;
-    end
-    if (wall_h_here && wall_v_here)
-        new_cell = WALL_CROSS;
-    else if (wall_h_here)
-        new_cell = WALL_H;
-    else if (wall_v_here)
-        new_cell = WALL_V;
-end
+		  current_cell = maze_memory[(gen_row * 12) + gen_col];
+		  near_spawn = (gen_row >= spawn_row) && (gen_row <= spawn_row + 5'd3) && (gen_col >= spawn_col) && (gen_col <= spawn_col + 5'd3);
+		  wall_h_here = 1'b0;
+		  wall_v_here = 1'b0;
+		  new_cell = current_cell;
+		  if ((gen_row > 5'd1) && (gen_row < 5'd10) && (gen_col > 5'd1) && (gen_col < 5'd10) && !near_spawn && (current_cell == EMPTY)) begin
+			   // HORIZONTAL WALL: three cells long
+			   if ((gen_col < 5'd9) && (maze_memory[(gen_row * 12) + gen_col + 1] == EMPTY) && (maze_memory[(gen_row * 12) + gen_col + 2] == EMPTY) &&
+					 (maze_memory[((gen_row - 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row - 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row - 1) * 12) + gen_col + 2] == EMPTY) &&
+					 (maze_memory[((gen_row + 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 2] == EMPTY) &&
+					 !((gen_row >= spawn_row) && (gen_row <= spawn_row + 5'd3) && (gen_col + 5'd1 >= spawn_col) && (gen_col + 5'd1 <= spawn_col + 5'd3)) && !((gen_row >= spawn_row) &&
+					 (gen_row <= spawn_row + 5'd3) && (gen_col + 5'd2 >= spawn_col) && (gen_col + 5'd2 <= spawn_col + 5'd3)) && (lfsr[3:0] < 4'd5))
+					 wall_h_here = 1'b1;
+			   // VERTICAL WALL: three cells long
+			   if ((gen_row < 5'd9) && (maze_memory[((gen_row + 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col] == EMPTY) &&
+					 (maze_memory[(gen_row * 12) + gen_col - 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col - 1] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col - 1] == EMPTY) &&
+					 (maze_memory[(gen_row * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col + 1] == EMPTY) &&
+					 !((gen_row + 5'd1 >= spawn_row) && (gen_row + 5'd1 <= spawn_row + 5'd3) && (gen_col >= spawn_col) && (gen_col <= spawn_col + 5'd3)) && !((gen_row + 5'd2 >= spawn_row) &&
+					 (gen_row + 5'd2 <= spawn_row + 5'd3) && (gen_col >= spawn_col) && gen_col <= spawn_col + 5'd3) && (lfsr[7:4] <= 4'd5))
+					 wall_v_here = 1'b1;
+			  if (wall_h_here && wall_v_here)
+				   new_cell = WALL_CROSS;
+			  else if (wall_h_here)
+				   new_cell = WALL_H;
+			  else if (wall_v_here)
+				   new_cell = WALL_V;
+			  if (wall_h_here && wall_v_here)
+				   new_cell = WALL_CROSS;
+			  else if (wall_h_here)
+				   new_cell = WALL_H;
+			  else if (wall_v_here)
+				   new_cell = WALL_V;
+		  end
+		end
     // ------------------------------------------------------------
     // Main generation process
     // ------------------------------------------------------------
@@ -280,15 +295,14 @@ end
                 // Select a player starting position with room
                 // for the protected 4-by-4 spawn area.
                 SELECT_SPAWN: begin
-						  spawn_row <= (lfsr[6:2] % 7) + 5'd2;
-						  spawn_col <= (lfsr[11:7] % 7) + 5'd2;
+						  spawn_row <= (lfsr[6:2] % 6) + 5'd2;
+						  spawn_col <= (lfsr[11:7] % 6) + 5'd2;
 					 end
                 // Mark the player's spawn cell.
                 // The surrounding 4-by-4 area is protected by
                 // near_spawn during obstacle generation.
-                RESERVE_LOCATIONS: begin
+                RESERVE_LOCATIONS:
                     maze_memory[(spawn_row * 12) + spawn_col] <= PLAYER_SPAWN;
-                end
                 // Capture a valid random exit candidate.
                 GENERATE_EXIT: begin
                     if (exit_candidate_valid) begin
@@ -301,13 +315,10 @@ end
                 // its end graphic. Exactly five are generated.
                 MAKE_EXIT: begin
                     maze_memory[(exit_rows[exit_count] * 12) + exit_cols[exit_count]] <= EXIT;
-
                     if (exit_sides[exit_count] == 2'b00 || exit_sides[exit_count] == 2'b01)
-                        maze_memory[(exit_rows[exit_count] * 12) + exit_cols[exit_count] + 5'd1]
-                                     <= EXIT_H_END;
+                        maze_memory[(exit_rows[exit_count] * 12) + exit_cols[exit_count] + 5'd1] <= EXIT_H_END;
                     else
-                        maze_memory[((exit_rows[exit_count] + 5'd1) * 12) + exit_cols[exit_count]]
-                                     <= EXIT_V_END;
+                        maze_memory[((exit_rows[exit_count] + 5'd1) * 12) + exit_cols[exit_count]] <= EXIT_V_END;
                     exit_count <= exit_count + 3'd1;
                 end
                 // Generate randomized interior obstacles.
@@ -345,9 +356,11 @@ end
         end
     end
     // ------------------------------------------------------------
-    // VGA-facing memory interface
+    // VGA-facing memory interface and Instances Data
     // ------------------------------------------------------------
     assign cell_data = maze_memory[(read_row * 12) + read_col];
     assign generation_complete = (state == DONE);
+	 assign spawn_x = 10'd104 + (spawn_col * 10'd36) + 10'd12;
+	assign spawn_y = 10'd24  + (spawn_row * 10'd36) + 10'd6;
 endmodule
 

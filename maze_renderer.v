@@ -3,6 +3,9 @@ module maze_renderer(
     input [9:0] pixel_y,
     input display_active,
     input [3:0] cell_data,
+	 input [9:0] player_x,
+ 	 input [9:0] player_y,
+	 input [3:0] player_frame,
     output wire [4:0] read_row,
     output wire [4:0] read_col,
     output wire [7:0] VGA_R,
@@ -21,18 +24,18 @@ module maze_renderer(
               MAZE_START_Y = 6'd24,
               MAZE_W = 10'd432,
               MAZE_H = 10'd432;
-    parameter EMPTY        = 4'b0000,
-              WALL_H       = 4'b0001,
-              WALL_V       = 4'b0010,
-              EXIT         = 4'b0011,
+    parameter EMPTY = 4'b0000,
+              WALL_H = 4'b0001,
+              WALL_V = 4'b0010,
+              EXIT = 4'b0011,
               PLAYER_SPAWN = 4'b0100,
-              WALL_CROSS   = 4'b0101,
+              WALL_CROSS = 4'b0101,
 				  WALL_H_MID = 4'b1010,
 				  WALL_V_MID = 4'b1011,
-              WALL_H_END   = 4'b0110,
-              WALL_V_END   = 4'b0111,
-              EXIT_H_END   = 4'b1000,
-              EXIT_V_END   = 4'b1001;
+              WALL_H_END = 4'b0110,
+              WALL_V_END = 4'b0111,
+              EXIT_H_END = 4'b1000,
+              EXIT_V_END = 4'b1001;
     reg [4:0] maze_row;
     reg [4:0] maze_col;
     reg [5:0] local_x;
@@ -43,14 +46,17 @@ module maze_renderer(
     reg [7:0] r;
     reg [7:0] g;
     reg [7:0] b;
+	 wire sprite_in_bounds;
+	 wire [8:0] sprite_addr;
+	 wire sprite_pixel;
+	 assign sprite_in_bounds = (pixel_x >= player_x) && (pixel_x < player_x + 10'd12) && (pixel_y >= player_y) && (pixel_y < player_y + 10'd24);
+	 assign sprite_addr = ((pixel_y - player_y) * 9'd12) + (pixel_x - player_x);
+	 player_sprite_rom SPRITE_ROM(.frame_select(player_frame), .pixel_addr(sprite_addr), .sprite_pixel(sprite_pixel));
     // ------------------------------------------------------------
     // Determine whether the current pixel is inside the maze
     // ------------------------------------------------------------
     always @(*) begin
-        if ((pixel_x >= MAZE_START_X) &&
-            (pixel_x < MAZE_START_X + MAZE_W) &&
-            (pixel_y >= MAZE_START_Y) &&
-            (pixel_y < MAZE_START_Y + MAZE_H))
+        if ((pixel_x >= MAZE_START_X) && (pixel_x < MAZE_START_X + MAZE_W) && (pixel_y >= MAZE_START_Y) && (pixel_y < MAZE_START_Y + MAZE_H))
             in_maze_pixel = 1'b1;
         else
             in_maze_pixel = 1'b0;
@@ -62,7 +68,6 @@ module maze_renderer(
         if (in_maze_pixel) begin
             maze_col = (pixel_x - MAZE_START_X) / CELL_W;
             maze_row = (pixel_y - MAZE_START_Y) / CELL_H;
-
             local_x = (pixel_x - MAZE_START_X) % CELL_W;
             local_y = (pixel_y - MAZE_START_Y) % CELL_H;
         end
@@ -90,7 +95,6 @@ module maze_renderer(
             h_line = (local_y >= CELL_H - WALL_THICKNESS);
         else
             h_line = (local_y < WALL_THICKNESS);
-
         if (maze_col == MAZE_COLS - 1)
             v_line = (local_x >= CELL_W - WALL_THICKNESS);
         else
@@ -146,7 +150,12 @@ module maze_renderer(
 							 g = 8'd0;
 							 b = 8'd0;
 						end
-			 endcase
+			  endcase
+		 end
+		 if (display_active && pixel_x >= player_x && pixel_x < player_x + 10'd12 && pixel_y >= player_y && pixel_y < player_y + 10'd24 && sprite_pixel) begin
+			  r = 8'd0;
+			  g = 8'd255;
+			  b = 8'd0;
 		 end
 	 end
     assign VGA_R = r;

@@ -10,3 +10,10 @@ state.GENERATE_EXIT 0 0 1 0 0 0 0 1 0
 state.MAKE_EXIT 0 1 0 0 0 0 0 1 0 
 state.GENERATE_WALLS 1 0 0 0 0 0 0 1 0 
 state.DONE 0 0 0 0 0 0 0 1 1 
+
+State Machine - |FrenzyRemastered|player:PLAYER|adc_state
+Name adc_state.SAVE_DATA adc_state.TRANSFER adc_state.CONVERT adc_state.WAIT_SAMPLE 
+adc_state.WAIT_SAMPLE 0 0 0 0 
+adc_state.CONVERT 0 0 1 1 
+adc_state.TRANSFER 0 1 0 1 
+adc_state.SAVE_DATA 1 0 0 1 
