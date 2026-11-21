@@ -18,7 +18,7 @@ wire [9:0] pixel_y;
 wire display_active;
 wire [4:0] read_row;
 wire [4:0] read_col;
-wire [2:0] cell_data;
+wire [3:0] cell_data;
 wire generation_complete;
 reg new_room;
 reg sw0_previous;

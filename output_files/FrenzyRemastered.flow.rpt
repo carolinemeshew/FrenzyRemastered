@@ -1,6 +1,6 @@
 Flow report for FrenzyRemastered
-Tue Nov 17 00:02:58 2026
-Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+Sat Nov 21 15:05:15 2026
+Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
 ---------------------
@@ -21,7 +21,7 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 ----------------
 ; Legal Notice ;
 ----------------
-Copyright (C) 2023  Intel Corporation. All rights reserved.
+Copyright (C) 2024  Intel Corporation. All rights reserved.
 Your use of Intel Corporation's design tools, logic functions 
 and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
@@ -41,18 +41,18 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Flow Summary                                                                     ;
 +---------------------------------+------------------------------------------------+
-; Flow Status                     ; Successful - Tue Nov 17 00:02:36 2026          ;
-; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
+; Flow Status                     ; Successful - Sat Nov 21 15:05:08 2026          ;
+; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; FrenzyRemastered                               ;
 ; Top-level Entity Name           ; FrenzyRemastered                               ;
 ; Family                          ; Cyclone V                                      ;
 ; Device                          ; 5CSEMA5F31C6                                   ;
 ; Timing Models                   ; Final                                          ;
-; Logic utilization (in ALMs)     ; 13,824 / 32,070 ( 43 % )                       ;
-; Total registers                 ; 8497                                           ;
+; Logic utilization (in ALMs)     ; 4,420 / 32,070 ( 14 % )                        ;
+; Total registers                 ; 732                                            ;
 ; Total pins                      ; 44 / 457 ( 10 % )                              ;
 ; Total virtual pins              ; 0                                              ;
-; Total block memory bits         ; 640 / 4,065,280 ( < 1 % )                      ;
+; Total block memory bits         ; 0 / 4,065,280 ( 0 % )                          ;
 ; Total DSP Blocks                ; 0 / 87 ( 0 % )                                 ;
 ; Total HSSI RX PCSs              ; 0                                              ;
 ; Total HSSI PMA RX Deserializers ; 0                                              ;
@@ -68,7 +68,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/16/2026 23:41:58 ;
+; Start date & time ; 11/21/2026 14:56:01 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; FrenzyRemastered    ;
 +-------------------+---------------------+
@@ -79,7 +79,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name ; Section Id                        ;
 +-------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID               ; 10995770589196.179489051843576         ; --            ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID               ; 184978422678649.179529096103568        ; --            ; --          ; --                                ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_boundary_scan    ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_signal_integrity ;
@@ -98,24 +98,24 @@ https://fpgasoftware.intel.com/eula.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:35     ; 1.2                     ; 5098 MB             ; 00:00:47                           ;
-; Fitter               ; 00:19:43     ; 1.1                     ; 8187 MB             ; 02:25:42                           ;
-; Assembler            ; 00:00:12     ; 1.0                     ; 5395 MB             ; 00:00:08                           ;
-; Timing Analyzer      ; 00:00:21     ; 7.3                     ; 5798 MB             ; 00:01:58                           ;
-; Total                ; 00:20:51     ; --                      ; --                  ; 02:28:35                           ;
+; Analysis & Synthesis ; 00:00:20     ; 1.0                     ; 4976 MB             ; 00:00:26                           ;
+; Fitter               ; 00:08:40     ; 1.1                     ; 7979 MB             ; 01:04:19                           ;
+; Assembler            ; 00:00:04     ; 1.0                     ; 5267 MB             ; 00:00:04                           ;
+; Timing Analyzer      ; 00:00:06     ; 5.6                     ; 5525 MB             ; 00:00:28                           ;
+; Total                ; 00:09:10     ; --                      ; --                  ; 01:05:17                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
-+---------------------------------------------------------------------------------------+
-; Flow OS Summary                                                                       ;
-+----------------------+---------------------+------------+------------+----------------+
-; Module Name          ; Machine Hostname    ; OS Name    ; OS Version ; Processor type ;
-+----------------------+---------------------+------------+------------+----------------+
-; Analysis & Synthesis ; B-52-Stratofortress ; Windows 10 ; 10.0       ; x86_64         ;
-; Fitter               ; B-52-Stratofortress ; Windows 10 ; 10.0       ; x86_64         ;
-; Assembler            ; B-52-Stratofortress ; Windows 10 ; 10.0       ; x86_64         ;
-; Timing Analyzer      ; B-52-Stratofortress ; Windows 10 ; 10.0       ; x86_64         ;
-+----------------------+---------------------+------------+------------+----------------+
++------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                    ;
++----------------------+------------------+------------+------------+----------------+
+; Module Name          ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
++----------------------+------------------+------------+------------+----------------+
+; Analysis & Synthesis ; CEC-EGB267-09    ; Windows 10 ; 10.0       ; x86_64         ;
+; Fitter               ; CEC-EGB267-09    ; Windows 10 ; 10.0       ; x86_64         ;
+; Assembler            ; CEC-EGB267-09    ; Windows 10 ; 10.0       ; x86_64         ;
+; Timing Analyzer      ; CEC-EGB267-09    ; Windows 10 ; 10.0       ; x86_64         ;
++----------------------+------------------+------------+------------+----------------+
 
 
 ------------

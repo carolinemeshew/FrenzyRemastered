@@ -1,150 +1,155 @@
 module maze_renderer(
-input [9:0] pixel_x, 
-input [9:0] pixel_y, 
-input display_active, 
-input [2:0] cell_data, 
-output wire [4:0] read_row, 
-output wire [4:0] read_col, 
-output wire [7:0] VGA_R, 
-output wire [7:0] VGA_G, 
-output wire [7:0] VGA_B
+    input [9:0] pixel_x,
+    input [9:0] pixel_y,
+    input display_active,
+    input [3:0] cell_data,
+    output wire [4:0] read_row,
+    output wire [4:0] read_col,
+    output wire [7:0] VGA_R,
+    output wire [7:0] VGA_G,
+    output wire [7:0] VGA_B
 );
-// Draws maze, player, robots, and lasers
-// Additional Features: Explosive death animations, special wall graphics
-
-// Maze Portion
-parameter MAZE_COLS = 6'd32,
-			 MAZE_ROWS = 6'd20,
-			 CELL_W = 5'd18,
-			 CELL_H = 5'd16,
-			 WALL_THICKNESS = 3'd5,
-			 MAZE_START_X = 7'd32,
-			 MAZE_START_Y = 7'd40,
-			 MAZE_W = 10'd576,
-			 MAZE_H = 10'd320;
-parameter EMPTY = 3'b000,
-          WALL_H = 3'b001,
-          WALL_V = 3'b010,
-          EXIT = 3'b011,
-          PLAYER_SPAWN = 3'b100,
-          WALL_CROSS = 3'b101;
-			 
-reg [4:0] maze_row;
-reg [4:0] maze_col;
-reg [4:0] local_x;
-reg [3:0] local_y;
-reg in_maze_pixel;
-reg h_line;
-reg v_line;
-reg [7:0] r;
-reg [7:0] g;
-reg [7:0] b;
-
-always @(*) begin
-	if ((pixel_x >= MAZE_START_X) && (pixel_x < MAZE_START_X + MAZE_W) && 
-		 (pixel_y >= MAZE_START_Y) && (pixel_y < MAZE_START_Y + MAZE_H))
-		in_maze_pixel = 1'b1;
-	else
-		in_maze_pixel = 1'b0;
-end
-
-always @(*) begin
-	if (in_maze_pixel) begin
-      maze_col = (pixel_x - MAZE_START_X) / CELL_W;
-      maze_row = (pixel_y - MAZE_START_Y) / CELL_H;
-      local_x = (pixel_x - MAZE_START_X) % CELL_W;
-      local_y = (pixel_y - MAZE_START_Y) % CELL_H;
+    // ------------------------------------------------------------
+    // Maze display parameters
+    // ------------------------------------------------------------
+    parameter MAZE_COLS = 4'd12,
+			  	  MAZE_ROWS = 4'd12,
+				  CELL_W = 6'd36,
+				  CELL_H = 6'd36,
+				  WALL_THICKNESS = 4'd5,
+              MAZE_START_X = 8'd104,
+              MAZE_START_Y = 6'd24,
+              MAZE_W = 10'd432,
+              MAZE_H = 10'd432;
+    parameter EMPTY        = 4'b0000,
+              WALL_H       = 4'b0001,
+              WALL_V       = 4'b0010,
+              EXIT         = 4'b0011,
+              PLAYER_SPAWN = 4'b0100,
+              WALL_CROSS   = 4'b0101,
+				  WALL_H_MID = 4'b1010,
+				  WALL_V_MID = 4'b1011,
+              WALL_H_END   = 4'b0110,
+              WALL_V_END   = 4'b0111,
+              EXIT_H_END   = 4'b1000,
+              EXIT_V_END   = 4'b1001;
+    reg [4:0] maze_row;
+    reg [4:0] maze_col;
+    reg [5:0] local_x;
+    reg [5:0] local_y;
+    reg in_maze_pixel;
+    reg h_line;
+    reg v_line;
+    reg [7:0] r;
+    reg [7:0] g;
+    reg [7:0] b;
+    // ------------------------------------------------------------
+    // Determine whether the current pixel is inside the maze
+    // ------------------------------------------------------------
+    always @(*) begin
+        if ((pixel_x >= MAZE_START_X) &&
+            (pixel_x < MAZE_START_X + MAZE_W) &&
+            (pixel_y >= MAZE_START_Y) &&
+            (pixel_y < MAZE_START_Y + MAZE_H))
+            in_maze_pixel = 1'b1;
+        else
+            in_maze_pixel = 1'b0;
     end
-    else begin
-        maze_col = 5'd0;
-        maze_row = 5'd0;
-        local_x = 5'd0;
-        local_y = 4'd0;
+    // ------------------------------------------------------------
+    // Convert pixel coordinates into maze cell coordinates
+    // ------------------------------------------------------------
+    always @(*) begin
+        if (in_maze_pixel) begin
+            maze_col = (pixel_x - MAZE_START_X) / CELL_W;
+            maze_row = (pixel_y - MAZE_START_Y) / CELL_H;
+
+            local_x = (pixel_x - MAZE_START_X) % CELL_W;
+            local_y = (pixel_y - MAZE_START_Y) % CELL_H;
+        end
+        else begin
+            maze_col = 5'd0;
+            maze_row = 5'd0;
+            local_x = 6'd0;
+            local_y = 6'd0;
+        end
     end
-end
+    assign read_row = maze_row;
+    assign read_col = maze_col;
+    // ------------------------------------------------------------
+    // Wall line positions
+    //
+    // Every horizontal wall type uses exactly the same horizontal
+    // strip. Every vertical wall type uses exactly the same
+    // vertical strip. This keeps wall segments aligned and straight.
+    //
+    // The last maze row/column use the bottom/right edge so the
+    // outside border is drawn on the actual outside boundary.
+    // ------------------------------------------------------------
+    always @(*) begin
+        if (maze_row == MAZE_ROWS - 1)
+            h_line = (local_y >= CELL_H - WALL_THICKNESS);
+        else
+            h_line = (local_y < WALL_THICKNESS);
 
-assign read_row = maze_row;
-assign read_col = maze_col;
-
-// Walls are drawn on the top edge (horizontal) and left edge (vertical) of a cell.
-// In the last column / last row the line is trimmed so the outer corners stay square.
-always @(*) begin
-	h_line = (local_y < WALL_THICKNESS) &&
-				(local_x < ((maze_col == MAZE_COLS - 1) ? WALL_THICKNESS : CELL_W));
-	v_line = (local_x < WALL_THICKNESS) &&
-				(local_y < ((maze_row == MAZE_ROWS - 1) ? WALL_THICKNESS : CELL_H));
-end
-
-always @(*) begin
-	if (!display_active || !in_maze_pixel) begin
-		r = 8'd0;
-		g = 8'd0;
-		b = 8'd0;
-	end
-	else begin
-		case (cell_data)
-			EMPTY: begin
-				r = 8'd0;
-				g = 8'd0;
-				b = 8'd0;
-			end
-			WALL_H: begin // Base game: Solid Walls
-				if (h_line) begin
-					  r = 8'd255;
-					  g = 8'd0;
-					  b = 8'd255;
-            end
-			   else begin
-					  r = 8'd0;
-					  g = 8'd0;
-					  b = 8'd0;
-				end
-			 end
-			WALL_V: begin // Base game: Solid Walls
-				 if (v_line) begin
-					  r = 8'd255;
-					  g = 8'd0;
-					  b = 8'd255;
-				 end
-				 else begin
-					  r = 8'd0;
-					  g = 8'd0;
-					  b = 8'd0;
-				 end
-			end
-			WALL_CROSS: begin // Base game: Solid Walls
-				 if (h_line || v_line) begin
-					  r = 8'd255;
-					  g = 8'd0;
-					  b = 8'd255;
-				 end
-				 else begin
-					  r = 8'd0;
-					  g = 8'd0;
-					  b = 8'd0;
-				 end
-			end
-			EXIT: begin
-				r = 8'd0;
-				g = 8'd0;
-				b = 8'd0;
-			end
-			PLAYER_SPAWN: begin
-				r = 8'd0;
-				g = 8'd255;
-				b = 8'd255;
-			end
-			default: begin
-				r = 8'd0;
-				g = 8'd0;
-				b = 8'd0;
-			end
-		endcase
-	end
-end
-
-assign VGA_R = r;
-assign VGA_G = g;
-assign VGA_B = b;
-	
+        if (maze_col == MAZE_COLS - 1)
+            v_line = (local_x >= CELL_W - WALL_THICKNESS);
+        else
+            v_line = (local_x < WALL_THICKNESS);
+    end
+    // ------------------------------------------------------------
+    // Pixel color generation
+    // ------------------------------------------------------------
+    always @(*) begin
+		 r = 8'd0;
+		 g = 8'd0;
+		 b = 8'd0;
+		 if (display_active && in_maze_pixel) begin
+			  case (cell_data)
+						EMPTY: begin
+							 r = 8'd0;
+							 g = 8'd0;
+							 b = 8'd0;
+						end
+						WALL_H, WALL_H_MID, WALL_H_END: begin
+							 if (h_line) begin
+								  r = 8'd210;
+								  g = 8'd65;
+								  b = 8'd190;
+							 end
+						end
+						WALL_V, WALL_V_MID, WALL_V_END: begin
+							 if (v_line) begin
+								  r = 8'd210;
+								  g = 8'd65;
+								  b = 8'd190;
+							 end
+						end
+						WALL_CROSS: begin
+							 if (h_line || v_line) begin
+								  r = 8'd210;
+								  g = 8'd65;
+								  b = 8'd190;
+							 end
+						end
+						EXIT, EXIT_H_END, EXIT_V_END: begin
+							 r = 8'd0;
+							 g = 8'd0;
+							 b = 8'd0;
+						end
+						PLAYER_SPAWN: begin
+							 r = 8'd0;
+							 g = 8'd255;
+							 b = 8'd255;
+						end
+						default: begin
+							 r = 8'd0;
+							 g = 8'd0;
+							 b = 8'd0;
+						end
+			 endcase
+		 end
+	 end
+    assign VGA_R = r;
+    assign VGA_G = g;
+    assign VGA_B = b;
 endmodule
