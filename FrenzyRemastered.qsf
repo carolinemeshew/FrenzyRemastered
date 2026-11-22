@@ -51,6 +51,10 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
+set_global_assignment -name VERILOG_FILE skeleton.v
+set_global_assignment -name VERILOG_FILE robot_sprite_rom.v
+set_global_assignment -name VERILOG_FILE robot_animation.v
+set_global_assignment -name VERILOG_FILE crazy_otto.v
 set_global_assignment -name VERILOG_FILE FrenzyRemastered.v
 set_global_assignment -name VERILOG_FILE vga_controller.v
 set_global_assignment -name VERILOG_FILE maze.v
@@ -63,3 +67,5 @@ set_global_assignment -name VERILOG_FILE game_controls.v
 set_global_assignment -name VERILOG_FILE collision.v
 set_global_assignment -name VERILOG_FILE special_walls.v
 set_global_assignment -name VERILOG_FILE tank.v
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"

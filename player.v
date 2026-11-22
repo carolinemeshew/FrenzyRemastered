@@ -10,8 +10,15 @@ module player(
 
     // Player screen coordinates
     output reg [9:0] player_x,
-    output reg [9:0] player_y
+    output reg [9:0] player_y,
+	 output wire [11:0] debug_joystick_x,
+	 output wire [11:0] debug_joystick_y
 );
+
+
+		//Debug Stuff
+		assign debug_joystick_x = joystick_x;
+		assign debug_joystick_y = joystick_y;
 		//ADC Code
 		//ADC states
 		parameter WAIT_SAMPLE = 2'd0,
