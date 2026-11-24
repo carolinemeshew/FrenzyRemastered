@@ -1,4 +1,12 @@
 
+State Machine - |FrenzyRemastered|room_state
+Name room_state.PLAYING room_state.WAIT_GEN_HIGH room_state.WAIT_GEN_LOW room_state.WAIT_START room_state.FINISHED 
+room_state.WAIT_START 0 0 0 0 0 
+room_state.WAIT_GEN_LOW 0 0 1 1 0 
+room_state.WAIT_GEN_HIGH 0 1 0 1 0 
+room_state.PLAYING 1 0 0 1 0 
+room_state.FINISHED 0 0 0 1 1 
+
 State Machine - |FrenzyRemastered|maze:MAZE|state
 Name state.GENERATE_WALLS state.MAKE_EXIT state.GENERATE_EXIT state.RESERVE_LOCATIONS state.SELECT_SPAWN state.CREATE_BORDER state.CLEAR_GRID state.IDLE state.DONE 
 state.IDLE 0 0 0 0 0 0 0 0 0 

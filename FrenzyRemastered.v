@@ -2,11 +2,17 @@ module FrenzyRemastered(
     input CLOCK_50,
     input [3:0] KEY,
     input [9:0] SW,
-    // ADC joystick connections
+    input start_button,
+    // UART joystick data
+    input [9:0] joystick_x_uart,
+    input [9:0] joystick_y_uart,
+    input joystick_valid,
+    // Retained ADC connections
     output ADC_CONVST,
     output ADC_SCK,
     output ADC_SDI,
     input ADC_SDO,
+    output [9:0] LEDR,
     // VGA connections
     output [7:0] VGA_R,
     output [7:0] VGA_G,
@@ -17,70 +23,236 @@ module FrenzyRemastered(
     output VGA_SYNC_N,
     output VGA_CLK
 );
+    // ------------------------------------------------------------
+    // ADC outputs retained for existing pin assignments
+    // The new player module uses UART instead.
+    // ------------------------------------------------------------
+    assign ADC_CONVST = 1'b0;
+    assign ADC_SCK    = 1'b0;
+    assign ADC_SDI    = 1'b0;
+    // ------------------------------------------------------------
+    // Debug joystick outputs
+    // ------------------------------------------------------------
+    wire [11:0] debug_joystick_x;
+    wire [11:0] debug_joystick_y;
+    assign LEDR[9:0] = debug_joystick_y[11:2];
+    // ------------------------------------------------------------
+    // VGA timing
+    // ------------------------------------------------------------
     wire [9:0] pixel_x;
     wire [9:0] pixel_y;
     wire display_active;
+    // ------------------------------------------------------------
+    // Maze connections
+    // ------------------------------------------------------------
     wire [4:0] read_row;
     wire [4:0] read_col;
     wire [3:0] cell_data;
     wire generation_complete;
-    wire [9:0] player_x;
-    wire [9:0] player_y;
-	 wire moving;
-	 wire facing_right;
-	 wire [3:0] player_frame;
     wire [9:0] spawn_x;
     wire [9:0] spawn_y;
+    wire exit_reached;
     reg new_room;
     reg spawn_player;
-    reg movement_enable;
-    reg key2_previous;
-    reg game_started;
+    reg room_movement_enable;
+    // ------------------------------------------------------------
+    // Player connections
+    // ------------------------------------------------------------
+    wire [9:0] player_x;
+    wire [9:0] player_y;
+    wire moving;
+    wire facing_right;
+    wire [3:0] player_frame;
+    wire player_visible;
+    wire player_movement_enable;
+    // ------------------------------------------------------------
+    // Game control connections
+    // ------------------------------------------------------------
+    wire game_start;
+    wire game_active;
+    wire respawn_request;
+    reg respawn_complete;
+    wire [1:0] lives;
+    wire [1:0] screen_state;
+    // Temporary placeholder until collision detection
+    // is connected.
+    wire player_died = 1'b0;
+    // Temporary placeholder until enemy defeat signals
+    // are connected.
+    wire enemy_defeated = 1'b0;
+    // ------------------------------------------------------------
+    // Room progression
+    // ------------------------------------------------------------
+    localparam WAIT_START       = 3'd0;
+    localparam WAIT_GEN_LOW     = 3'd1;
+    localparam WAIT_GEN_HIGH    = 3'd2;
+    localparam PLAYING          = 3'd3;
+    localparam RESPAWN_GEN_LOW  = 3'd4;
+    localparam RESPAWN_GEN_HIGH = 3'd5;
+    localparam FINISHED         = 3'd6;
+    reg [2:0] room_state;
     reg [1:0] room_number;
-    wire exit_reached;
-    // ------------------------------------------------
-    // Room progression and player control
-    // ------------------------------------------------
+    reg level_up;
+    // ------------------------------------------------------------
+    // Room progression and respawning
+    // ------------------------------------------------------------
     always @(posedge CLOCK_50 or negedge KEY[0]) begin
         if (!KEY[0]) begin
             new_room <= 1'b0;
             spawn_player <= 1'b0;
-            movement_enable <= 1'b0;
-            key2_previous <= 1'b1;
-            game_started <= 1'b0;
+            room_movement_enable <= 1'b0;
+            respawn_complete <= 1'b0;
             room_number <= 2'd0;
+            room_state <= WAIT_START;
+            level_up <= 1'b0;
         end
         else begin
+            // Default pulse signals
             new_room <= 1'b0;
             spawn_player <= 1'b0;
-            key2_previous <= KEY[2];
-            // Start Room 1 only once
-            if (!game_started && key2_previous && !KEY[2]) begin
-                game_started <= 1'b1;
-                room_number <= 2'd1;
-                new_room <= 1'b1;
-                movement_enable <= 1'b0;
-            end
-            // Automatically start the next room
-            else if (game_started && generation_complete && exit_reached && room_number < 2'd3) begin
-                room_number <= room_number + 1'b1;
-                new_room <= 1'b1;
-                movement_enable <= 1'b0;
-            end
-            // Place player when the newly generated room is ready
-            else if (game_started && generation_complete && !movement_enable) begin
-                spawn_player <= 1'b1;
-                movement_enable <= 1'b1;
-            end
+            respawn_complete <= 1'b0;
+            level_up <= 1'b0;
+            case (room_state)
+                // ----------------------------------------
+                // Wait for the Start Game button
+                // ----------------------------------------
+                WAIT_START: begin
+                    room_movement_enable <= 1'b0;
+                    if (game_start) begin
+                        room_number <= 2'd1;
+                        new_room <= 1'b1;
+                        room_state <= WAIT_GEN_LOW;
+                    end
+                end
+                // ----------------------------------------
+                // Initial maze generation
+                // ----------------------------------------
+                WAIT_GEN_LOW: begin
+                    room_movement_enable <= 1'b0;
+                    if (!generation_complete)
+                        room_state <= WAIT_GEN_HIGH;
+                end
+                WAIT_GEN_HIGH: begin
+                    if (generation_complete) begin
+                        spawn_player <= 1'b1;
+                        room_movement_enable <= 1'b1;
+                        room_state <= PLAYING;
+                    end
+                end
+                // ----------------------------------------
+                // Active gameplay
+                // ----------------------------------------
+                PLAYING: begin
+                    if (respawn_request) begin
+                        room_movement_enable <= 1'b0;
+                        new_room <= 1'b1;
+                        room_state <= RESPAWN_GEN_LOW;
+                    end
+                    else if (exit_reached) begin
+                        room_movement_enable <= 1'b0;
+                        if (room_number < 2'd3) begin
+                            room_number <= room_number + 1'b1;
+                            level_up <= 1'b1;
+                            new_room <= 1'b1;
+                            room_state <= WAIT_GEN_LOW;
+                        end
+                        else begin
+                            room_state <= FINISHED;
+                        end
+                    end
+                end
+                // ----------------------------------------
+                // Wait for death-respawn generation
+                // ----------------------------------------
+                RESPAWN_GEN_LOW: begin
+                    room_movement_enable <= 1'b0;
+                    if (!generation_complete)
+                        room_state <= RESPAWN_GEN_HIGH;
+                end
+                RESPAWN_GEN_HIGH: begin
+                    if (generation_complete) begin
+                        spawn_player <= 1'b1;
+                        room_movement_enable <= 1'b1;
+                        respawn_complete <= 1'b1;
+                        room_state <= PLAYING;
+                    end
+                end
+                // ----------------------------------------
+                // Completed final room
+                // ----------------------------------------
+                FINISHED: begin
+                    room_movement_enable <= 1'b0;
+                end
+                default: begin
+                    room_state <= WAIT_START;
+                    room_movement_enable <= 1'b0;
+                end
+            endcase
         end
     end
+    // ------------------------------------------------------------
+    // Player movement enable
+    // ------------------------------------------------------------
+    assign player_movement_enable = game_active && room_movement_enable;
+    assign player_visible = game_active && room_movement_enable;
+    // ------------------------------------------------------------
+    // VGA controller
+    // ------------------------------------------------------------
     vga_controller VGA(.clk(CLOCK_50), .rst(KEY[0]), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .VGA_HS(VGA_HS), .VGA_VS(VGA_VS), .VGA_BLANK_N(VGA_BLANK_N),
 							  .VGA_SYNC_N(VGA_SYNC_N), .VGA_CLK(VGA_CLK));
-    maze MAZE(.clk(CLOCK_50), .rst(KEY[0]), .new_room(new_room), .read_row(read_row), .read_col(read_col), .cell_data(cell_data), .generation_complete(generation_complete), .spawn_x(spawn_x),
-				  .spawn_y(spawn_y), .player_x(player_x), .player_y(player_y), .exit_reached(exit_reached));
-    player PLAYER(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .spawn_player(spawn_player), .movement_enable(movement_enable), .spawn_x(spawn_x), .spawn_y(spawn_y), .ADC_CONVST(ADC_CONVST),
-						.ADC_SCK(ADC_SCK), .ADC_SDI(ADC_SDI), .ADC_SDO(ADC_SDO), .player_x(player_x), .player_y(player_y), .moving(moving), .facing_right(facing_right));
-	 player_animation ANIMATION(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .moving(moving), .facing_right(facing_right), .shooting(1'b0), .frame_select(player_frame));
-    maze_renderer RENDERER(.pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .cell_data(cell_data), .read_row(read_row), .read_col(read_col), .player_x(player_x),
-									.player_y(player_y), .player_frame(player_frame), .VGA_R(VGA_R), .VGA_G(VGA_G), .VGA_B(VGA_B));
+    // ------------------------------------------------------------
+    // Game controls
+    // ------------------------------------------------------------
+    game_controls CONTROLS(.clk(CLOCK_50), .rst(KEY[0]), .start_button(start_button), .player_died(player_died), .respawn_complete(respawn_complete), .game_start(game_start),
+        .game_active(game_active), .respawn_request(respawn_request), .lives(lives), .screen_state(screen_state) );
+    // ------------------------------------------------------------
+    // Maze generator
+    // ------------------------------------------------------------
+    maze MAZE(.clk(CLOCK_50), .rst(KEY[0]), .new_room(new_room), .read_row(read_row), .read_col(read_col), .cell_data(cell_data), .generation_complete(generation_complete),
+				  .spawn_x(spawn_x), .spawn_y(spawn_y), .player_x(player_x), .player_y(player_y), .exit_reached(exit_reached));
+    // ------------------------------------------------------------
+    // Player
+    // ------------------------------------------------------------
+    player PLAYER(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .spawn_player(spawn_player), .movement_enable(player_movement_enable), .spawn_x(spawn_x), .spawn_y(spawn_y),
+						.joystick_x_uart(joystick_x_uart), .joystick_y_uart(joystick_y_uart), .joystick_valid(joystick_valid), .player_x(player_x), .player_y(player_y), .moving(moving),
+						.facing_right(facing_right), .debug_joystick_x(debug_joystick_x), .debug_joystick_y(debug_joystick_y) );
+    // ------------------------------------------------------------
+    // Player animation
+    // ------------------------------------------------------------
+    player_animation ANIMATION(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .moving(moving), .facing_right(facing_right), .shooting(1'b0), .frame_select(player_frame));
+    // ------------------------------------------------------------
+    // Maze and player renderer
+    // ------------------------------------------------------------
+    wire [7:0] maze_R;
+    wire [7:0] maze_G;
+    wire [7:0] maze_B;
+    maze_renderer RENDERER(.pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .cell_data(cell_data), .player_x(player_x), .player_y(player_y),
+									.player_frame(player_frame), .player_visible(player_visible), .read_row(read_row), .read_col(read_col), .VGA_R(maze_R), .VGA_G(maze_G), .VGA_B(maze_B));
+    // ------------------------------------------------------------
+    // Screen images
+    // ------------------------------------------------------------
+    wire screen_pixel_active;
+    wire [7:0] screen_R;
+    wire [7:0] screen_G;
+    wire [7:0] screen_B;
+    screen_rom SCREENS(.clk(VGA_CLK), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .screen_state(screen_state), .pixel_active(screen_pixel_active), .VGA_R(screen_R),
+							  .VGA_G(screen_G), .VGA_B(screen_B));
+    // ------------------------------------------------------------
+    // Score and HUD
+    // ------------------------------------------------------------
+    wire hud_pixel_active;
+    wire [7:0] hud_R;
+    wire [7:0] hud_G;
+    wire [7:0] hud_B;
+    score SCORE(.clk(CLOCK_50), .rst(KEY[0]), .enemy_defeated(enemy_defeated), .level_up(level_up), .pixel_x(pixel_x), .pixel_y(pixel_y), .lives(lives), .display_active(display_active),
+					 .pixel_active(hud_pixel_active), .VGA_R(hud_R), .VGA_G(hud_G), .VGA_B(hud_B));
+    // ------------------------------------------------------------
+    // Final VGA color selection
+    //
+    // Screen images take priority over gameplay.
+    // HUD takes priority over the maze during gameplay.
+    // ------------------------------------------------------------
+    assign VGA_R = screen_pixel_active ? screen_R : hud_pixel_active ? hud_R : maze_R;
+    assign VGA_G = screen_pixel_active ? screen_G : hud_pixel_active ? hud_G : maze_G;
+    assign VGA_B = screen_pixel_active ? screen_B : hud_pixel_active ? hud_B : maze_B;
 endmodule

@@ -42,6 +42,11 @@ module maze(
     reg wall_h_here;
     reg wall_v_here;
     integer exit_check;
+	 wire [10:0] player_center_x;
+	 wire [10:0] player_center_y;
+	 integer player_cell_index;
+	 reg [3:0] player_cell_data;
+	 reg exit_reached_reg;
     // ------------------------------------------------------------
     // Cell types
     // ------------------------------------------------------------
@@ -137,13 +142,12 @@ module maze(
     // ------------------------------------------------------------
     // LFSR random-number generator
     // ------------------------------------------------------------
-    always @(posedge clk or negedge rst) begin
-        if (!rst)
-            lfsr <= 16'd68;
-        else
-            lfsr <= {lfsr[14:0],
-                     lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};
-    end
+    initial begin
+		  lfsr = 16'd68;
+	 end
+	 always @(posedge clk) begin
+		  lfsr <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};
+	 end
     // ------------------------------------------------------------
     // Random exit candidate generation
     //
@@ -355,12 +359,29 @@ module maze(
             endcase
         end
     end
-    // ------------------------------------------------------------
-    // VGA-facing memory interface and Instances Data
-    // ------------------------------------------------------------
-    assign cell_data = maze_memory[(read_row * 12) + read_col];
-    assign generation_complete = (state == DONE);
+	 // ------------------------------------------------------------
+	 // VGA-facing memory interface and instance data
+	 // ------------------------------------------------------------
+	 assign cell_data = maze_memory[(read_row * 12) + read_col];
+	 assign generation_complete = (state == DONE);
 	 assign spawn_x = 10'd104 + (spawn_col * 10'd36) + 10'd12;
-	assign spawn_y = 10'd24  + (spawn_row * 10'd36) + 10'd6;
+	 assign spawn_y = 10'd24  + (spawn_row * 10'd36) + 10'd6;
+	 // ------------------------------------------------------------
+	 // Player exit detection
+	 // ------------------------------------------------------------
+	 assign player_center_x = {1'b0, player_x} + 11'd6;
+	 assign player_center_y = {1'b0, player_y} + 11'd12;
+	 always @(*) begin
+		  exit_reached_reg = 1'b0;
+		  player_cell_index = 0;
+		  player_cell_data = EMPTY;
+		  if ((player_center_x >= 11'd104) && (player_center_x < 11'd536) && (player_center_y >= 11'd24) && (player_center_y < 11'd456)) begin
+			   player_cell_index = (((player_center_y - 11'd24) / 11'd36) * 12) + ((player_center_x - 11'd104) / 11'd36);
+			   player_cell_data = maze_memory[player_cell_index];
+			   if ((player_cell_data == EXIT) || (player_cell_data == EXIT_H_END) || (player_cell_data == EXIT_V_END))
+					 exit_reached_reg = 1'b1;
+		  end
+	 end
+	 assign exit_reached = exit_reached_reg;
 endmodule
 
