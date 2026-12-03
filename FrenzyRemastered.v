@@ -3,16 +3,8 @@ module FrenzyRemastered(
     input [3:0] KEY,
     input [9:0] SW,
     input start_button,
-    // UART joystick data
-    input [9:0] joystick_x_uart,
-    input [9:0] joystick_y_uart,
-    input joystick_valid,
-    // Retained ADC connections
-    output ADC_CONVST,
-    output ADC_SCK,
-    output ADC_SDI,
-    input ADC_SDO,
-    output [9:0] LEDR,
+    // UART joystick connection
+	 input joystick_uart_rx,
     // VGA connections
     output [7:0] VGA_R,
     output [7:0] VGA_G,
@@ -24,24 +16,19 @@ module FrenzyRemastered(
     output VGA_CLK
 );
     // ------------------------------------------------------------
-    // ADC outputs retained for existing pin assignments
-    // The new player module uses UART instead.
-    // ------------------------------------------------------------
-    assign ADC_CONVST = 1'b0;
-    assign ADC_SCK    = 1'b0;
-    assign ADC_SDI    = 1'b0;
-    // ------------------------------------------------------------
-    // Debug joystick outputs
-    // ------------------------------------------------------------
-    wire [11:0] debug_joystick_x;
-    wire [11:0] debug_joystick_y;
-    assign LEDR[9:0] = debug_joystick_y[11:2];
-    // ------------------------------------------------------------
     // VGA timing
     // ------------------------------------------------------------
     wire [9:0] pixel_x;
     wire [9:0] pixel_y;
     wire display_active;
+	 // ------------------------------------------------------------
+    // UART joystick connections
+    // ------------------------------------------------------------
+    wire [9:0] joystick_x_uart;
+    wire [9:0] joystick_y_uart;
+    wire joystick_valid;
+    wire [11:0] debug_joystick_x;
+    wire [11:0] debug_joystick_y;
     // ------------------------------------------------------------
     // Maze connections
     // ------------------------------------------------------------
@@ -74,11 +61,8 @@ module FrenzyRemastered(
     reg respawn_complete;
     wire [1:0] lives;
     wire [1:0] screen_state;
-    // Temporary placeholder until collision detection
-    // is connected.
+    // Temporary placeholders
     wire player_died = 1'b0;
-    // Temporary placeholder until enemy defeat signals
-    // are connected.
     wire enemy_defeated = 1'b0;
     // ------------------------------------------------------------
     // Room progression
@@ -195,39 +179,49 @@ module FrenzyRemastered(
     // ------------------------------------------------------------
     assign player_movement_enable = game_active && room_movement_enable;
     assign player_visible = game_active && room_movement_enable;
+	 // ------------------------------------------------------------
+	 // UART Joystick
+	 // ------------------------------------------------------------
+	 joystick_uart JOYSTICK(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .uart_rx(joystick_uart_rx), .joystick_x(joystick_x_uart), 
+									.joystick_y(joystick_y_uart), .joystick_valid(joystick_valid));
     // ------------------------------------------------------------
     // VGA controller
     // ------------------------------------------------------------
-    vga_controller VGA(.clk(CLOCK_50), .rst(KEY[0]), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .VGA_HS(VGA_HS), .VGA_VS(VGA_VS), .VGA_BLANK_N(VGA_BLANK_N),
-							  .VGA_SYNC_N(VGA_SYNC_N), .VGA_CLK(VGA_CLK));
+    vga_controller VGA(.clk(CLOCK_50), .rst(KEY[0]), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), 
+							  .VGA_HS(VGA_HS), .VGA_VS(VGA_VS), .VGA_BLANK_N(VGA_BLANK_N), .VGA_SYNC_N(VGA_SYNC_N), .VGA_CLK(VGA_CLK));
     // ------------------------------------------------------------
     // Game controls
     // ------------------------------------------------------------
-    game_controls CONTROLS(.clk(CLOCK_50), .rst(KEY[0]), .start_button(start_button), .player_died(player_died), .respawn_complete(respawn_complete), .game_start(game_start),
-        .game_active(game_active), .respawn_request(respawn_request), .lives(lives), .screen_state(screen_state) );
+    game_controls CONTROLS(.clk(CLOCK_50), .rst(KEY[0]), .start_button(start_button), .player_died(player_died), 
+									.respawn_complete(respawn_complete), .game_start(game_start), .game_active(game_active), 
+									.respawn_request(respawn_request), .lives(lives), .screen_state(screen_state) );
     // ------------------------------------------------------------
     // Maze generator
     // ------------------------------------------------------------
-    maze MAZE(.clk(CLOCK_50), .rst(KEY[0]), .new_room(new_room), .read_row(read_row), .read_col(read_col), .cell_data(cell_data), .generation_complete(generation_complete),
-				  .spawn_x(spawn_x), .spawn_y(spawn_y), .player_x(player_x), .player_y(player_y), .exit_reached(exit_reached));
+    maze MAZE(.clk(CLOCK_50), .rst(KEY[0]), .new_room(new_room), .read_row(read_row), .read_col(read_col), .cell_data(cell_data), 
+				  .generation_complete(generation_complete), .spawn_x(spawn_x), .spawn_y(spawn_y), .player_x(player_x), 
+				  .player_y(player_y), .exit_reached(exit_reached));
     // ------------------------------------------------------------
     // Player
     // ------------------------------------------------------------
-    player PLAYER(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .spawn_player(spawn_player), .movement_enable(player_movement_enable), .spawn_x(spawn_x), .spawn_y(spawn_y),
-						.joystick_x_uart(joystick_x_uart), .joystick_y_uart(joystick_y_uart), .joystick_valid(joystick_valid), .player_x(player_x), .player_y(player_y), .moving(moving),
-						.facing_right(facing_right), .debug_joystick_x(debug_joystick_x), .debug_joystick_y(debug_joystick_y) );
+    player PLAYER(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .spawn_player(spawn_player), .movement_enable(player_movement_enable), 
+						.spawn_x(spawn_x), .spawn_y(spawn_y), .joystick_x_uart(joystick_x_uart), .joystick_y_uart(joystick_y_uart), 
+						.joystick_valid(joystick_valid), .player_x(player_x), .player_y(player_y), .moving(moving), .facing_right(facing_right), 
+						.debug_joystick_x(debug_joystick_x), .debug_joystick_y(debug_joystick_y) );
     // ------------------------------------------------------------
     // Player animation
     // ------------------------------------------------------------
-    player_animation ANIMATION(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .moving(moving), .facing_right(facing_right), .shooting(1'b0), .frame_select(player_frame));
+    player_animation ANIMATION(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .moving(moving), .facing_right(facing_right), .shooting(1'b0),
+										 .frame_select(player_frame));
     // ------------------------------------------------------------
     // Maze and player renderer
     // ------------------------------------------------------------
     wire [7:0] maze_R;
     wire [7:0] maze_G;
     wire [7:0] maze_B;
-    maze_renderer RENDERER(.pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .cell_data(cell_data), .player_x(player_x), .player_y(player_y),
-									.player_frame(player_frame), .player_visible(player_visible), .read_row(read_row), .read_col(read_col), .VGA_R(maze_R), .VGA_G(maze_G), .VGA_B(maze_B));
+    maze_renderer RENDERER(.pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .cell_data(cell_data), .player_x(player_x), 
+									.player_y(player_y), .player_frame(player_frame), .player_visible(player_visible), .read_row(read_row), 
+									.read_col(read_col), .VGA_R(maze_R), .VGA_G(maze_G), .VGA_B(maze_B));
     // ------------------------------------------------------------
     // Screen images
     // ------------------------------------------------------------
@@ -235,8 +229,8 @@ module FrenzyRemastered(
     wire [7:0] screen_R;
     wire [7:0] screen_G;
     wire [7:0] screen_B;
-    screen_rom SCREENS(.clk(VGA_CLK), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .screen_state(screen_state), .pixel_active(screen_pixel_active), .VGA_R(screen_R),
-							  .VGA_G(screen_G), .VGA_B(screen_B));
+    screen_rom SCREENS(.clk(VGA_CLK), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .screen_state(screen_state), 
+						     .pixel_active(screen_pixel_active), .VGA_R(screen_R), .VGA_G(screen_G), .VGA_B(screen_B));
     // ------------------------------------------------------------
     // Score and HUD
     // ------------------------------------------------------------
@@ -244,11 +238,10 @@ module FrenzyRemastered(
     wire [7:0] hud_R;
     wire [7:0] hud_G;
     wire [7:0] hud_B;
-    score SCORE(.clk(CLOCK_50), .rst(KEY[0]), .enemy_defeated(enemy_defeated), .level_up(level_up), .pixel_x(pixel_x), .pixel_y(pixel_y), .lives(lives), .display_active(display_active),
-					 .pixel_active(hud_pixel_active), .VGA_R(hud_R), .VGA_G(hud_G), .VGA_B(hud_B));
+    score SCORE(.clk(CLOCK_50), .rst(KEY[0]), .enemy_defeated(enemy_defeated), .level_up(level_up), .pixel_x(pixel_x), .pixel_y(pixel_y), 
+					 .lives(lives), .display_active(display_active), .pixel_active(hud_pixel_active), .VGA_R(hud_R), .VGA_G(hud_G), .VGA_B(hud_B));
     // ------------------------------------------------------------
     // Final VGA color selection
-    //
     // Screen images take priority over gameplay.
     // HUD takes priority over the maze during gameplay.
     // ------------------------------------------------------------

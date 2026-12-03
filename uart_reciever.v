@@ -2,11 +2,9 @@ module uart_receiver(
     input CLOCK_50,
     input reset_n,
     input uart_rx,
-
     output reg [7:0] rx_data,
     output reg rx_valid
 );
-
 	 //Parameters for Arduino
     parameter CLOCK_FREQ = 50000000;
     parameter BAUD_RATE = 9600;
@@ -41,9 +39,7 @@ module uart_receiver(
             rx_sync_2 <= rx_sync_1;
         end
     end
-
     always @(posedge CLOCK_50 or negedge reset_n) begin
-
 		  //Reset section
         if (!reset_n) begin
             state <= IDLE;
@@ -53,18 +49,14 @@ module uart_receiver(
             rx_data <= 0;
             rx_valid <= 0;
         end
-
         else begin
-
             // Default: valid is a one-clock-cycle pulse
             rx_valid <= 1'b0;
-
             case (state)
 					 //Idle State starting waits for new uart signal from arduino
                 IDLE: begin
                     clock_count <= 0;
                     bit_index <= 0;
-
                     if (rx_sync_2 == 1'b0) begin
                         state <= START;
                     end
@@ -88,11 +80,8 @@ module uart_receiver(
 					 //Starts collection of bits
                 DATA: begin
                     if (clock_count == CLKS_PER_BIT - 1) begin
-
                         clock_count <= 0;
-
                         data_buffer[bit_index] <= rx_sync_2;
-
                         if (bit_index == 3'd7) begin
                             bit_index <= 0;
                             state <= STOP;
@@ -108,10 +97,8 @@ module uart_receiver(
 					 //Detects 
                 STOP: begin
                     if (clock_count == CLKS_PER_BIT - 1) begin
-
                         clock_count <= 0;
                         state <= IDLE;
-
                         if (rx_sync_2 == 1'b1) begin
                             rx_data <= data_buffer;
                             rx_valid <= 1'b1;
@@ -121,14 +108,11 @@ module uart_receiver(
                         clock_count <= clock_count + 1'b1;
                     end
                 end
-
                 default: begin
                     state <= IDLE;
                     clock_count <= 0;
                 end
-
             endcase
         end
     end
-
 endmodule
