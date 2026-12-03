@@ -6,6 +6,7 @@ module maze_renderer(
 	 input [9:0] player_x,
  	 input [9:0] player_y,
 	 input [3:0] player_frame,
+	 input player_visible,
     output wire [4:0] read_row,
     output wire [4:0] read_col,
     output wire [7:0] VGA_R,

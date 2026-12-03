@@ -127,7 +127,13 @@ module FrenzyRemastered(
                 // Active gameplay
                 // ----------------------------------------
                 PLAYING: begin
-                    if (respawn_request) begin
+                    if (game_start) begin
+                        room_number <= 2'd1;
+                        room_movement_enable <= 1'b0;
+                        new_room <= 1'b1;
+                        room_state <= WAIT_GEN_LOW;
+                    end
+                    else if (respawn_request) begin
                         room_movement_enable <= 1'b0;
                         new_room <= 1'b1;
                         room_state <= RESPAWN_GEN_LOW;
@@ -166,6 +172,11 @@ module FrenzyRemastered(
                 // ----------------------------------------
                 FINISHED: begin
                     room_movement_enable <= 1'b0;
+                    if (game_start) begin
+                        room_number <= 2'd1;
+                        new_room <= 1'b1;
+                        room_state <= WAIT_GEN_LOW;
+                    end
                 end
                 default: begin
                     room_state <= WAIT_START;
@@ -194,7 +205,7 @@ module FrenzyRemastered(
     // ------------------------------------------------------------
     game_controls CONTROLS(.clk(CLOCK_50), .rst(KEY[0]), .start_button(start_button), .player_died(player_died), 
 									.respawn_complete(respawn_complete), .game_start(game_start), .game_active(game_active), 
-									.respawn_request(respawn_request), .lives(lives), .screen_state(screen_state) );
+									.respawn_request(respawn_request), .fire(fire), .lives(lives), .screen_state(screen_state) );
     // ------------------------------------------------------------
     // Maze generator
     // ------------------------------------------------------------
@@ -225,12 +236,37 @@ module FrenzyRemastered(
     // ------------------------------------------------------------
     // Screen images
     // ------------------------------------------------------------
-    wire screen_pixel_active;
+    wire [16:0] scaled_x_product;
+    wire [16:0] scaled_y_product;
+    wire [6:0] screen_x;
+    wire [6:0] screen_y;
+    wire [13:0] screen_pixel_addr;
+    assign scaled_x_product = pixel_x * 17'd108;
+    assign scaled_y_product = pixel_y * 17'd108;
+    assign screen_x = scaled_x_product / 17'd640;
+    assign screen_y = scaled_y_product / 17'd480;
+    assign screen_pixel_addr =  ({7'd0, screen_y} * 14'd108) + {7'd0, screen_x};
+    reg [1:0] screen_select_delayed;
+    reg screen_pixel_active;
+    always @(posedge VGA_CLK or negedge KEY[0]) begin
+        if (!KEY[0]) begin
+            screen_select_delayed <= 2'd0;
+            screen_pixel_active <= 1'b0;
+        end
+        else begin
+            screen_select_delayed <= screen_state;
+            screen_pixel_active <= display_active && (screen_state != 2'd3);
+        end
+    end
+    wire [2:0] screen_pixel;
+    game_screens_rom SCREENS(.clk(VGA_CLK), .screen_select(screen_select_delayed), .pixel_addr(screen_pixel_addr),
+									  .screen_pixel(screen_pixel));
     wire [7:0] screen_R;
     wire [7:0] screen_G;
     wire [7:0] screen_B;
-    screen_rom SCREENS(.clk(VGA_CLK), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_active(display_active), .screen_state(screen_state), 
-						     .pixel_active(screen_pixel_active), .VGA_R(screen_R), .VGA_G(screen_G), .VGA_B(screen_B));
+    assign screen_R = screen_pixel[2] ? 8'hFF : 8'h00;
+    assign screen_G = screen_pixel[1] ? 8'hFF : 8'h00;
+    assign screen_B = screen_pixel[0] ? 8'hFF : 8'h00;
     // ------------------------------------------------------------
     // Score and HUD
     // ------------------------------------------------------------

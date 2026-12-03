@@ -1,17 +1,17 @@
-Fitter Status : Successful - Mon Nov 23 16:20:18 2026
+Fitter Status : Successful - Thu Dec  3 13:59:29 2026
 Quartus Prime Version : 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 Revision Name : FrenzyRemastered
 Top-level Entity Name : FrenzyRemastered
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 5,140 / 32,070 ( 16 % )
-Total registers : 907
-Total pins : 58 / 457 ( 13 % )
+Logic utilization (in ALMs) : 5,876 / 32,070 ( 18 % )
+Total registers : 968
+Total pins : 46 / 457 ( 10 % )
 Total virtual pins : 0
 Total block memory bits : 0 / 4,065,280 ( 0 % )
 Total RAM Blocks : 0 / 397 ( 0 % )
-Total DSP Blocks : 0 / 87 ( 0 % )
+Total DSP Blocks : 3 / 87 ( 3 % )
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0
 Total HSSI TX PCSs : 0

@@ -1,5 +1,5 @@
 Flow report for FrenzyRemastered
-Mon Nov 23 16:20:31 2026
+Thu Dec  3 13:59:44 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -41,19 +41,19 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Flow Summary                                                                     ;
 +---------------------------------+------------------------------------------------+
-; Flow Status                     ; Successful - Mon Nov 23 16:20:24 2026          ;
+; Flow Status                     ; Successful - Thu Dec  3 13:59:36 2026          ;
 ; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; FrenzyRemastered                               ;
 ; Top-level Entity Name           ; FrenzyRemastered                               ;
 ; Family                          ; Cyclone V                                      ;
 ; Device                          ; 5CSEMA5F31C6                                   ;
 ; Timing Models                   ; Final                                          ;
-; Logic utilization (in ALMs)     ; 5,140 / 32,070 ( 16 % )                        ;
-; Total registers                 ; 907                                            ;
-; Total pins                      ; 58 / 457 ( 13 % )                              ;
+; Logic utilization (in ALMs)     ; 5,876 / 32,070 ( 18 % )                        ;
+; Total registers                 ; 968                                            ;
+; Total pins                      ; 46 / 457 ( 10 % )                              ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 0 / 4,065,280 ( 0 % )                          ;
-; Total DSP Blocks                ; 0 / 87 ( 0 % )                                 ;
+; Total DSP Blocks                ; 3 / 87 ( 3 % )                                 ;
 ; Total HSSI RX PCSs              ; 0                                              ;
 ; Total HSSI PMA RX Deserializers ; 0                                              ;
 ; Total HSSI TX PCSs              ; 0                                              ;
@@ -68,7 +68,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/23/2026 16:10:50 ;
+; Start date & time ; 12/03/2026 13:49:24 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; FrenzyRemastered    ;
 +-------------------+---------------------+
@@ -79,7 +79,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name ; Section Id                        ;
 +-------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID               ; 184978422678649.179546825018464        ; --            ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID               ; 184978422678649.179632376411884        ; --            ; --          ; --                                ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_boundary_scan    ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_signal_integrity ;
@@ -89,6 +89,8 @@ https://fpgasoftware.intel.com/eula.
 ; PARTITION_COLOR                     ; -- (Not supported for targeted family) ; --            ; --          ; Top                               ;
 ; PARTITION_FITTER_PRESERVATION_LEVEL ; -- (Not supported for targeted family) ; --            ; --          ; Top                               ;
 ; PARTITION_NETLIST_TYPE              ; -- (Not supported for targeted family) ; --            ; --          ; Top                               ;
+; POWER_BOARD_THERMAL_MODEL           ; None (CONSERVATIVE)                    ; --            ; --          ; --                                ;
+; POWER_PRESET_COOLING_SOLUTION       ; 23 MM HEAT SINK WITH 200 LFPM AIRFLOW  ; --            ; --          ; --                                ;
 ; PROJECT_OUTPUT_DIRECTORY            ; output_files                           ; --            ; --          ; --                                ;
 +-------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
 
@@ -98,11 +100,11 @@ https://fpgasoftware.intel.com/eula.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:26     ; 3.6                     ; 5036 MB             ; 00:00:34                           ;
-; Fitter               ; 00:09:02     ; 1.1                     ; 8010 MB             ; 01:09:52                           ;
-; Assembler            ; 00:00:04     ; 1.0                     ; 5282 MB             ; 00:00:04                           ;
-; Timing Analyzer      ; 00:00:06     ; 4.7                     ; 5543 MB             ; 00:00:23                           ;
-; Total                ; 00:09:38     ; --                      ; --                  ; 01:10:53                           ;
+; Analysis & Synthesis ; 00:00:23     ; 2.7                     ; 5556 MB             ; 00:00:38                           ;
+; Fitter               ; 00:09:41     ; 1.1                     ; 7998 MB             ; 01:13:13                           ;
+; Assembler            ; 00:00:04     ; 1.0                     ; 5298 MB             ; 00:00:05                           ;
+; Timing Analyzer      ; 00:00:06     ; 5.1                     ; 5559 MB             ; 00:00:25                           ;
+; Total                ; 00:10:14     ; --                      ; --                  ; 01:14:21                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

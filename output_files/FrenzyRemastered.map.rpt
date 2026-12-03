@@ -1,5 +1,5 @@
 Analysis & Synthesis report for FrenzyRemastered
-Mon Nov 23 16:11:16 2026
+Thu Dec  3 13:49:47 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -13,30 +13,51 @@ Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
   5. Analysis & Synthesis Source Files Read
   6. Analysis & Synthesis Resource Usage Summary
   7. Analysis & Synthesis Resource Utilization by Entity
-  8. State Machine - |FrenzyRemastered|room_state
-  9. State Machine - |FrenzyRemastered|maze:MAZE|state
- 10. State Machine - |FrenzyRemastered|player:PLAYER|adc_state
- 11. Registers Removed During Synthesis
- 12. General Register Statistics
- 13. Inverted Register Statistics
- 14. Multiplexer Restructuring Statistics (Restructuring Performed)
- 15. Parameter Settings for User Entity Instance: maze:MAZE
- 16. Parameter Settings for User Entity Instance: player:PLAYER
- 17. Parameter Settings for User Entity Instance: maze_renderer:RENDERER
- 18. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod1
- 19. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod2
- 20. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Div0
- 21. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Mod1
- 22. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Div1
- 23. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Mod0
- 24. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Div1
- 25. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Div0
- 26. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod0
- 27. Port Connectivity Checks: "player_animation:ANIMATION"
- 28. Port Connectivity Checks: "player:PLAYER"
- 29. Post-Synthesis Netlist Statistics for Top Partition
- 30. Elapsed Time Per Partition
- 31. Analysis & Synthesis Messages
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. State Machine - |FrenzyRemastered|room_state
+ 10. State Machine - |FrenzyRemastered|game_controls:CONTROLS|state
+ 11. State Machine - |FrenzyRemastered|maze:MAZE|state
+ 12. State Machine - |FrenzyRemastered|joystick_uart:JOYSTICK|packet_state
+ 13. State Machine - |FrenzyRemastered|joystick_uart:JOYSTICK|uart_receiver:UART|state
+ 14. Registers Removed During Synthesis
+ 15. Removed Registers Triggering Further Register Optimizations
+ 16. General Register Statistics
+ 17. Inverted Register Statistics
+ 18. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 19. Parameter Settings for User Entity Instance: joystick_uart:JOYSTICK|uart_receiver:UART
+ 20. Parameter Settings for User Entity Instance: maze:MAZE
+ 21. Parameter Settings for User Entity Instance: maze_renderer:RENDERER
+ 22. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod1
+ 23. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod2
+ 24. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div0
+ 25. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div1
+ 26. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod0
+ 27. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div2
+ 28. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod1
+ 29. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod2
+ 30. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div3
+ 31. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div4
+ 32. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Div0
+ 33. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Mod1
+ 34. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Div1
+ 35. Parameter Settings for Inferred Entity Instance: maze_renderer:RENDERER|lpm_divide:Mod0
+ 36. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod3
+ 37. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod4
+ 38. Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod11
+ 39. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Div1
+ 40. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Div0
+ 41. Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Mod0
+ 42. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 43. Parameter Settings for Inferred Entity Instance: lpm_divide:Div1
+ 44. Port Connectivity Checks: "score:SCORE|player_sprite_rom:LIFE"
+ 45. Port Connectivity Checks: "score:SCORE"
+ 46. Port Connectivity Checks: "game_screens_rom:SCREENS"
+ 47. Port Connectivity Checks: "player_animation:ANIMATION"
+ 48. Port Connectivity Checks: "player:PLAYER"
+ 49. Port Connectivity Checks: "game_controls:CONTROLS"
+ 50. Post-Synthesis Netlist Statistics for Top Partition
+ 51. Elapsed Time Per Partition
+ 52. Analysis & Synthesis Messages
 
 
 
@@ -63,17 +84,17 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Mon Nov 23 16:11:15 2026          ;
+; Analysis & Synthesis Status     ; Successful - Thu Dec  3 13:49:47 2026          ;
 ; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; FrenzyRemastered                               ;
 ; Top-level Entity Name           ; FrenzyRemastered                               ;
 ; Family                          ; Cyclone V                                      ;
 ; Logic utilization (in ALMs)     ; N/A                                            ;
-; Total registers                 ; 860                                            ;
-; Total pins                      ; 58                                             ;
+; Total registers                 ; 923                                            ;
+; Total pins                      ; 46                                             ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 0                                              ;
-; Total DSP Blocks                ; 0                                              ;
+; Total DSP Blocks                ; 3                                              ;
 ; Total HSSI RX PCSs              ; 0                                              ;
 ; Total HSSI PMA RX Deserializers ; 0                                              ;
 ; Total HSSI TX PCSs              ; 0                                              ;
@@ -178,16 +199,16 @@ https://fpgasoftware.intel.com/eula.
 ; Number detected on machine ; 28          ;
 ; Maximum allowed            ; 16          ;
 ;                            ;             ;
-; Average used               ; 3.62        ;
+; Average used               ; 2.71        ;
 ; Maximum used               ; 16          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;  59.5%      ;
-;     Processor 3            ;  59.5%      ;
-;     Processor 4            ;  49.6%      ;
-;     Processor 5            ;  49.3%      ;
-;     Processor 6            ;  44.3%      ;
+;     Processor 2            ;  41.3%      ;
+;     Processor 3            ;  41.3%      ;
+;     Processor 4            ;  32.3%      ;
+;     Processor 5            ;  32.2%      ;
+;     Processor 6            ;  24.0%      ;
 ;     Processor 7            ;   0.0%      ;
 ;     Processor 8            ;   0.0%      ;
 ;     Processors 9-16        ;   0.0%      ;
@@ -199,11 +220,16 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------+---------+
 ; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                  ; Library ;
 +----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------+---------+
+; game_screens_rom.v               ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/game_screens_rom.v                 ;         ;
+; uart_reciever.v                  ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/uart_reciever.v                    ;         ;
+; joystick_uart.v                  ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/joystick_uart.v                    ;         ;
 ; FrenzyRemastered.v               ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v                 ;         ;
 ; vga_controller.v                 ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/vga_controller.v                   ;         ;
 ; maze.v                           ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v                             ;         ;
 ; maze_renderer.v                  ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v                    ;         ;
 ; player.v                         ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/player.v                           ;         ;
+; score.v                          ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v                            ;         ;
+; game_controls.v                  ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/game_controls.v                    ;         ;
 ; player_animation.v               ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/player_animation.v                 ;         ;
 ; player_sprite_rom.v              ; yes             ; User Verilog HDL File        ; C:/Users/meshewcv/Desktop/FrenzyRemastered/player_sprite_rom.v                ;         ;
 ; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_divide.tdf      ;         ;
@@ -213,16 +239,33 @@ https://fpgasoftware.intel.com/eula.
 ; db/lpm_divide_42m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_42m.tdf              ;         ;
 ; db/sign_div_unsign_7kh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_7kh.tdf         ;         ;
 ; db/alt_u_div_kse.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_kse.tdf               ;         ;
+; db/lpm_divide_ibm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_ibm.tdf              ;         ;
+; db/sign_div_unsign_olh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_olh.tdf         ;         ;
+; db/alt_u_div_mve.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_mve.tdf               ;         ;
+; db/lpm_divide_jbm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_jbm.tdf              ;         ;
+; db/sign_div_unsign_plh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_plh.tdf         ;         ;
+; db/alt_u_div_lve.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_lve.tdf               ;         ;
+; db/lpm_divide_h3m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_h3m.tdf              ;         ;
+; db/sign_div_unsign_klh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_klh.tdf         ;         ;
+; db/alt_u_div_eve.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_eve.tdf               ;         ;
+; db/lpm_divide_ebm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_ebm.tdf              ;         ;
 ; db/lpm_divide_gbm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_gbm.tdf              ;         ;
 ; db/sign_div_unsign_mlh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_mlh.tdf         ;         ;
 ; db/alt_u_div_ive.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_ive.tdf               ;         ;
 ; db/lpm_divide_j3m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_j3m.tdf              ;         ;
+; db/lpm_divide_l3m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_l3m.tdf              ;         ;
 ; db/lpm_divide_kbm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_kbm.tdf              ;         ;
 ; db/sign_div_unsign_qlh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_qlh.tdf         ;         ;
 ; db/alt_u_div_qve.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_qve.tdf               ;         ;
 ; db/lpm_divide_52m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_52m.tdf              ;         ;
 ; db/sign_div_unsign_8kh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_8kh.tdf         ;         ;
 ; db/alt_u_div_mse.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_mse.tdf               ;         ;
+; db/lpm_divide_2dm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_2dm.tdf              ;         ;
+; db/sign_div_unsign_8nh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_8nh.tdf         ;         ;
+; db/alt_u_div_m2f.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_m2f.tdf               ;         ;
+; db/lpm_divide_qbm.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_qbm.tdf              ;         ;
+; db/sign_div_unsign_0mh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_0mh.tdf         ;         ;
+; db/alt_u_div_60f.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_60f.tdf               ;         ;
 +----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------+---------+
 
 
@@ -231,25 +274,25 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 5343           ;
+; Estimate of Logic utilization (ALMs needed) ; 6123           ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 8188           ;
-;     -- 7 input functions                    ; 200            ;
-;     -- 6 input functions                    ; 2288           ;
-;     -- 5 input functions                    ; 1785           ;
-;     -- 4 input functions                    ; 1144           ;
-;     -- <=3 input functions                  ; 2771           ;
+; Combinational ALUT usage for logic          ; 9708           ;
+;     -- 7 input functions                    ; 207            ;
+;     -- 6 input functions                    ; 2317           ;
+;     -- 5 input functions                    ; 1822           ;
+;     -- 4 input functions                    ; 1370           ;
+;     -- <=3 input functions                  ; 3992           ;
 ;                                             ;                ;
-; Dedicated logic registers                   ; 860            ;
+; Dedicated logic registers                   ; 923            ;
 ;                                             ;                ;
-; I/O pins                                    ; 58             ;
+; I/O pins                                    ; 46             ;
 ;                                             ;                ;
-; Total DSP Blocks                            ; 0              ;
+; Total DSP Blocks                            ; 3              ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 840            ;
-; Total fan-out                               ; 38868          ;
-; Average fan-out                             ; 4.24           ;
+; Maximum fan-out                             ; 899            ;
+; Total fan-out                               ; 43523          ;
+; Average fan-out                             ; 4.06           ;
 +---------------------------------------------+----------------+
 
 
@@ -258,8 +301,20 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
 ; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                      ; Entity Name         ; Library Name ;
 +-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
-; |FrenzyRemastered                         ; 8188 (20)           ; 860 (10)                  ; 0                 ; 0          ; 58   ; 0            ; |FrenzyRemastered                                                                                                                        ; FrenzyRemastered    ; work         ;
-;    |maze:MAZE|                            ; 7461 (7081)         ; 682 (682)                 ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE                                                                                                              ; maze                ; work         ;
+; |FrenzyRemastered                         ; 9708 (42)           ; 923 (14)                  ; 0                 ; 3          ; 46   ; 0            ; |FrenzyRemastered                                                                                                                        ; FrenzyRemastered    ; work         ;
+;    |game_controls:CONTROLS|               ; 42 (42)             ; 38 (38)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|game_controls:CONTROLS                                                                                                 ; game_controls       ; work         ;
+;    |game_screens_rom:SCREENS|             ; 12 (12)             ; 1 (1)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|game_screens_rom:SCREENS                                                                                               ; game_screens_rom    ; work         ;
+;    |joystick_uart:JOYSTICK|               ; 61 (13)             ; 72 (30)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|joystick_uart:JOYSTICK                                                                                                 ; joystick_uart       ; work         ;
+;       |uart_receiver:UART|                ; 48 (48)             ; 42 (42)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|joystick_uart:JOYSTICK|uart_receiver:UART                                                                              ; uart_receiver       ; work         ;
+;    |lpm_divide:Div0|                      ; 190 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|lpm_divide:Div0                                                                                                        ; lpm_divide          ; work         ;
+;       |lpm_divide_2dm:auto_generated|     ; 190 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|lpm_divide:Div0|lpm_divide_2dm:auto_generated                                                                          ; lpm_divide_2dm      ; work         ;
+;          |sign_div_unsign_8nh:divider|    ; 190 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|lpm_divide:Div0|lpm_divide_2dm:auto_generated|sign_div_unsign_8nh:divider                                              ; sign_div_unsign_8nh ; work         ;
+;             |alt_u_div_m2f:divider|       ; 190 (190)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|lpm_divide:Div0|lpm_divide_2dm:auto_generated|sign_div_unsign_8nh:divider|alt_u_div_m2f:divider                        ; alt_u_div_m2f       ; work         ;
+;    |lpm_divide:Div1|                      ; 196 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|lpm_divide:Div1                                                                                                        ; lpm_divide          ; work         ;
+;       |lpm_divide_qbm:auto_generated|     ; 196 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|lpm_divide:Div1|lpm_divide_qbm:auto_generated                                                                          ; lpm_divide_qbm      ; work         ;
+;          |sign_div_unsign_0mh:divider|    ; 196 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|lpm_divide:Div1|lpm_divide_qbm:auto_generated|sign_div_unsign_0mh:divider                                              ; sign_div_unsign_0mh ; work         ;
+;             |alt_u_div_60f:divider|       ; 196 (196)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|lpm_divide:Div1|lpm_divide_qbm:auto_generated|sign_div_unsign_0mh:divider|alt_u_div_60f:divider                        ; alt_u_div_60f       ; work         ;
+;    |maze:MAZE|                            ; 7444 (7067)         ; 682 (682)                 ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE                                                                                                              ; maze                ; work         ;
 ;       |lpm_divide:Div0|                   ; 159 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Div0                                                                                              ; lpm_divide          ; work         ;
 ;          |lpm_divide_kbm:auto_generated|  ; 159 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Div0|lpm_divide_kbm:auto_generated                                                                ; lpm_divide_kbm      ; work         ;
 ;             |sign_div_unsign_qlh:divider| ; 159 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Div0|lpm_divide_kbm:auto_generated|sign_div_unsign_qlh:divider                                    ; sign_div_unsign_qlh ; work         ;
@@ -268,10 +323,10 @@ https://fpgasoftware.intel.com/eula.
 ;          |lpm_divide_kbm:auto_generated|  ; 159 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Div1|lpm_divide_kbm:auto_generated                                                                ; lpm_divide_kbm      ; work         ;
 ;             |sign_div_unsign_qlh:divider| ; 159 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Div1|lpm_divide_kbm:auto_generated|sign_div_unsign_qlh:divider                                    ; sign_div_unsign_qlh ; work         ;
 ;                |alt_u_div_qve:divider|    ; 159 (159)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Div1|lpm_divide_kbm:auto_generated|sign_div_unsign_qlh:divider|alt_u_div_qve:divider              ; alt_u_div_qve       ; work         ;
-;       |lpm_divide:Mod0|                   ; 18 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0                                                                                              ; lpm_divide          ; work         ;
-;          |lpm_divide_52m:auto_generated|  ; 18 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated                                                                ; lpm_divide_52m      ; work         ;
-;             |sign_div_unsign_8kh:divider| ; 18 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated|sign_div_unsign_8kh:divider                                    ; sign_div_unsign_8kh ; work         ;
-;                |alt_u_div_mse:divider|    ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_mse:divider              ; alt_u_div_mse       ; work         ;
+;       |lpm_divide:Mod0|                   ; 15 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0                                                                                              ; lpm_divide          ; work         ;
+;          |lpm_divide_52m:auto_generated|  ; 15 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated                                                                ; lpm_divide_52m      ; work         ;
+;             |sign_div_unsign_8kh:divider| ; 15 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated|sign_div_unsign_8kh:divider                                    ; sign_div_unsign_8kh ; work         ;
+;                |alt_u_div_mse:divider|    ; 15 (15)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod0|lpm_divide_52m:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_mse:divider              ; alt_u_div_mse       ; work         ;
 ;       |lpm_divide:Mod1|                   ; 22 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1                                                                                              ; lpm_divide          ; work         ;
 ;          |lpm_divide_42m:auto_generated|  ; 22 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1|lpm_divide_42m:auto_generated                                                                ; lpm_divide_42m      ; work         ;
 ;             |sign_div_unsign_7kh:divider| ; 22 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod1|lpm_divide_42m:auto_generated|sign_div_unsign_7kh:divider                                    ; sign_div_unsign_7kh ; work         ;
@@ -280,7 +335,7 @@ https://fpgasoftware.intel.com/eula.
 ;          |lpm_divide_42m:auto_generated|  ; 22 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod2|lpm_divide_42m:auto_generated                                                                ; lpm_divide_42m      ; work         ;
 ;             |sign_div_unsign_7kh:divider| ; 22 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod2|lpm_divide_42m:auto_generated|sign_div_unsign_7kh:divider                                    ; sign_div_unsign_7kh ; work         ;
 ;                |alt_u_div_kse:divider|    ; 22 (22)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze:MAZE|lpm_divide:Mod2|lpm_divide_42m:auto_generated|sign_div_unsign_7kh:divider|alt_u_div_kse:divider              ; alt_u_div_kse       ; work         ;
-;    |maze_renderer:RENDERER|               ; 458 (93)            ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER                                                                                                 ; maze_renderer       ; work         ;
+;    |maze_renderer:RENDERER|               ; 461 (98)            ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER                                                                                                 ; maze_renderer       ; work         ;
 ;       |lpm_divide:Div0|                   ; 70 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div0                                                                                 ; lpm_divide          ; work         ;
 ;          |lpm_divide_gbm:auto_generated|  ; 70 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div0|lpm_divide_gbm:auto_generated                                                   ; lpm_divide_gbm      ; work         ;
 ;             |sign_div_unsign_mlh:divider| ; 70 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div0|lpm_divide_gbm:auto_generated|sign_div_unsign_mlh:divider                       ; sign_div_unsign_mlh ; work         ;
@@ -289,34 +344,109 @@ https://fpgasoftware.intel.com/eula.
 ;          |lpm_divide_gbm:auto_generated|  ; 70 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div1|lpm_divide_gbm:auto_generated                                                   ; lpm_divide_gbm      ; work         ;
 ;             |sign_div_unsign_mlh:divider| ; 70 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div1|lpm_divide_gbm:auto_generated|sign_div_unsign_mlh:divider                       ; sign_div_unsign_mlh ; work         ;
 ;                |alt_u_div_ive:divider|    ; 70 (70)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Div1|lpm_divide_gbm:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_ive:divider ; alt_u_div_ive       ; work         ;
-;       |lpm_divide:Mod0|                   ; 76 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
-;          |lpm_divide_j3m:auto_generated|  ; 76 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_j3m:auto_generated                                                   ; lpm_divide_j3m      ; work         ;
-;             |sign_div_unsign_mlh:divider| ; 76 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_j3m:auto_generated|sign_div_unsign_mlh:divider                       ; sign_div_unsign_mlh ; work         ;
-;                |alt_u_div_ive:divider|    ; 76 (76)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_j3m:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_ive:divider ; alt_u_div_ive       ; work         ;
-;       |lpm_divide:Mod1|                   ; 76 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod1                                                                                 ; lpm_divide          ; work         ;
-;          |lpm_divide_j3m:auto_generated|  ; 76 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod1|lpm_divide_j3m:auto_generated                                                   ; lpm_divide_j3m      ; work         ;
-;             |sign_div_unsign_mlh:divider| ; 76 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod1|lpm_divide_j3m:auto_generated|sign_div_unsign_mlh:divider                       ; sign_div_unsign_mlh ; work         ;
-;                |alt_u_div_ive:divider|    ; 76 (76)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod1|lpm_divide_j3m:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_ive:divider ; alt_u_div_ive       ; work         ;
+;       |lpm_divide:Mod0|                   ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_j3m:auto_generated|  ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_j3m:auto_generated                                                   ; lpm_divide_j3m      ; work         ;
+;             |sign_div_unsign_mlh:divider| ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_j3m:auto_generated|sign_div_unsign_mlh:divider                       ; sign_div_unsign_mlh ; work         ;
+;                |alt_u_div_ive:divider|    ; 75 (75)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod0|lpm_divide_j3m:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_ive:divider ; alt_u_div_ive       ; work         ;
+;       |lpm_divide:Mod1|                   ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod1                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_j3m:auto_generated|  ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod1|lpm_divide_j3m:auto_generated                                                   ; lpm_divide_j3m      ; work         ;
+;             |sign_div_unsign_mlh:divider| ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod1|lpm_divide_j3m:auto_generated|sign_div_unsign_mlh:divider                       ; sign_div_unsign_mlh ; work         ;
+;                |alt_u_div_ive:divider|    ; 75 (75)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|lpm_divide:Mod1|lpm_divide_j3m:auto_generated|sign_div_unsign_mlh:divider|alt_u_div_ive:divider ; alt_u_div_ive       ; work         ;
 ;       |player_sprite_rom:SPRITE_ROM|      ; 73 (73)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|maze_renderer:RENDERER|player_sprite_rom:SPRITE_ROM                                                                    ; player_sprite_rom   ; work         ;
-;    |player:PLAYER|                        ; 188 (188)           ; 122 (122)                 ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|player:PLAYER                                                                                                          ; player              ; work         ;
-;    |player_animation:ANIMATION|           ; 30 (30)             ; 25 (25)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|player_animation:ANIMATION                                                                                             ; player_animation    ; work         ;
-;    |vga_controller:VGA|                   ; 31 (31)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|vga_controller:VGA                                                                                                     ; vga_controller      ; work         ;
+;    |player:PLAYER|                        ; 95 (95)             ; 60 (60)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|player:PLAYER                                                                                                          ; player              ; work         ;
+;    |player_animation:ANIMATION|           ; 31 (31)             ; 25 (25)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|player_animation:ANIMATION                                                                                             ; player_animation    ; work         ;
+;    |score:SCORE|                          ; 1102 (241)          ; 10 (10)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE                                                                                                            ; score               ; work         ;
+;       |lpm_divide:Div0|                   ; 90 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div0                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_ibm:auto_generated|  ; 90 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div0|lpm_divide_ibm:auto_generated                                                              ; lpm_divide_ibm      ; work         ;
+;             |sign_div_unsign_olh:divider| ; 90 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div0|lpm_divide_ibm:auto_generated|sign_div_unsign_olh:divider                                  ; sign_div_unsign_olh ; work         ;
+;                |alt_u_div_mve:divider|    ; 90 (90)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div0|lpm_divide_ibm:auto_generated|sign_div_unsign_olh:divider|alt_u_div_mve:divider            ; alt_u_div_mve       ; work         ;
+;       |lpm_divide:Div1|                   ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div1                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_jbm:auto_generated|  ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div1|lpm_divide_jbm:auto_generated                                                              ; lpm_divide_jbm      ; work         ;
+;             |sign_div_unsign_plh:divider| ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div1|lpm_divide_jbm:auto_generated|sign_div_unsign_plh:divider                                  ; sign_div_unsign_plh ; work         ;
+;                |alt_u_div_lve:divider|    ; 60 (60)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div1|lpm_divide_jbm:auto_generated|sign_div_unsign_plh:divider|alt_u_div_lve:divider            ; alt_u_div_lve       ; work         ;
+;       |lpm_divide:Div2|                   ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div2                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_ebm:auto_generated|  ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div2|lpm_divide_ebm:auto_generated                                                              ; lpm_divide_ebm      ; work         ;
+;             |sign_div_unsign_klh:divider| ; 71 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div2|lpm_divide_ebm:auto_generated|sign_div_unsign_klh:divider                                  ; sign_div_unsign_klh ; work         ;
+;                |alt_u_div_eve:divider|    ; 71 (71)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div2|lpm_divide_ebm:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider            ; alt_u_div_eve       ; work         ;
+;       |lpm_divide:Div3|                   ; 91 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div3                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_ibm:auto_generated|  ; 91 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div3|lpm_divide_ibm:auto_generated                                                              ; lpm_divide_ibm      ; work         ;
+;             |sign_div_unsign_olh:divider| ; 91 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div3|lpm_divide_ibm:auto_generated|sign_div_unsign_olh:divider                                  ; sign_div_unsign_olh ; work         ;
+;                |alt_u_div_mve:divider|    ; 91 (91)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div3|lpm_divide_ibm:auto_generated|sign_div_unsign_olh:divider|alt_u_div_mve:divider            ; alt_u_div_mve       ; work         ;
+;       |lpm_divide:Div4|                   ; 91 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div4                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_ibm:auto_generated|  ; 91 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div4|lpm_divide_ibm:auto_generated                                                              ; lpm_divide_ibm      ; work         ;
+;             |sign_div_unsign_olh:divider| ; 91 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div4|lpm_divide_ibm:auto_generated|sign_div_unsign_olh:divider                                  ; sign_div_unsign_olh ; work         ;
+;                |alt_u_div_mve:divider|    ; 91 (91)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Div4|lpm_divide_ibm:auto_generated|sign_div_unsign_olh:divider|alt_u_div_mve:divider            ; alt_u_div_mve       ; work         ;
+;       |lpm_divide:Mod0|                   ; 27 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod0                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_h3m:auto_generated|  ; 27 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod0|lpm_divide_h3m:auto_generated                                                              ; lpm_divide_h3m      ; work         ;
+;             |sign_div_unsign_klh:divider| ; 27 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod0|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider                                  ; sign_div_unsign_klh ; work         ;
+;                |alt_u_div_eve:divider|    ; 27 (27)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod0|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider            ; alt_u_div_eve       ; work         ;
+;       |lpm_divide:Mod11|                  ; 94 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod11                                                                                           ; lpm_divide          ; work         ;
+;          |lpm_divide_l3m:auto_generated|  ; 94 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod11|lpm_divide_l3m:auto_generated                                                             ; lpm_divide_l3m      ; work         ;
+;             |sign_div_unsign_olh:divider| ; 94 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod11|lpm_divide_l3m:auto_generated|sign_div_unsign_olh:divider                                 ; sign_div_unsign_olh ; work         ;
+;                |alt_u_div_mve:divider|    ; 94 (94)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod11|lpm_divide_l3m:auto_generated|sign_div_unsign_olh:divider|alt_u_div_mve:divider           ; alt_u_div_mve       ; work         ;
+;       |lpm_divide:Mod1|                   ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod1                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_h3m:auto_generated|  ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod1|lpm_divide_h3m:auto_generated                                                              ; lpm_divide_h3m      ; work         ;
+;             |sign_div_unsign_klh:divider| ; 60 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod1|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider                                  ; sign_div_unsign_klh ; work         ;
+;                |alt_u_div_eve:divider|    ; 60 (60)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod1|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider            ; alt_u_div_eve       ; work         ;
+;       |lpm_divide:Mod2|                   ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod2                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_h3m:auto_generated|  ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod2|lpm_divide_h3m:auto_generated                                                              ; lpm_divide_h3m      ; work         ;
+;             |sign_div_unsign_klh:divider| ; 75 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod2|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider                                  ; sign_div_unsign_klh ; work         ;
+;                |alt_u_div_eve:divider|    ; 75 (75)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod2|lpm_divide_h3m:auto_generated|sign_div_unsign_klh:divider|alt_u_div_eve:divider            ; alt_u_div_eve       ; work         ;
+;       |lpm_divide:Mod3|                   ; 93 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod3                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_l3m:auto_generated|  ; 93 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod3|lpm_divide_l3m:auto_generated                                                              ; lpm_divide_l3m      ; work         ;
+;             |sign_div_unsign_olh:divider| ; 93 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod3|lpm_divide_l3m:auto_generated|sign_div_unsign_olh:divider                                  ; sign_div_unsign_olh ; work         ;
+;                |alt_u_div_mve:divider|    ; 93 (93)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod3|lpm_divide_l3m:auto_generated|sign_div_unsign_olh:divider|alt_u_div_mve:divider            ; alt_u_div_mve       ; work         ;
+;       |lpm_divide:Mod4|                   ; 94 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod4                                                                                            ; lpm_divide          ; work         ;
+;          |lpm_divide_l3m:auto_generated|  ; 94 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod4|lpm_divide_l3m:auto_generated                                                              ; lpm_divide_l3m      ; work         ;
+;             |sign_div_unsign_olh:divider| ; 94 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod4|lpm_divide_l3m:auto_generated|sign_div_unsign_olh:divider                                  ; sign_div_unsign_olh ; work         ;
+;                |alt_u_div_mve:divider|    ; 94 (94)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|lpm_divide:Mod4|lpm_divide_l3m:auto_generated|sign_div_unsign_olh:divider|alt_u_div_mve:divider            ; alt_u_div_mve       ; work         ;
+;       |player_sprite_rom:LIFE|            ; 15 (15)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|score:SCORE|player_sprite_rom:LIFE                                                                                     ; player_sprite_rom   ; work         ;
+;    |vga_controller:VGA|                   ; 32 (32)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |FrenzyRemastered|vga_controller:VGA                                                                                                     ; vga_controller      ; work         ;
 +-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
++-----------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary  ;
++---------------------------------+-------------+
+; Statistic                       ; Number Used ;
++---------------------------------+-------------+
+; Independent 9x9                 ; 1           ;
+; Two Independent 18x18           ; 2           ;
+; Total number of DSP blocks      ; 3           ;
+;                                 ;             ;
+; Fixed Point Unsigned Multiplier ; 3           ;
++---------------------------------+-------------+
+
+
 Encoding Type:  One-Hot
-+--------------------------------------------------------------------------------------------------------------------------------------------------+
-; State Machine - |FrenzyRemastered|room_state                                                                                                     ;
-+--------------------------+--------------------+--------------------------+-------------------------+-----------------------+---------------------+
-; Name                     ; room_state.PLAYING ; room_state.WAIT_GEN_HIGH ; room_state.WAIT_GEN_LOW ; room_state.WAIT_START ; room_state.FINISHED ;
-+--------------------------+--------------------+--------------------------+-------------------------+-----------------------+---------------------+
-; room_state.WAIT_START    ; 0                  ; 0                        ; 0                       ; 0                     ; 0                   ;
-; room_state.WAIT_GEN_LOW  ; 0                  ; 0                        ; 1                       ; 1                     ; 0                   ;
-; room_state.WAIT_GEN_HIGH ; 0                  ; 1                        ; 0                       ; 1                     ; 0                   ;
-; room_state.PLAYING       ; 1                  ; 0                        ; 0                       ; 1                     ; 0                   ;
-; room_state.FINISHED      ; 0                  ; 0                        ; 0                       ; 1                     ; 1                   ;
-+--------------------------+--------------------+--------------------------+-------------------------+-----------------------+---------------------+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |FrenzyRemastered|room_state                                                                                                                                                                   ;
++-----------------------------+---------------------+-----------------------------+----------------------------+--------------------+--------------------------+-------------------------+-----------------------+
+; Name                        ; room_state.FINISHED ; room_state.RESPAWN_GEN_HIGH ; room_state.RESPAWN_GEN_LOW ; room_state.PLAYING ; room_state.WAIT_GEN_HIGH ; room_state.WAIT_GEN_LOW ; room_state.WAIT_START ;
++-----------------------------+---------------------+-----------------------------+----------------------------+--------------------+--------------------------+-------------------------+-----------------------+
+; room_state.WAIT_START       ; 0                   ; 0                           ; 0                          ; 0                  ; 0                        ; 0                       ; 0                     ;
+; room_state.WAIT_GEN_LOW     ; 0                   ; 0                           ; 0                          ; 0                  ; 0                        ; 1                       ; 1                     ;
+; room_state.WAIT_GEN_HIGH    ; 0                   ; 0                           ; 0                          ; 0                  ; 1                        ; 0                       ; 1                     ;
+; room_state.PLAYING          ; 0                   ; 0                           ; 0                          ; 1                  ; 0                        ; 0                       ; 1                     ;
+; room_state.RESPAWN_GEN_LOW  ; 0                   ; 0                           ; 1                          ; 0                  ; 0                        ; 0                       ; 1                     ;
+; room_state.RESPAWN_GEN_HIGH ; 0                   ; 1                           ; 0                          ; 0                  ; 0                        ; 0                       ; 1                     ;
+; room_state.FINISHED         ; 1                   ; 0                           ; 0                          ; 0                  ; 0                        ; 0                       ; 1                     ;
++-----------------------------+---------------------+-----------------------------+----------------------------+--------------------+--------------------------+-------------------------+-----------------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------------------------+
+; State Machine - |FrenzyRemastered|game_controls:CONTROLS|state                                                    ;
++--------------------+--------------------+---------------+--------------------+------------------+-----------------+
+; Name               ; state.WAIT_RESPAWN ; state.PLAYING ; state.START_PROMPT ; state.START_LOGO ; state.GAME_OVER ;
++--------------------+--------------------+---------------+--------------------+------------------+-----------------+
+; state.START_LOGO   ; 0                  ; 0             ; 0                  ; 0                ; 0               ;
+; state.START_PROMPT ; 0                  ; 0             ; 1                  ; 1                ; 0               ;
+; state.PLAYING      ; 0                  ; 1             ; 0                  ; 1                ; 0               ;
+; state.WAIT_RESPAWN ; 1                  ; 0             ; 0                  ; 1                ; 0               ;
+; state.GAME_OVER    ; 0                  ; 0             ; 0                  ; 1                ; 1               ;
++--------------------+--------------------+---------------+--------------------+------------------+-----------------+
 
 
 Encoding Type:  One-Hot
@@ -338,38 +468,75 @@ Encoding Type:  One-Hot
 
 
 Encoding Type:  One-Hot
-+--------------------------------------------------------------------------------------------------------------+
-; State Machine - |FrenzyRemastered|player:PLAYER|adc_state                                                    ;
-+-----------------------+---------------------+--------------------+-------------------+-----------------------+
-; Name                  ; adc_state.SAVE_DATA ; adc_state.TRANSFER ; adc_state.CONVERT ; adc_state.WAIT_SAMPLE ;
-+-----------------------+---------------------+--------------------+-------------------+-----------------------+
-; adc_state.WAIT_SAMPLE ; 0                   ; 0                  ; 0                 ; 0                     ;
-; adc_state.CONVERT     ; 0                   ; 0                  ; 1                 ; 1                     ;
-; adc_state.TRANSFER    ; 0                   ; 1                  ; 0                 ; 1                     ;
-; adc_state.SAVE_DATA   ; 1                   ; 0                  ; 0                 ; 1                     ;
-+-----------------------+---------------------+--------------------+-------------------+-----------------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |FrenzyRemastered|joystick_uart:JOYSTICK|packet_state                                                                                 ;
++-------------------------+------------------------+------------------------+------------------------+-------------------------+------------------------+
+; Name                    ; packet_state.READ_Y_HI ; packet_state.READ_X_LO ; packet_state.READ_X_HI ; packet_state.WAIT_START ; packet_state.READ_Y_LO ;
++-------------------------+------------------------+------------------------+------------------------+-------------------------+------------------------+
+; packet_state.WAIT_START ; 0                      ; 0                      ; 0                      ; 0                       ; 0                      ;
+; packet_state.READ_X_HI  ; 0                      ; 0                      ; 1                      ; 1                       ; 0                      ;
+; packet_state.READ_X_LO  ; 0                      ; 1                      ; 0                      ; 1                       ; 0                      ;
+; packet_state.READ_Y_HI  ; 1                      ; 0                      ; 0                      ; 1                       ; 0                      ;
+; packet_state.READ_Y_LO  ; 0                      ; 0                      ; 0                      ; 1                       ; 1                      ;
++-------------------------+------------------------+------------------------+------------------------+-------------------------+------------------------+
 
 
-+---------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                              ;
-+----------------------------------------+----------------------------------------+
-; Register name                          ; Reason for Removal                     ;
-+----------------------------------------+----------------------------------------+
-; player:PLAYER|player_x[0]              ; Stuck at GND due to stuck port data_in ;
-; player:PLAYER|player_y[0]              ; Stuck at GND due to stuck port data_in ;
-; maze:MAZE|spawn_row[4]                 ; Stuck at GND due to stuck port data_in ;
-; maze:MAZE|spawn_col[4]                 ; Stuck at GND due to stuck port data_in ;
-; player:PLAYER|adc_config_shift[0]      ; Stuck at GND due to stuck port data_in ;
-; room_state~9                           ; Lost fanout                            ;
-; room_state~10                          ; Lost fanout                            ;
-; maze:MAZE|state~4                      ; Lost fanout                            ;
-; maze:MAZE|state~5                      ; Lost fanout                            ;
-; maze:MAZE|state~6                      ; Lost fanout                            ;
-; player:PLAYER|adc_state~8              ; Lost fanout                            ;
-; player:PLAYER|adc_state~9              ; Lost fanout                            ;
-; room_state.FINISHED                    ; Lost fanout                            ;
-; Total Number of Removed Registers = 13 ;                                        ;
-+----------------------------------------+----------------------------------------+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------+
+; State Machine - |FrenzyRemastered|joystick_uart:JOYSTICK|uart_receiver:UART|state ;
++-------------+------------+------------+-------------+-----------------------------+
+; Name        ; state.STOP ; state.DATA ; state.START ; state.IDLE                  ;
++-------------+------------+------------+-------------+-----------------------------+
+; state.IDLE  ; 0          ; 0          ; 0           ; 0                           ;
+; state.START ; 0          ; 0          ; 1           ; 1                           ;
+; state.DATA  ; 0          ; 1          ; 0           ; 1                           ;
+; state.STOP  ; 1          ; 0          ; 0           ; 1                           ;
++-------------+------------+------------+-------------+-----------------------------+
+
+
++-------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                              ;
++---------------------------------------------------+---------------------------------------------+
+; Register name                                     ; Reason for Removal                          ;
++---------------------------------------------------+---------------------------------------------+
+; score:SCORE|score_value[1..19]                    ; Stuck at GND due to stuck port clock_enable ;
+; player:PLAYER|player_x[0]                         ; Stuck at GND due to stuck port data_in      ;
+; player:PLAYER|player_y[0]                         ; Stuck at GND due to stuck port data_in      ;
+; maze:MAZE|spawn_row[4]                            ; Stuck at GND due to stuck port data_in      ;
+; maze:MAZE|spawn_col[4]                            ; Stuck at GND due to stuck port data_in      ;
+; game_controls:CONTROLS|respawn_request            ; Stuck at GND due to stuck port data_in      ;
+; game_controls:CONTROLS|lives[1]                   ; Merged with game_controls:CONTROLS|lives[0] ;
+; game_screens_rom:SCREENS|px_game_over[0..2]       ; Stuck at GND due to stuck port data_in      ;
+; game_screens_rom:SCREENS|px_start_game[0..2]      ; Stuck at GND due to stuck port data_in      ;
+; game_screens_rom:SCREENS|px_start[0,1]            ; Stuck at GND due to stuck port data_in      ;
+; room_state~11                                     ; Lost fanout                                 ;
+; room_state~12                                     ; Lost fanout                                 ;
+; room_state~13                                     ; Lost fanout                                 ;
+; game_controls:CONTROLS|state~8                    ; Lost fanout                                 ;
+; game_controls:CONTROLS|state~9                    ; Lost fanout                                 ;
+; maze:MAZE|state~4                                 ; Lost fanout                                 ;
+; maze:MAZE|state~5                                 ; Lost fanout                                 ;
+; maze:MAZE|state~6                                 ; Lost fanout                                 ;
+; joystick_uart:JOYSTICK|packet_state~9             ; Lost fanout                                 ;
+; joystick_uart:JOYSTICK|packet_state~10            ; Lost fanout                                 ;
+; joystick_uart:JOYSTICK|uart_receiver:UART|state~8 ; Lost fanout                                 ;
+; joystick_uart:JOYSTICK|uart_receiver:UART|state~9 ; Lost fanout                                 ;
+; game_controls:CONTROLS|state.GAME_OVER            ; Stuck at GND due to stuck port data_in      ;
+; game_controls:CONTROLS|state.WAIT_RESPAWN         ; Stuck at GND due to stuck port data_in      ;
+; respawn_complete                                  ; Lost fanout                                 ;
+; room_state.RESPAWN_GEN_LOW                        ; Stuck at GND due to stuck port data_in      ;
+; room_state.RESPAWN_GEN_HIGH                       ; Stuck at GND due to stuck port data_in      ;
+; Total Number of Removed Registers = 50            ;                                             ;
++---------------------------------------------------+---------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                  ;
++--------------------------------+--------------------+----------------------------------------+
+; Register name                  ; Reason for Removal ; Registers Removed due to This Register ;
++--------------------------------+--------------------+----------------------------------------+
+; game_controls:CONTROLS|state~8 ; Lost Fanouts       ; respawn_complete                       ;
++--------------------------------+--------------------+----------------------------------------+
 
 
 +------------------------------------------------------+
@@ -377,84 +544,97 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 860   ;
-; Number of registers using Synchronous Clear  ; 83    ;
+; Total registers                              ; 923   ;
+; Number of registers using Synchronous Clear  ; 110   ;
 ; Number of registers using Synchronous Load   ; 3     ;
-; Number of registers using Asynchronous Clear ; 208   ;
+; Number of registers using Asynchronous Clear ; 270   ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 736   ;
+; Number of registers using Clock Enable       ; 773   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
 
-+---------------------------------------------------+
-; Inverted Register Statistics                      ;
-+-----------------------------------------+---------+
-; Inverted Register                       ; Fan out ;
-+-----------------------------------------+---------+
-; player:PLAYER|facing_right              ; 52      ;
-; player:PLAYER|joystick_y[4]             ; 3       ;
-; player:PLAYER|joystick_y[5]             ; 3       ;
-; player:PLAYER|joystick_y[6]             ; 3       ;
-; player:PLAYER|joystick_y[9]             ; 3       ;
-; player:PLAYER|joystick_y[10]            ; 3       ;
-; player:PLAYER|joystick_x[10]            ; 2       ;
-; player:PLAYER|joystick_x[9]             ; 2       ;
-; player:PLAYER|joystick_x[6]             ; 2       ;
-; player:PLAYER|joystick_x[1]             ; 2       ;
-; player:PLAYER|joystick_x[5]             ; 2       ;
-; player:PLAYER|joystick_x[4]             ; 2       ;
-; player:PLAYER|joystick_y[1]             ; 2       ;
-; maze:MAZE|lfsr[6]                       ; 6       ;
-; maze:MAZE|lfsr[2]                       ; 14      ;
-; key2_previous                           ; 5       ;
-; Total number of inverted registers = 16 ;         ;
-+-----------------------------------------+---------+
++---------------------------------------------------------------+
+; Inverted Register Statistics                                  ;
++-----------------------------------------------------+---------+
+; Inverted Register                                   ; Fan out ;
++-----------------------------------------------------+---------+
+; score:SCORE|level_value[0]                          ; 7       ;
+; player:PLAYER|facing_right                          ; 52      ;
+; game_controls:CONTROLS|lives[0]                     ; 6       ;
+; player:PLAYER|joystick_x[9]                         ; 2       ;
+; player:PLAYER|joystick_y[9]                         ; 2       ;
+; maze:MAZE|lfsr[6]                                   ; 6       ;
+; maze:MAZE|lfsr[2]                                   ; 12      ;
+; joystick_uart:JOYSTICK|joystick_x[9]                ; 1       ;
+; joystick_uart:JOYSTICK|joystick_y[9]                ; 1       ;
+; joystick_uart:JOYSTICK|uart_receiver:UART|rx_sync_2 ; 14      ;
+; joystick_uart:JOYSTICK|uart_receiver:UART|rx_sync_1 ; 1       ;
+; Total number of inverted registers = 11             ;         ;
++-----------------------------------------------------+---------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                   ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                         ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------+
-; 4:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |FrenzyRemastered|player:PLAYER|move_counter[18]                   ;
-; 5:1                ; 8 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; Yes        ; |FrenzyRemastered|player:PLAYER|player_x[3]                        ;
-; 5:1                ; 8 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; Yes        ; |FrenzyRemastered|player:PLAYER|player_y[6]                        ;
-; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |FrenzyRemastered|maze:MAZE|gen_col[0]                             ;
-; 4:1                ; 272 bits  ; 544 LEs       ; 544 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux30                                  ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux32                                  ;
-; 5:1                ; 11 bits   ; 33 LEs        ; 33 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux71                                  ;
-; 8:1                ; 4 bits    ; 20 LEs        ; 16 LEs               ; 4 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|new_cell[2]                            ;
-; 144:1              ; 4 bits    ; 384 LEs       ; 384 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux23                                  ;
-; 16:1               ; 8 bits    ; 80 LEs        ; 80 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux31                                  ;
-; 36:1               ; 4 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux13                                  ;
-; 36:1               ; 4 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux41                                  ;
-; 36:1               ; 4 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux19                                  ;
-; 36:1               ; 4 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux42                                  ;
-; 72:1               ; 4 bits    ; 192 LEs       ; 192 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux29                                  ;
-; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux47                                  ;
-; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux14                                  ;
-; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux58                                  ;
-; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux52                                  ;
-; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux34                                  ;
-; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux56                                  ;
-; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux68                                  ;
-; 9:1                ; 8 bits    ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux62                                  ;
-; 144:1              ; 4 bits    ; 384 LEs       ; 384 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux83                                  ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |FrenzyRemastered|player_animation:ANIMATION|animation_step[0]     ;
-; 3:1                ; 23 bits   ; 46 LEs        ; 0 LEs                ; 46 LEs                 ; Yes        ; |FrenzyRemastered|player_animation:ANIMATION|animation_counter[12] ;
-; 5:1                ; 2 bits    ; 6 LEs         ; 2 LEs                ; 4 LEs                  ; Yes        ; |FrenzyRemastered|room_number[0]                                   ;
-; 144:1              ; 4 bits    ; 384 LEs       ; 384 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux87                                  ;
-; 9:1                ; 3 bits    ; 18 LEs        ; 6 LEs                ; 12 LEs                 ; No         ; |FrenzyRemastered|Selector4                                        ;
-; 9:1                ; 2 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; No         ; |FrenzyRemastered|Selector8                                        ;
-; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; Yes        ; |FrenzyRemastered|maze:MAZE|gen_row[4]                             ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |FrenzyRemastered|player:PLAYER|conv_counter[0]                    ;
-; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; Yes        ; |FrenzyRemastered|player:PLAYER|sclk_divider[0]                    ;
-; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |FrenzyRemastered|player:PLAYER|bit_counter[3]                     ;
-; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |FrenzyRemastered|player:PLAYER|adc_config_shift[1]                ;
-; 5:1                ; 12 bits   ; 36 LEs        ; 0 LEs                ; 36 LEs                 ; Yes        ; |FrenzyRemastered|player:PLAYER|adc_data_shift[8]                  ;
-; 7:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; No         ; |FrenzyRemastered|player:PLAYER|Selector26                         ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                            ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------+
+; 4:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |FrenzyRemastered|player:PLAYER|move_counter[11]                            ;
+; 5:1                ; 8 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; Yes        ; |FrenzyRemastered|player:PLAYER|player_x[4]                                 ;
+; 5:1                ; 8 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; Yes        ; |FrenzyRemastered|player:PLAYER|player_y[2]                                 ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |FrenzyRemastered|maze:MAZE|gen_col[1]                                      ;
+; 4:1                ; 272 bits  ; 544 LEs       ; 544 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux31                                           ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux33                                           ;
+; 5:1                ; 11 bits   ; 33 LEs        ; 33 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux72                                           ;
+; 8:1                ; 4 bits    ; 20 LEs        ; 16 LEs               ; 4 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|new_cell[3]                                     ;
+; 144:1              ; 4 bits    ; 384 LEs       ; 384 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux25                                           ;
+; 16:1               ; 8 bits    ; 80 LEs        ; 80 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux32                                           ;
+; 36:1               ; 4 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux13                                           ;
+; 36:1               ; 4 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux39                                           ;
+; 36:1               ; 4 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux20                                           ;
+; 36:1               ; 4 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux44                                           ;
+; 72:1               ; 4 bits    ; 192 LEs       ; 192 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux29                                           ;
+; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux48                                           ;
+; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux15                                           ;
+; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux59                                           ;
+; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux51                                           ;
+; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux34                                           ;
+; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux55                                           ;
+; 39:1               ; 4 bits    ; 104 LEs       ; 104 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux67                                           ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux63                                           ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|score:SCORE|Add18                                         ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |FrenzyRemastered|score:SCORE|Add18                                         ;
+; 4:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |FrenzyRemastered|score:SCORE|sprite_addr[8]                                ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |FrenzyRemastered|VGA_G                                                     ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |FrenzyRemastered|VGA_B                                                     ;
+; 16:1               ; 4 bits    ; 40 LEs        ; 24 LEs               ; 16 LEs                 ; No         ; |FrenzyRemastered|score:SCORE|Mux3                                          ;
+; 144:1              ; 4 bits    ; 384 LEs       ; 384 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux83                                           ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |FrenzyRemastered|room_number[1]                                            ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |FrenzyRemastered|game_screens_rom:SCREENS|Mux0                             ;
+; 144:1              ; 4 bits    ; 384 LEs       ; 384 LEs              ; 0 LEs                  ; No         ; |FrenzyRemastered|maze:MAZE|Mux86                                           ;
+; 7:1                ; 5 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; No         ; |FrenzyRemastered|game_controls:CONTROLS|Selector1                          ;
+; 9:1                ; 3 bits    ; 18 LEs        ; 6 LEs                ; 12 LEs                 ; No         ; |FrenzyRemastered|Selector7                                                 ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |FrenzyRemastered|Selector5                                                 ;
+; 11:1               ; 2 bits    ; 14 LEs        ; 6 LEs                ; 8 LEs                  ; No         ; |FrenzyRemastered|Selector6                                                 ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |FrenzyRemastered|player_animation:ANIMATION|animation_step[1]              ;
+; 3:1                ; 23 bits   ; 46 LEs        ; 0 LEs                ; 46 LEs                 ; Yes        ; |FrenzyRemastered|player_animation:ANIMATION|animation_counter[12]          ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; Yes        ; |FrenzyRemastered|maze:MAZE|gen_row[1]                                      ;
+; 5:1                ; 16 bits   ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |FrenzyRemastered|joystick_uart:JOYSTICK|uart_receiver:UART|clock_count[11] ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |FrenzyRemastered|joystick_uart:JOYSTICK|uart_receiver:UART|bit_index       ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |FrenzyRemastered|joystick_uart:JOYSTICK|uart_receiver:UART|Selector20      ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |FrenzyRemastered|joystick_uart:JOYSTICK|uart_receiver:UART|Selector19      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: joystick_uart:JOYSTICK|uart_receiver:UART ;
++----------------+----------+------------------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                       ;
++----------------+----------+------------------------------------------------------------+
+; CLOCK_FREQ     ; 50000000 ; Signed Integer                                             ;
+; BAUD_RATE      ; 9600     ; Signed Integer                                             ;
++----------------+----------+------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
 +--------------------------------------------------------+
@@ -484,19 +664,6 @@ Encoding Type:  One-Hot
 ; GENERATE_WALLS    ; 0111  ; Unsigned Binary            ;
 ; DONE              ; 1000  ; Unsigned Binary            ;
 +-------------------+-------+----------------------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
-
-
-+------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: player:PLAYER ;
-+----------------+-------+-----------------------------------+
-; Parameter Name ; Value ; Type                              ;
-+----------------+-------+-----------------------------------+
-; WAIT_SAMPLE    ; 00    ; Unsigned Binary                   ;
-; CONVERT        ; 01    ; Unsigned Binary                   ;
-; TRANSFER       ; 10    ; Unsigned Binary                   ;
-; SAVE_DATA      ; 11    ; Unsigned Binary                   ;
-+----------------+-------+-----------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -573,6 +740,190 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                     ;
 ; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                   ;
 +------------------------+----------------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div0 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_ibm ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div1 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                            ;
+; LPM_WIDTHD             ; 7              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_jbm ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod0 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_h3m ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div2 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_ebm ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod1 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_h3m ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod2 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_h3m ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div3 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_ibm ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Div4 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_ibm ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -668,6 +1019,75 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod3 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_l3m ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod4 ;
++------------------------+----------------+------------------------------------+
+; Parameter Name         ; Value          ; Type                               ;
++------------------------+----------------+------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                            ;
+; LPM_WIDTHD             ; 4              ; Untyped                            ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                            ;
+; LPM_PIPELINE           ; 0              ; Untyped                            ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                            ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                            ;
+; CBXI_PARAMETER         ; lpm_divide_l3m ; Untyped                            ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                            ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                            ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                         ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                       ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                       ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                     ;
++------------------------+----------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: score:SCORE|lpm_divide:Mod11 ;
++------------------------+----------------+-------------------------------------+
+; Parameter Name         ; Value          ; Type                                ;
++------------------------+----------------+-------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                             ;
+; LPM_WIDTHD             ; 4              ; Untyped                             ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                             ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                             ;
+; LPM_PIPELINE           ; 0              ; Untyped                             ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                             ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                             ;
+; CBXI_PARAMETER         ; lpm_divide_l3m ; Untyped                             ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                             ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                             ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                          ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                        ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                        ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                      ;
++------------------------+----------------+-------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
 +----------------------------------------------------------------------------+
 ; Parameter Settings for Inferred Entity Instance: maze:MAZE|lpm_divide:Div1 ;
 +------------------------+----------------+----------------------------------+
@@ -737,6 +1157,80 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 10             ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_2dm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div1 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 9              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_qbm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------+
+; Port Connectivity Checks: "score:SCORE|player_sprite_rom:LIFE" ;
++--------------------+-------+----------+------------------------+
+; Port               ; Type  ; Severity ; Details                ;
++--------------------+-------+----------+------------------------+
+; frame_select[1..0] ; Input ; Info     ; Stuck at VCC           ;
+; frame_select[3..2] ; Input ; Info     ; Stuck at GND           ;
++--------------------+-------+----------+------------------------+
+
+
++--------------------------------------------------+
+; Port Connectivity Checks: "score:SCORE"          ;
++----------------+-------+----------+--------------+
+; Port           ; Type  ; Severity ; Details      ;
++----------------+-------+----------+--------------+
+; enemy_defeated ; Input ; Info     ; Stuck at GND ;
++----------------+-------+----------+--------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "game_screens_rom:SCREENS"                                                                                                                                   ;
++------------+-------+----------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port       ; Type  ; Severity ; Details                                                                                                                                                ;
++------------+-------+----------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+; pixel_addr ; Input ; Warning  ; Input port expression (14 bits) is smaller than the input port (18 bits) it drives.  Extra input bit(s) "pixel_addr[17..14]" will be connected to GND. ;
++------------+-------+----------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
 +--------------------------------------------------------+
 ; Port Connectivity Checks: "player_animation:ANIMATION" ;
 +----------+-------+----------+--------------------------+
@@ -746,14 +1240,24 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------+-------+----------+--------------------------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "player:PLAYER"                                                                                        ;
-+------------------------+--------+----------+-------------------------------------------------------------------------------------+
-; Port                   ; Type   ; Severity ; Details                                                                             ;
-+------------------------+--------+----------+-------------------------------------------------------------------------------------+
-; debug_joystick_x       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-; debug_joystick_y[1..0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+------------------------+--------+----------+-------------------------------------------------------------------------------------+
++----------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "player:PLAYER"                                                                                  ;
++------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port             ; Type   ; Severity ; Details                                                                             ;
++------------------+--------+----------+-------------------------------------------------------------------------------------+
+; debug_joystick_x ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; debug_joystick_y ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "game_controls:CONTROLS"                                                                    ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port        ; Type   ; Severity ; Details                                                                             ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; player_died ; Input  ; Info     ; Stuck at GND                                                                        ;
+; fire        ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
 
 
 +-----------------------------------------------------+
@@ -761,43 +1265,44 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 860                         ;
-;     CLR               ; 53                          ;
-;     CLR SCLR          ; 54                          ;
+; arriav_ff             ; 923                         ;
+;     CLR               ; 60                          ;
+;     CLR SCLR          ; 72                          ;
 ;     CLR SLD           ; 1                           ;
 ;     ENA               ; 636                         ;
-;     ENA CLR           ; 69                          ;
-;     ENA CLR SCLR      ; 29                          ;
+;     ENA CLR           ; 97                          ;
+;     ENA CLR SCLR      ; 38                          ;
 ;     ENA CLR SLD       ; 2                           ;
-;     plain             ; 16                          ;
-; arriav_lcell_comb     ; 8194                        ;
-;     arith             ; 612                         ;
-;         0 data inputs ; 87                          ;
-;         1 data inputs ; 247                         ;
-;         2 data inputs ; 47                          ;
-;         3 data inputs ; 154                         ;
-;         4 data inputs ; 74                          ;
-;         5 data inputs ; 3                           ;
-;     extend            ; 200                         ;
-;         7 data inputs ; 200                         ;
-;     normal            ; 7308                        ;
+;     plain             ; 17                          ;
+; arriav_lcell_comb     ; 9710                        ;
+;     arith             ; 1428                        ;
+;         0 data inputs ; 263                         ;
+;         1 data inputs ; 409                         ;
+;         2 data inputs ; 97                          ;
+;         3 data inputs ; 442                         ;
+;         4 data inputs ; 208                         ;
+;         5 data inputs ; 9                           ;
+;     extend            ; 207                         ;
+;         7 data inputs ; 207                         ;
+;     normal            ; 7925                        ;
 ;         0 data inputs ; 1                           ;
-;         1 data inputs ; 27                          ;
-;         2 data inputs ; 552                         ;
-;         3 data inputs ; 1591                        ;
-;         4 data inputs ; 1067                        ;
-;         5 data inputs ; 1782                        ;
-;         6 data inputs ; 2288                        ;
-;     shared            ; 74                          ;
-;         0 data inputs ; 13                          ;
-;         1 data inputs ; 40                          ;
-;         2 data inputs ; 8                           ;
-;         3 data inputs ; 10                          ;
-;         4 data inputs ; 3                           ;
-; boundary_port         ; 58                          ;
+;         1 data inputs ; 11                          ;
+;         2 data inputs ; 880                         ;
+;         3 data inputs ; 1746                        ;
+;         4 data inputs ; 1157                        ;
+;         5 data inputs ; 1813                        ;
+;         6 data inputs ; 2317                        ;
+;     shared            ; 150                         ;
+;         0 data inputs ; 28                          ;
+;         1 data inputs ; 94                          ;
+;         2 data inputs ; 9                           ;
+;         3 data inputs ; 14                          ;
+;         4 data inputs ; 5                           ;
+; arriav_mac            ; 3                           ;
+; boundary_port         ; 46                          ;
 ;                       ;                             ;
 ; Max LUT depth         ; 29.40                       ;
-; Average LUT depth     ; 12.43                       ;
+; Average LUT depth     ; 13.83                       ;
 +-----------------------+-----------------------------+
 
 
@@ -806,7 +1311,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:20     ;
+; Top            ; 00:00:17     ;
 +----------------+--------------+
 
 
@@ -816,10 +1321,26 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
-    Info: Processing started: Mon Nov 23 16:10:49 2026
+    Info: Processing started: Thu Dec  3 13:49:24 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off FrenzyRemastered -c FrenzyRemastered
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file game_screens_rom.v
+    Info (12023): Found entity 1: game_screens_rom File: C:/Users/meshewcv/Desktop/FrenzyRemastered/game_screens_rom.v Line: 9
+Info (12021): Found 1 design units, including 1 entities, in source file uart_reciever.v
+    Info (12023): Found entity 1: uart_receiver File: C:/Users/meshewcv/Desktop/FrenzyRemastered/uart_reciever.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file skeleton.v
+    Info (12023): Found entity 1: skeleton File: C:/Users/meshewcv/Desktop/FrenzyRemastered/skeleton.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file robot_sprite_rom.v
+    Info (12023): Found entity 1: robot_sprite_rom File: C:/Users/meshewcv/Desktop/FrenzyRemastered/robot_sprite_rom.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file robot_animation.v
+    Info (12023): Found entity 1: robot_animation File: C:/Users/meshewcv/Desktop/FrenzyRemastered/robot_animation.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file laser_manager.v
+    Info (12023): Found entity 1: laser_manager File: C:/Users/meshewcv/Desktop/FrenzyRemastered/laser_manager.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file joystick_uart.v
+    Info (12023): Found entity 1: joystick_uart File: C:/Users/meshewcv/Desktop/FrenzyRemastered/joystick_uart.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file crazy_otto.v
+    Info (12023): Found entity 1: crazy_otto File: C:/Users/meshewcv/Desktop/FrenzyRemastered/crazy_otto.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file frenzyremastered.v
     Info (12023): Found entity 1: FrenzyRemastered File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_controller.v
@@ -849,37 +1370,91 @@ Info (12021): Found 1 design units, including 1 entities, in source file player_
     Info (12023): Found entity 1: player_animation File: C:/Users/meshewcv/Desktop/FrenzyRemastered/player_animation.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file player_sprite_rom.v
     Info (12023): Found entity 1: player_sprite_rom File: C:/Users/meshewcv/Desktop/FrenzyRemastered/player_sprite_rom.v Line: 6
+Warning (10236): Verilog HDL Implicit Net warning at FrenzyRemastered.v(208): created implicit net for "fire" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 208
 Info (12127): Elaborating entity "FrenzyRemastered" for the top level hierarchy
-Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_controller:VGA" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 113
+Warning (10230): Verilog HDL assignment warning at FrenzyRemastered.v(246): truncated value with size 17 to match size of target (7) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 246
+Warning (10230): Verilog HDL assignment warning at FrenzyRemastered.v(247): truncated value with size 17 to match size of target (7) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 247
+Info (12128): Elaborating entity "joystick_uart" for hierarchy "joystick_uart:JOYSTICK" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 197
+Info (12128): Elaborating entity "uart_receiver" for hierarchy "joystick_uart:JOYSTICK|uart_receiver:UART" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/joystick_uart.v Line: 24
+Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_controller:VGA" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 202
 Warning (10230): Verilog HDL assignment warning at vga_controller.v(38): truncated value with size 32 to match size of target (10) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/vga_controller.v Line: 38
 Warning (10230): Verilog HDL assignment warning at vga_controller.v(41): truncated value with size 32 to match size of target (10) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/vga_controller.v Line: 41
-Info (12128): Elaborating entity "maze" for hierarchy "maze:MAZE" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 115
+Info (12128): Elaborating entity "game_controls" for hierarchy "game_controls:CONTROLS" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 208
+Info (12128): Elaborating entity "maze" for hierarchy "maze:MAZE" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 214
 Warning (10230): Verilog HDL assignment warning at maze.v(167): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 167
 Warning (10230): Verilog HDL assignment warning at maze.v(171): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 171
 Warning (10230): Verilog HDL assignment warning at maze.v(174): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 174
 Warning (10230): Verilog HDL assignment warning at maze.v(178): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 178
 Warning (10230): Verilog HDL assignment warning at maze.v(302): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 302
 Warning (10230): Verilog HDL assignment warning at maze.v(303): truncated value with size 32 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 303
-Info (12128): Elaborating entity "player" for hierarchy "player:PLAYER" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 117
-Info (12128): Elaborating entity "player_animation" for hierarchy "player_animation:ANIMATION" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 118
-Info (12128): Elaborating entity "maze_renderer" for hierarchy "maze_renderer:RENDERER" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 120
-Warning (10036): Verilog HDL or VHDL warning at maze_renderer.v(49): object "sprite_in_bounds" assigned a value but never read File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 49
-Warning (10230): Verilog HDL assignment warning at maze_renderer.v(53): truncated value with size 10 to match size of target (9) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 53
-Warning (10230): Verilog HDL assignment warning at maze_renderer.v(69): truncated value with size 10 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 69
+Info (12128): Elaborating entity "player" for hierarchy "player:PLAYER" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 221
+Info (12128): Elaborating entity "player_animation" for hierarchy "player_animation:ANIMATION" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 226
+Info (12128): Elaborating entity "maze_renderer" for hierarchy "maze_renderer:RENDERER" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 235
+Warning (10036): Verilog HDL or VHDL warning at maze_renderer.v(50): object "sprite_in_bounds" assigned a value but never read File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 50
+Warning (10230): Verilog HDL assignment warning at maze_renderer.v(54): truncated value with size 10 to match size of target (9) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 54
 Warning (10230): Verilog HDL assignment warning at maze_renderer.v(70): truncated value with size 10 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 70
-Warning (10230): Verilog HDL assignment warning at maze_renderer.v(71): truncated value with size 10 to match size of target (6) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 71
+Warning (10230): Verilog HDL assignment warning at maze_renderer.v(71): truncated value with size 10 to match size of target (5) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 71
 Warning (10230): Verilog HDL assignment warning at maze_renderer.v(72): truncated value with size 10 to match size of target (6) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 72
-Info (12128): Elaborating entity "player_sprite_rom" for hierarchy "maze_renderer:RENDERER|player_sprite_rom:SPRITE_ROM" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 54
-Info (278001): Inferred 9 megafunctions from design logic
+Warning (10230): Verilog HDL assignment warning at maze_renderer.v(73): truncated value with size 10 to match size of target (6) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 73
+Info (12128): Elaborating entity "player_sprite_rom" for hierarchy "maze_renderer:RENDERER|player_sprite_rom:SPRITE_ROM" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 55
+Info (12128): Elaborating entity "game_screens_rom" for hierarchy "game_screens_rom:SCREENS" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 263
+Warning (10858): Verilog HDL warning at game_screens_rom.v(16): object start_screen_rom used but never assigned File: C:/Users/meshewcv/Desktop/FrenzyRemastered/game_screens_rom.v Line: 16
+Warning (10858): Verilog HDL warning at game_screens_rom.v(18): object start_game_rom used but never assigned File: C:/Users/meshewcv/Desktop/FrenzyRemastered/game_screens_rom.v Line: 18
+Warning (10858): Verilog HDL warning at game_screens_rom.v(20): object game_over_rom used but never assigned File: C:/Users/meshewcv/Desktop/FrenzyRemastered/game_screens_rom.v Line: 20
+Info (12128): Elaborating entity "score" for hierarchy "score:SCORE" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 278
+Warning (10036): Verilog HDL or VHDL warning at score.v(67): object "digit" assigned a value but never read File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 67
+Warning (10036): Verilog HDL or VHDL warning at score.v(69): object "letter" assigned a value but never read File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 69
+Warning (10230): Verilog HDL assignment warning at score.v(30): truncated value with size 32 to match size of target (20) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 30
+Warning (10230): Verilog HDL assignment warning at score.v(32): truncated value with size 32 to match size of target (10) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 32
+Warning (10240): Verilog HDL Always Construct warning at score.v(23): inferring latch(es) for variable "score_value", which holds its previous value in one or more paths through the always construct File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 23
+Warning (10230): Verilog HDL assignment warning at score.v(81): truncated value with size 32 to match size of target (4) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 81
+Warning (10230): Verilog HDL assignment warning at score.v(90): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 90
+Warning (10230): Verilog HDL assignment warning at score.v(91): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 91
+Warning (10230): Verilog HDL assignment warning at score.v(92): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 92
+Warning (10230): Verilog HDL assignment warning at score.v(101): truncated value with size 32 to match size of target (4) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 101
+Warning (10230): Verilog HDL assignment warning at score.v(117): truncated value with size 32 to match size of target (4) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 117
+Warning (10230): Verilog HDL assignment warning at score.v(126): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 126
+Warning (10230): Verilog HDL assignment warning at score.v(127): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 127
+Warning (10230): Verilog HDL assignment warning at score.v(128): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 128
+Warning (10230): Verilog HDL assignment warning at score.v(129): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 129
+Warning (10230): Verilog HDL assignment warning at score.v(130): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 130
+Warning (10230): Verilog HDL assignment warning at score.v(131): truncated value with size 32 to match size of target (8) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 131
+Warning (10240): Verilog HDL Always Construct warning at score.v(73): inferring latch(es) for variable "font_bits", which holds its previous value in one or more paths through the always construct File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 73
+Warning (10240): Verilog HDL Always Construct warning at score.v(73): inferring latch(es) for variable "font_index", which holds its previous value in one or more paths through the always construct File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 73
+Warning (10230): Verilog HDL assignment warning at score.v(149): truncated value with size 32 to match size of target (9) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 149
+Warning (10230): Verilog HDL assignment warning at score.v(153): truncated value with size 32 to match size of target (9) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 153
+Warning (10230): Verilog HDL assignment warning at score.v(157): truncated value with size 32 to match size of target (9) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 157
+Info (10041): Inferred latch for "score_value[0]" at score.v(23) File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 23
+Info (276014): Found 3 instances of uninferred RAM logic
+    Info (276007): RAM logic "game_screens_rom:SCREENS|start_screen_rom" is uninferred due to asynchronous read logic File: C:/Users/meshewcv/Desktop/FrenzyRemastered/game_screens_rom.v Line: 16
+    Info (276007): RAM logic "game_screens_rom:SCREENS|start_game_rom" is uninferred due to asynchronous read logic File: C:/Users/meshewcv/Desktop/FrenzyRemastered/game_screens_rom.v Line: 18
+    Info (276007): RAM logic "game_screens_rom:SCREENS|game_over_rom" is uninferred due to asynchronous read logic File: C:/Users/meshewcv/Desktop/FrenzyRemastered/game_screens_rom.v Line: 20
+Critical Warning (127005): Memory depth (262144) in the design file differs from memory depth (186624) in the Memory Initialization File "C:/Users/meshewcv/Desktop/FrenzyRemastered/Frenzy_Start_Screen.mif" -- setting initial value for remaining addresses to 0
+Critical Warning (127005): Memory depth (262144) in the design file differs from memory depth (186624) in the Memory Initialization File "C:/Users/meshewcv/Desktop/FrenzyRemastered/Frenzy_Start_Game_Screen.mif" -- setting initial value for remaining addresses to 0
+Critical Warning (127005): Memory depth (262144) in the design file differs from memory depth (186624) in the Memory Initialization File "C:/Users/meshewcv/Desktop/FrenzyRemastered/Frenzy_Game-Over_Screen.mif" -- setting initial value for remaining addresses to 0
+Info (278001): Inferred 22 megafunctions from design logic
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 302
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod2" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 303
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 69
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Mod1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 72
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Div1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 70
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Mod0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 71
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 81
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Div1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 90
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Mod0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 90
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Div2" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 91
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Mod1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 91
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Mod2" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 92
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Div3" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 101
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Div4" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 117
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 70
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Mod1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 73
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Div1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 71
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze_renderer:RENDERER|Mod0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 72
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Mod3" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 96
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Mod4" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 112
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "score:SCORE|Mod11" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 135
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Div1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 379
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 379
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "maze:MAZE|Mod0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 171
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 246
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 247
 Info (12130): Elaborated megafunction instantiation "maze:MAZE|lpm_divide:Mod1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 302
 Info (12133): Instantiated megafunction "maze:MAZE|lpm_divide:Mod1" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 302
     Info (12134): Parameter "LPM_WIDTHN" = "5"
@@ -892,8 +1467,52 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/sign
     Info (12023): Found entity 1: sign_div_unsign_7kh File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_7kh.tdf Line: 25
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_kse.tdf
     Info (12023): Found entity 1: alt_u_div_kse File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_kse.tdf Line: 23
-Info (12130): Elaborated megafunction instantiation "maze_renderer:RENDERER|lpm_divide:Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 69
-Info (12133): Instantiated megafunction "maze_renderer:RENDERER|lpm_divide:Div0" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 69
+Info (12130): Elaborated megafunction instantiation "score:SCORE|lpm_divide:Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 81
+Info (12133): Instantiated megafunction "score:SCORE|lpm_divide:Div0" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 81
+    Info (12134): Parameter "LPM_WIDTHN" = "32"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ibm.tdf
+    Info (12023): Found entity 1: lpm_divide_ibm File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_ibm.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_olh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_olh File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_olh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_mve.tdf
+    Info (12023): Found entity 1: alt_u_div_mve File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_mve.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "score:SCORE|lpm_divide:Div1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 90
+Info (12133): Instantiated megafunction "score:SCORE|lpm_divide:Div1" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 90
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "7"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_jbm.tdf
+    Info (12023): Found entity 1: lpm_divide_jbm File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_jbm.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_plh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_plh File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_plh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_lve.tdf
+    Info (12023): Found entity 1: alt_u_div_lve File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_lve.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "score:SCORE|lpm_divide:Mod0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 90
+Info (12133): Instantiated megafunction "score:SCORE|lpm_divide:Mod0" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 90
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_h3m.tdf
+    Info (12023): Found entity 1: lpm_divide_h3m File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_h3m.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_klh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_klh File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_klh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_eve.tdf
+    Info (12023): Found entity 1: alt_u_div_eve File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_eve.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "score:SCORE|lpm_divide:Div2" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 91
+Info (12133): Instantiated megafunction "score:SCORE|lpm_divide:Div2" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 91
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ebm.tdf
+    Info (12023): Found entity 1: lpm_divide_ebm File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_ebm.tdf Line: 25
+Info (12130): Elaborated megafunction instantiation "maze_renderer:RENDERER|lpm_divide:Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 70
+Info (12133): Instantiated megafunction "maze_renderer:RENDERER|lpm_divide:Div0" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 70
     Info (12134): Parameter "LPM_WIDTHN" = "10"
     Info (12134): Parameter "LPM_WIDTHD" = "6"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
@@ -904,14 +1523,22 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/sign
     Info (12023): Found entity 1: sign_div_unsign_mlh File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_mlh.tdf Line: 25
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ive.tdf
     Info (12023): Found entity 1: alt_u_div_ive File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_ive.tdf Line: 23
-Info (12130): Elaborated megafunction instantiation "maze_renderer:RENDERER|lpm_divide:Mod1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 72
-Info (12133): Instantiated megafunction "maze_renderer:RENDERER|lpm_divide:Mod1" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 72
+Info (12130): Elaborated megafunction instantiation "maze_renderer:RENDERER|lpm_divide:Mod1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 73
+Info (12133): Instantiated megafunction "maze_renderer:RENDERER|lpm_divide:Mod1" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze_renderer.v Line: 73
     Info (12134): Parameter "LPM_WIDTHN" = "10"
     Info (12134): Parameter "LPM_WIDTHD" = "6"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
     Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
 Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_j3m.tdf
     Info (12023): Found entity 1: lpm_divide_j3m File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_j3m.tdf Line: 25
+Info (12130): Elaborated megafunction instantiation "score:SCORE|lpm_divide:Mod3" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 96
+Info (12133): Instantiated megafunction "score:SCORE|lpm_divide:Mod3" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/score.v Line: 96
+    Info (12134): Parameter "LPM_WIDTHN" = "32"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_l3m.tdf
+    Info (12023): Found entity 1: lpm_divide_l3m File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_l3m.tdf Line: 25
 Info (12130): Elaborated megafunction instantiation "maze:MAZE|lpm_divide:Div1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 379
 Info (12133): Instantiated megafunction "maze:MAZE|lpm_divide:Div1" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/maze.v Line: 379
     Info (12134): Parameter "LPM_WIDTHN" = "32"
@@ -942,18 +1569,40 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/sign
     Info (12023): Found entity 1: sign_div_unsign_8kh File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_8kh.tdf Line: 25
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_mse.tdf
     Info (12023): Found entity 1: alt_u_div_mse File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_mse.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 246
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 246
+    Info (12134): Parameter "LPM_WIDTHN" = "17"
+    Info (12134): Parameter "LPM_WIDTHD" = "10"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_2dm.tdf
+    Info (12023): Found entity 1: lpm_divide_2dm File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_2dm.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_8nh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_8nh File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_8nh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_m2f.tdf
+    Info (12023): Found entity 1: alt_u_div_m2f File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_m2f.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div1" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 247
+Info (12133): Instantiated megafunction "lpm_divide:Div1" with the following parameter: File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 247
+    Info (12134): Parameter "LPM_WIDTHN" = "17"
+    Info (12134): Parameter "LPM_WIDTHD" = "9"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_qbm.tdf
+    Info (12023): Found entity 1: lpm_divide_qbm File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/lpm_divide_qbm.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_0mh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_0mh File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/sign_div_unsign_0mh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_60f.tdf
+    Info (12023): Found entity 1: alt_u_div_60f File: C:/Users/meshewcv/Desktop/FrenzyRemastered/db/alt_u_div_60f.tdf Line: 23
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "VGA_R[0]" is stuck at GND File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 12
-    Warning (13410): Pin "VGA_R[2]" is stuck at GND File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 12
-    Warning (13410): Pin "VGA_R[3]" is stuck at GND File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 12
-    Warning (13410): Pin "VGA_R[5]" is stuck at GND File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 12
-    Warning (13410): Pin "VGA_SYNC_N" is stuck at GND File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 18
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at GND File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 15
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 8 registers lost all their fanouts during netlist optimizations.
+Info (17049): 13 registers lost all their fanouts during netlist optimizations.
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Warning (21074): Design contains 12 input pin(s) that do not drive logic
+Warning (21074): Design contains 13 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 3
+    Warning (15610): No output dependent on input pin "KEY[2]" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 3
     Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 3
     Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 4
     Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 4
@@ -965,14 +1614,15 @@ Warning (21074): Design contains 12 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 4
     Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 4
     Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/meshewcv/Desktop/FrenzyRemastered/FrenzyRemastered.v Line: 4
-Info (21057): Implemented 8348 device resources after synthesis - the final resource count might be different
-    Info (21058): Implemented 16 input pins
-    Info (21059): Implemented 42 output pins
-    Info (21061): Implemented 8290 logic cells
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 35 warnings
-    Info: Peak virtual memory: 5036 megabytes
-    Info: Processing ended: Mon Nov 23 16:11:16 2026
-    Info: Elapsed time: 00:00:27
-    Info: Total CPU time (on all processors): 00:00:35
+Info (21057): Implemented 9893 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 17 input pins
+    Info (21059): Implemented 29 output pins
+    Info (21061): Implemented 9844 logic cells
+    Info (21062): Implemented 3 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 64 warnings
+    Info: Peak virtual memory: 5556 megabytes
+    Info: Processing ended: Thu Dec  3 13:49:47 2026
+    Info: Elapsed time: 00:00:23
+    Info: Total CPU time (on all processors): 00:00:38
 
 

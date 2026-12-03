@@ -8,11 +8,27 @@
 					"strict" : false
 				},
 				{
+					"name" : "VGA_R[0]",
+					"strict" : false
+				},
+				{
 					"name" : "VGA_R[1]",
 					"strict" : false
 				},
 				{
+					"name" : "VGA_R[2]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_R[3]",
+					"strict" : false
+				},
+				{
 					"name" : "VGA_R[4]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_R[5]",
 					"strict" : false
 				},
 				{
@@ -100,58 +116,6 @@
 					"strict" : false
 				},
 				{
-					"name" : "ADC_CONVST",
-					"strict" : false
-				},
-				{
-					"name" : "ADC_SCK",
-					"strict" : false
-				},
-				{
-					"name" : "ADC_SDI",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[0]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[1]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[2]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[3]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[4]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[5]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[6]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[7]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[8]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[9]",
-					"strict" : false
-				},
-				{
 					"name" : "CLOCK_50",
 					"strict" : false
 				},
@@ -160,11 +124,11 @@
 					"strict" : false
 				},
 				{
-					"name" : "KEY[2]",
+					"name" : "start_button",
 					"strict" : false
 				},
 				{
-					"name" : "ADC_SDO",
+					"name" : "joystick_uart_rx",
 					"strict" : false
 				}
 			]
