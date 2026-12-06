@@ -2,7 +2,7 @@ module FrenzyRemastered(
     input CLOCK_50,
     input [3:0] KEY,
     input [9:0] SW,
-    input start_button,
+//    input start_button,
     // UART joystick connection
 	 input joystick_uart_rx,
     // VGA connections
@@ -15,6 +15,9 @@ module FrenzyRemastered(
     output VGA_SYNC_N,
     output VGA_CLK
 );
+
+
+		
     // ------------------------------------------------------------
     // VGA timing
     // ------------------------------------------------------------
@@ -43,7 +46,7 @@ module FrenzyRemastered(
     reg spawn_player;
     reg room_movement_enable;
     // ------------------------------------------------------------
-    // Player connections
+    // Player and Collision connections
     // ------------------------------------------------------------
     wire [9:0] player_x;
     wire [9:0] player_y;
@@ -52,6 +55,10 @@ module FrenzyRemastered(
     wire [3:0] player_frame;
     wire player_visible;
     wire player_movement_enable;
+	 wire [9:0] next_x;
+	 wire [9:0] next_y;
+	 wire movement_allowed;
+	 wire [575:0] collision_map;
     // ------------------------------------------------------------
     // Game control connections
     // ------------------------------------------------------------
@@ -97,9 +104,9 @@ module FrenzyRemastered(
             respawn_complete <= 1'b0;
             level_up <= 1'b0;
             case (room_state)
-                // ----------------------------------------
+                // -----------------------------------------------
                 // Wait for the Start Game button
-                // ----------------------------------------
+                // -----------------------------------------------
                 WAIT_START: begin
                     room_movement_enable <= 1'b0;
                     if (game_start) begin
@@ -108,9 +115,9 @@ module FrenzyRemastered(
                         room_state <= WAIT_GEN_LOW;
                     end
                 end
-                // ----------------------------------------
+                // -----------------------------------------------
                 // Initial maze generation
-                // ----------------------------------------
+                // -----------------------------------------------
                 WAIT_GEN_LOW: begin
                     room_movement_enable <= 1'b0;
                     if (!generation_complete)
@@ -123,9 +130,9 @@ module FrenzyRemastered(
                         room_state <= PLAYING;
                     end
                 end
-                // ----------------------------------------
+                // -----------------------------------------------
                 // Active gameplay
-                // ----------------------------------------
+                // -----------------------------------------------
                 PLAYING: begin
                     if (game_start) begin
                         room_number <= 2'd1;
@@ -151,9 +158,9 @@ module FrenzyRemastered(
                         end
                     end
                 end
-                // ----------------------------------------
+                // -----------------------------------------------
                 // Wait for death-respawn generation
-                // ----------------------------------------
+                // -----------------------------------------------
                 RESPAWN_GEN_LOW: begin
                     room_movement_enable <= 1'b0;
                     if (!generation_complete)
@@ -167,9 +174,9 @@ module FrenzyRemastered(
                         room_state <= PLAYING;
                     end
                 end
-                // ----------------------------------------
+                // -----------------------------------------------
                 // Completed final room
-                // ----------------------------------------
+                // -----------------------------------------------
                 FINISHED: begin
                     room_movement_enable <= 1'b0;
                     if (game_start) begin
@@ -203,7 +210,7 @@ module FrenzyRemastered(
     // ------------------------------------------------------------
     // Game controls
     // ------------------------------------------------------------
-    game_controls CONTROLS(.clk(CLOCK_50), .rst(KEY[0]), .start_button(start_button), .player_died(player_died), 
+    game_controls CONTROLS(.clk(CLOCK_50), .rst(KEY[0]), .start_button(~KEY[3]), .player_died(player_died), 
 									.respawn_complete(respawn_complete), .game_start(game_start), .game_active(game_active), 
 									.respawn_request(respawn_request), .fire(fire), .lives(lives), .screen_state(screen_state) );
     // ------------------------------------------------------------
@@ -211,14 +218,16 @@ module FrenzyRemastered(
     // ------------------------------------------------------------
     maze MAZE(.clk(CLOCK_50), .rst(KEY[0]), .new_room(new_room), .read_row(read_row), .read_col(read_col), .cell_data(cell_data), 
 				  .generation_complete(generation_complete), .spawn_x(spawn_x), .spawn_y(spawn_y), .player_x(player_x), 
-				  .player_y(player_y), .exit_reached(exit_reached));
+				  .player_y(player_y), .next_x(next_x), .next_y(next_y), .exit_reached(exit_reached), .movement_allowed(movement_allowed)
+				  .collision_map(collision_map));
     // ------------------------------------------------------------
     // Player
     // ------------------------------------------------------------
     player PLAYER(.CLOCK_50(CLOCK_50), .reset_n(KEY[0]), .spawn_player(spawn_player), .movement_enable(player_movement_enable), 
-						.spawn_x(spawn_x), .spawn_y(spawn_y), .joystick_x_uart(joystick_x_uart), .joystick_y_uart(joystick_y_uart), 
-						.joystick_valid(joystick_valid), .player_x(player_x), .player_y(player_y), .moving(moving), .facing_right(facing_right), 
-						.debug_joystick_x(debug_joystick_x), .debug_joystick_y(debug_joystick_y) );
+						.spawn_x(spawn_x), .spawn_y(spawn_y), .movement_allowed(movement_allowed), .joystick_x_uart(joystick_x_uart), 
+						.joystick_y_uart(joystick_y_uart), .joystick_valid(joystick_valid), .player_x(player_x), .player_y(player_y), 
+						.moving(moving), .facing_right(facing_right), .debug_joystick_x(debug_joystick_x), .debug_joystick_y(debug_joystick_y),
+						.next_x(next_x), .next_y(next_y));
     // ------------------------------------------------------------
     // Player animation
     // ------------------------------------------------------------
@@ -236,16 +245,16 @@ module FrenzyRemastered(
     // ------------------------------------------------------------
     // Screen images
     // ------------------------------------------------------------
-    wire [16:0] scaled_x_product;
-    wire [16:0] scaled_y_product;
-    wire [6:0] screen_x;
-    wire [6:0] screen_y;
-    wire [13:0] screen_pixel_addr;
-    assign scaled_x_product = pixel_x * 17'd108;
-    assign scaled_y_product = pixel_y * 17'd108;
-    assign screen_x = scaled_x_product / 17'd640;
-    assign screen_y = scaled_y_product / 17'd480;
-    assign screen_pixel_addr =  ({7'd0, screen_y} * 14'd108) + {7'd0, screen_x};
+    wire [8:0] screen_x;
+    wire [8:0] screen_y;
+    wire [17:0] screen_pixel_addr;
+    wire screen_in_bounds;
+    assign screen_in_bounds = (pixel_x >= 10'd104 && pixel_x < 10'd536) && (pixel_y >= 10'd24  && pixel_y < 10'd456);
+    // Convert VGA coordinates to screen image coordinates
+    assign screen_x = pixel_x - 10'd104;
+    assign screen_y = pixel_y - 10'd24;
+    assign screen_pixel_addr = (screen_y * 18'd432) + screen_x;
+    // Delay screen selection to match synchronous ROM
     reg [1:0] screen_select_delayed;
     reg screen_pixel_active;
     always @(posedge VGA_CLK or negedge KEY[0]) begin
@@ -255,12 +264,14 @@ module FrenzyRemastered(
         end
         else begin
             screen_select_delayed <= screen_state;
-            screen_pixel_active <= display_active && (screen_state != 2'd3);
+            screen_pixel_active <= display_active && (screen_state != 2'd3) && screen_in_bounds;
         end
     end
+    // Screen ROM
     wire [2:0] screen_pixel;
     game_screens_rom SCREENS(.clk(VGA_CLK), .screen_select(screen_select_delayed), .pixel_addr(screen_pixel_addr),
 									  .screen_pixel(screen_pixel));
+    // Convert 3-bit RGB into VGA colors
     wire [7:0] screen_R;
     wire [7:0] screen_G;
     wire [7:0] screen_B;

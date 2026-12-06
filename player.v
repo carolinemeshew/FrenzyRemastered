@@ -5,6 +5,7 @@ module player(
     input movement_enable,
     input [9:0] spawn_x,
     input [9:0] spawn_y,
+	 input wire movement_allowed,
     // UART connections
     input [9:0] joystick_x_uart,
     input [9:0] joystick_y_uart,
@@ -15,7 +16,10 @@ module player(
     output reg moving,
     output reg facing_right,
     output wire [11:0] debug_joystick_x,
-    output wire [11:0] debug_joystick_y
+    output wire [11:0] debug_joystick_y,
+	 // Collision
+	 output reg [9:0] next_x,
+	 output reg [9:0] next_y 
 );
     // ------------------------------------------------------------
     // Joystick readings
@@ -85,16 +89,10 @@ module player(
             // Movement timing
             if (move_counter == 20'd999999) begin
                 move_counter <= 20'd0;
-                // Horizontal movement
-                if (move_left) 
-                    player_x <= player_x - 10'd2;
-                else if (move_right)
-                    player_x <= player_x + 10'd2;
-                // Vertical movement
-                if (move_up)
-                    player_y <= player_y - 10'd2;
-                else if (move_down)
-                    player_y <= player_y + 10'd2;
+                if (movement_allowed) begin
+						  player_x <= next_x;
+						  player_y <= next_y;
+					 end
             end
             else begin
                 move_counter <= move_counter + 1'b1;
@@ -106,4 +104,17 @@ module player(
             moving <= 1'b0;
         end
     end
+	 // Calculate the player's proposed next position
+	 always @(*) begin
+		  next_x = player_x;
+		  next_y = player_y;
+		  if (move_left)
+			   next_x = player_x - 10'd2;
+		  else if (move_right)
+			   next_x = player_x + 10'd2;
+		  if (move_up)
+			   next_y = player_y - 10'd2;
+		  else if (move_down)
+			   next_y = player_y + 10'd2;
+	end
 endmodule

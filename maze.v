@@ -10,7 +10,11 @@ module maze(
     output wire [9:0] spawn_y,
 	 input [9:0] player_x,
 	 input [9:0] player_y,
-	 output wire exit_reached
+	 input [9:0] next_x,
+    input [9:0] next_y,
+	 output wire exit_reached,
+	 output reg movement_allowed
+	 output wire [575:0] collision_map
 );
     // ------------------------------------------------------------
     // Maze memory and generation registers
@@ -47,6 +51,21 @@ module maze(
 	 integer player_cell_index;
 	 reg [3:0] player_cell_data;
 	 reg exit_reached_reg;
+	 // Collision helpers
+	 integer first_row;
+	 integer last_row;
+	 integer first_col;
+	 integer last_col;
+	 integer check_row;
+	 integer check_col;
+	 integer row_offset;
+	 integer col_offset;
+	 integer cell_left;
+	 integer cell_right;
+	 integer cell_top;
+	 integer cell_bottom;
+	 integer wall_x;
+	 integer wall_y;
     // ------------------------------------------------------------
     // Cell types
     // ------------------------------------------------------------
@@ -360,6 +379,81 @@ module maze(
         end
     end
 	 // ------------------------------------------------------------
+	 // Player wall collision detection
+	 // ------------------------------------------------------------
+	 always @(*) begin
+		  // Default values
+		  collision_detected = 1'b0;
+		  movement_allowed = 1'b0;
+		  collision_cell = EMPTY;
+		  player_left = next_x;
+		  player_right = next_x + 11;
+		  player_top = next_y;
+		  player_bottom = next_y + 23;
+		  first_row = 0;
+		  last_row = 0;
+		  first_col = 0;
+		  last_col = 0;
+		  check_row = 0;
+		  check_col = 0;
+		  row_offset = 0;
+		  col_offset = 0;
+		  cell_left = 0;
+		  cell_right = 0;
+		  cell_top = 0;
+		  cell_bottom = 0;
+		  wall_x = 0;
+		  wall_y = 0;
+		  if (state == DONE) begin
+			   if ((player_left >= 104) && (player_right < 536) && (player_top >= 24) && (player_bottom < 456)) begin
+					 first_col = (player_left - 104) / 36;
+					 last_col  = (player_right - 104) / 36;
+					 first_row = (player_top - 24) / 36;
+					 last_row  = (player_bottom - 24) / 36;
+					 for (row_offset = 0; row_offset < 2;
+						   row_offset = row_offset + 1) begin
+						  for (col_offset = 0; col_offset < 2; col_offset = col_offset + 1) begin
+							    check_row = first_row + row_offset;
+							    check_col = first_col + col_offset;
+							  if ((check_row <= last_row) && (check_col <= last_col) && (check_row >= 0) && (check_row < 12) &&
+									(check_col >= 0) && (check_col < 12)) begin
+									 collision_cell = maze_memory[(check_row * 12) + check_col];
+									 cell_left = 104 + (check_col * 36);
+									 cell_right = cell_left + 35;
+									 cell_top = 24 + (check_row * 36);
+									 cell_bottom = cell_top + 35;
+									 // ------------------------------------
+									 // Horizontal wall collision
+									 // ------------------------------------
+									 if ((collision_cell == WALL_H) || (collision_cell == WALL_H_MID) || (collision_cell == WALL_H_END) ||
+										  (collision_cell == WALL_CROSS)) begin
+										  wall_y = cell_top;
+										  if (check_row == 11)
+											   wall_y = cell_top + 31;
+										  if ((player_right >= cell_left) && (player_left <= cell_right) && (player_bottom >= wall_y) && 
+											   (player_top <= wall_y + 4))
+											   collision_detected = 1'b1;
+									 end
+									 // ------------------------------------
+									 // Vertical wall collision
+									 // ------------------------------------
+									 if ((collision_cell == WALL_V) ||  (collision_cell == WALL_V_MID) || (collision_cell == WALL_V_END) ||
+										  (collision_cell == WALL_CROSS)) begin
+										  wall_x = cell_left;
+										 if (check_col == 11)
+											  wall_x = cell_left + 31;
+										 if ((player_bottom >= cell_top) && (player_top <= cell_bottom) && (player_right >= wall_x) &&
+											  (player_left <= wall_x + 4))
+											  collision_detected = 1'b1;
+									 end
+							   end
+						  end
+					 end
+					 movement_allowed = !collision_detected;
+			   end
+		  end
+	 end
+	 // ------------------------------------------------------------
 	 // VGA-facing memory interface and instance data
 	 // ------------------------------------------------------------
 	 assign cell_data = maze_memory[(read_row * 12) + read_col];
@@ -383,5 +477,11 @@ module maze(
 		  end
 	 end
 	 assign exit_reached = exit_reached_reg;
+	 // Export maze memory for collision detection
+	 genvar map_index;
+	 generate
+		 for (map_index = 0; map_index < 144; map_index = map_index + 1) begin : MAP_EXPORT
+			  assign collision_map[map_index*4 +: 4] = maze_memory[map_index];
+		 end
+	 endgenerate
 endmodule
-

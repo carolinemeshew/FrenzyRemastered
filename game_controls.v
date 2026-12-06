@@ -11,6 +11,8 @@ module game_controls(
     output reg [1:0] lives,
     output reg [1:0] screen_state
 );
+// Additional Features: Extended room progression and additional enemy management
+
     // ------------------------------------------------------------
     // GAME STATES
     // ------------------------------------------------------------
@@ -67,7 +69,6 @@ module game_controls(
             case (state)
                 START_LOGO: begin
                     screen_state <= 2'd0;
-
                     if (start_timer >= START_TIME) begin
                         start_timer <= 0;
                         state <= START_PROMPT;
