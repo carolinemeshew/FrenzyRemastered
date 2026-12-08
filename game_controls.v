@@ -9,13 +9,12 @@ module game_controls(
     output reg respawn_request,
 	 output reg fire,
     output reg [1:0] lives,
-    output reg [1:0] screen_state
+    output reg [1:0] screen_state,
+	 output reg new_game_reset
 );
-// Additional Features: Extended room progression and additional enemy management
-
-    // ------------------------------------------------------------
+    // ------------------------------------------------
     // GAME STATES
-    // ------------------------------------------------------------
+    // ------------------------------------------------
     localparam START_LOGO   = 3'd0;
     localparam START_PROMPT = 3'd1;
     localparam PLAYING      = 3'd2;
@@ -27,7 +26,8 @@ module game_controls(
     // ------------------------------------------------
     reg [27:0] start_timer;
     localparam START_TIME = 28'd249999999;
-
+	 reg [28:0] game_over_timer;
+	 localparam [28:0] GAME_OVER_TIME = 29'd499999999;
     // ------------------------------------------------
     // BUTTON SYNCHRONIZATION
     // ------------------------------------------------
@@ -60,12 +60,14 @@ module game_controls(
             fire <= 0;
             lives <= 2'd3;
             screen_state <= 2'd0;
+				game_over_timer <= 29'd0;
+				new_game_reset <= 1'b0;
         end
         else begin
             game_start      <= 0;
             respawn_request <= 0;
             fire            <= 0;
-
+				new_game_reset <= 1'b0;
             case (state)
                 START_LOGO: begin
                     screen_state <= 2'd0;
@@ -100,25 +102,28 @@ module game_controls(
                         end
                         else begin
                             lives <= 0;
+									 game_over_timer <= 29'd0;
                             state <= GAME_OVER;
                         end
                     end
                 end
                 WAIT_RESPAWN: begin
                     screen_state <= 2'd3;
-
                     if (respawn_complete)
                         state <= PLAYING;
                 end
                 GAME_OVER: begin
-                    screen_state <= 2'd2;
-
-                    if (button_pressed) begin
-                        lives <= 2'd3;
-                        game_start <= 1'b1;
-                        state <= PLAYING;
-                    end
-                end
+						  screen_state <= 2'd2;
+						  if (game_over_timer < 29'd499999999)
+						  	   game_over_timer <= game_over_timer + 1'b1;
+						  else begin
+							   game_over_timer <= 29'd0;
+							   start_timer <= 28'd0;
+							   lives <= 2'd3;
+							   new_game_reset <= 1'b1;
+							   state <= START_LOGO;
+						  end
+					 end
                 default: begin
                     state <= START_LOGO;
                     start_timer <= 0;

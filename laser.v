@@ -1,19 +1,17 @@
 module laser(
 	input CLOCK_50,
 	input reset_n,
-	
+	input wire spawn,
+   input wire kill,
 	//Laser Creation
-	input spawn,
 	input [9:0] start_x,
 	input [9:0] start_y,
 	input [3:0] direction,
-	
 	//Laser Move
 	output reg [9:0] laser_x,
 	output reg [9:0] laser_y,
 	output reg active
 );
-
 	parameter LASER_R = 4'd0,
 				 LASER_L = 4'd1,
 				 LASER_U = 4'd2,
@@ -22,31 +20,29 @@ module laser(
 				 LASER_U_L = 4'd5,
 				 LASER_D_R = 4'd6,
 				 LASER_D_L = 4'd7;
-				 
 	reg [19:0] move_counter;
-			 
 	always @(posedge CLOCK_50 or negedge reset_n)
 	begin
-		if(!reset_n)
-		begin
+		if(!reset_n) begin
 			laser_x <= 10'd0;
 			laser_y <= 10'd0;
 			move_counter <= 20'd0;
 			active <= 1'b0;
 		end
-		else if(spawn)
-		begin
+		else if(spawn) begin
 			laser_x <= start_x;
 			laser_y <= start_y;
 			move_counter <= 20'd0;
 			active <= 1'b1;
 		end
+		else if (active && kill) begin
+			active <= 1'b0;
+			move_counter <= 20'd0;
+		end
 		else if(active)
 		begin
-			if(move_counter == 20'd499999)
-			begin
+			if(move_counter == 20'd499999) begin
 				move_counter <= 20'd0;
-				
 				case(direction)
 					LASER_R: begin
 						if(laser_x >= 10'd638)
@@ -108,19 +104,14 @@ module laser(
 							laser_y <= laser_y + 10'd2;
 						end
 					end
-					default: begin
+					default:
 						active <= 1'b0;
-					end
 				endcase
 			end
 			else
-			begin
 				move_counter <= move_counter + 1'b1;
-			end
 		end
 		else
-		begin
 			move_counter <= 20'd0;
-		end
 	end
 endmodule

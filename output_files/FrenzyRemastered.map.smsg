@@ -1,1 +1,2 @@
-Warning (10268): Verilog HDL information at maze.v(150): always construct contains both blocking and non-blocking assignments File: C:/Users/meshewcv/Downloads/Repo/ece-287-final-project/maze.v Line: 150
+Warning (10268): Verilog HDL information at laser_manager.v(41): always construct contains both blocking and non-blocking assignments File: C:/Users/meshewcv/Desktop/FrenzyRemastered/laser_manager.v Line: 41
+Info (10281): Verilog HDL Declaration information at enemy_shooter.v(43): object "shooting" differs only in case from object "SHOOTING" in the same scope File: C:/Users/meshewcv/Desktop/FrenzyRemastered/enemy_shooter.v Line: 43
