@@ -31,24 +31,31 @@ module tank(
     // ------------------------------------------------------------
     localparam [26:0] FIRST_SHOT_DELAY = 27'd100000000; // 2.0 s
     localparam [26:0] SHOT_COOLDOWN    = 27'd75000000;  // 1.5 s
-    localparam ALLOW_DIAGONAL = 1;
-    reg [19:0] move_counter;
+    localparam ALLOW_DIAGONAL = 1'b1;
+    reg [29:0] move_counter;
     reg [9:0] horizontal_distance;
     reg [9:0] vertical_distance;
 	 reg tank_last_facing_right;
     wire retreat;
-    // Calculate distance from player.
-    always @(*) begin
-        if (player_x >= tank_x)
-            horizontal_distance = player_x - tank_x;
-        else
-            horizontal_distance = tank_x - player_x;
-        if (player_y >= tank_y)
-            vertical_distance = player_y - tank_y;
-        else
-            vertical_distance = tank_y - player_y;
-    end
-    assign retreat = (horizontal_distance <= 10'd36) && (vertical_distance <= 10'd36);
+    // ------------------------------------------------------------
+	 // Tank movement and retreat configuration
+	 // ------------------------------------------------------------
+	 localparam [9:0] RETREAT_HORIZONTAL_RANGE = 10'd72;
+	 localparam [9:0] RETREAT_VERTICAL_RANGE   = 10'd72;
+	 // Calculate distance from player.
+	 always @(*) begin
+		  if (player_x >= tank_x)
+			   horizontal_distance = player_x - tank_x;
+		  else
+			   horizontal_distance = tank_x - player_x;
+		  if (player_y >= tank_y)
+			   vertical_distance = player_y - tank_y;
+		  else
+			   vertical_distance = tank_y - player_y;
+	 end
+
+	 assign retreat = (horizontal_distance <= RETREAT_HORIZONTAL_RANGE) &&
+	 					   (vertical_distance <= RETREAT_VERTICAL_RANGE);
 	 assign retreating = retreat;
     // Determine tank movement.
     always @(*) begin
@@ -106,8 +113,8 @@ module tank(
 				tank_last_facing_right <= 1'b1;
         end
         else if (movement_enable  && !shooting) begin
-            if (move_counter >= (retreating ? 20'd666666 : 20'd999999)) begin
-                move_counter <= 20'd0;
+            if (move_counter >= (retreating ? 21'd1249999 : 21'd1499999)) begin
+                move_counter <= 21'd0;
                 if ((next_x != tank_x) || (next_y != tank_y)) begin
                     tank_x <= next_x;
                     tank_y <= next_y;
@@ -126,11 +133,11 @@ module tank(
             end
         end
         else if (movement_enable && shooting) begin
-            move_counter <= 20'd0;
+            move_counter <= 21'd0;
             moving <= 1'b0;
         end
         else begin
-            move_counter <= 20'd0;
+            move_counter <= 21'd0;
             moving <= 1'b0;
         end
     end

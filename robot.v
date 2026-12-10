@@ -33,7 +33,7 @@ module robot(
 	// ------------------------------------------------------------
 	localparam [26:0] FIRST_SHOT_DELAY = 27'd100000000; // 2.0 s
 	localparam [26:0] SHOT_COOLDOWN    = 27'd75000000;  // 1.5 s
-	localparam ALLOW_DIAGONAL = 1;
+	localparam ALLOW_DIAGONAL = 1'b1;
 	// Direction Definitions
 	localparam ROBOT_UP = 2'b00;
 	localparam ROBOT_DOWN = 2'b01;
@@ -64,14 +64,14 @@ module robot(
 		end
 	end
 	// Movement timer (Smooth Movement)
-	reg [19:0] move_counter;
+	reg [20:0] move_counter;
 	always @(posedge CLOCK_50 or negedge reset_n) begin
 		if (!reset_n)
-			move_counter <= 20'd0;
+			move_counter <= 21'd0;
 		else if (!robot_enable || spawn_robot)
-			move_counter <= 20'd0;
-		else if (move_counter == 20'd999999)
-			move_counter <= 20'd0;
+			move_counter <= 21'd0;
+		else if (move_counter == 21'd1333332)
+			move_counter <= 21'd0;
 		else
 			move_counter <= move_counter + 1'b1;
 	end
@@ -95,7 +95,7 @@ module robot(
 			direction <= spawn_seed[1:0];
 			last_horizontal_right <= spawn_seed[0];
 		end
-		else if(robot_enable && !shooting && move_counter == 20'd999999) begin
+		else if(robot_enable && !shooting && move_counter == 21'd1333332) begin
 			if (direction == ROBOT_LEFT)
 				last_horizontal_right <= 1'b0;
 			else if (direction == ROBOT_RIGHT)

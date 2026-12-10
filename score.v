@@ -108,10 +108,11 @@ module score(
         font_index = 0;
         font_col = 0;
         // ------------------------------------------------
-        // GAME OVER: CENTERED FINAL SCORE
+        // GAME OVER: CENTERED FINAL SCORE AND LEVEL
         // ------------------------------------------------
         if (game_over_display) begin
-            if (pixel_y >= 250 && pixel_y < 264 &&
+            // FINAL SCORE
+            if (pixel_y >= 230 && pixel_y < 244 &&
                 pixel_x >= 242 && pixel_x < 398) begin
                 char_index = (pixel_x - 242) / 12;
                 case (char_index)
@@ -132,8 +133,32 @@ module score(
                 endcase
                 font_bits = font(character);
                 font_col = ((pixel_x - 242) % 12) / 2;
+
                 if (font_col < 5) begin
-                    font_index = (((pixel_y - 250) / 2) * 5) + font_col;
+                    font_index = (((pixel_y - 230) / 2) * 5) + font_col;
+                    text_pixel = font_bits[34 - font_index];
+                end
+            end
+            // FINAL LEVEL
+            else if (pixel_y >= 270 && pixel_y < 284 && pixel_x >= 242 && pixel_x < 398) begin
+                char_index = (pixel_x - 242) / 12;
+                case (char_index)
+                    0: character = "L";
+                    1: character = "E";
+                    2: character = "V";
+                    3: character = "E";
+                    4: character = "L";
+                    5: character = ":";
+                    6: character = " ";
+                    7: character = "0" + ((level_value / 100) % 10);
+                    8: character = "0" + ((level_value / 10) % 10);
+                    9: character = "0" + (level_value % 10);
+                    default: character = " ";
+                endcase
+                font_bits = font(character);
+                font_col = ((pixel_x - 242) % 12) / 2;
+                if (font_col < 5) begin
+                    font_index = (((pixel_y - 270) / 2) * 5) + font_col;
                     text_pixel = font_bits[34 - font_index];
                 end
             end

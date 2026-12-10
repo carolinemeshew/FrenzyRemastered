@@ -4,6 +4,8 @@ module game_controls(
     input wire start_button,
     input wire player_died,
     input wire respawn_complete,
+    // Pulse from the room controller: it has taken the respawn request
+    input wire respawn_accepted,
     output reg game_start,
     output wire game_active,
     output reg respawn_request,
@@ -15,11 +17,11 @@ module game_controls(
     // ------------------------------------------------
     // GAME STATES
     // ------------------------------------------------
-    localparam START_LOGO   = 3'd0;
+    localparam START_LOGO = 3'd0;
     localparam START_PROMPT = 3'd1;
-    localparam PLAYING      = 3'd2;
+    localparam PLAYING = 3'd2;
     localparam WAIT_RESPAWN = 3'd3;
-    localparam GAME_OVER    = 3'd4;
+    localparam GAME_OVER = 3'd4;
     reg [2:0] state;
     // ------------------------------------------------
     // START SCREEN TIMER
@@ -37,13 +39,13 @@ module game_controls(
     wire button_pressed = button_sync && !button_sync_d;
     always @(posedge clk or negedge rst) begin
         if (!rst) begin
-            button_meta  <= 1'b0;
-            button_sync  <= 1'b0;
+            button_meta <= 1'b0;
+            button_sync <= 1'b0;
             button_sync_d <= 1'b0;
         end
         else begin
-            button_meta   <= start_button;
-            button_sync   <= button_meta;
+            button_meta <= start_button;
+            button_sync <= button_meta;
             button_sync_d <= button_sync;
         end
     end
@@ -64,9 +66,10 @@ module game_controls(
 				new_game_reset <= 1'b0;
         end
         else begin
-            game_start      <= 0;
-            respawn_request <= 0;
-            fire            <= 0;
+            game_start <= 0;
+            if (respawn_accepted)
+                respawn_request <= 0;
+            fire <= 0;
 				new_game_reset <= 1'b0;
             case (state)
                 START_LOGO: begin

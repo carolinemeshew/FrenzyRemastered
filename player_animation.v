@@ -7,31 +7,71 @@ module player_animation(
     output reg [3:0] frame_select
 );
     reg [22:0] animation_counter;
-    reg [1:0]  animation_step;
+    reg [1:0] animation_step;
+    // Hold the shooting pose after the one-cycle fire pulse.
+    reg [22:0] shooting_counter;
+    reg shooting_active;
+    reg shooting_direction;
     always @(posedge CLOCK_50 or negedge reset_n) begin
         if (!reset_n) begin
             animation_counter <= 23'd0;
             animation_step <= 2'd0;
-        end
-        else if (!moving || shooting) begin
-            animation_counter <= 23'd0;
-            animation_step <= 2'd0;
-        end
-        else if (animation_counter == 23'd4999999) begin
-            animation_counter <= 23'd0;
-            animation_step <= animation_step + 2'd1;
+            shooting_counter <= 23'd0;
+            shooting_active <= 1'b0;
+            shooting_direction <= 1'b1;
         end
         else begin
-            animation_counter <= animation_counter + 1'b1;
+            // --------------------------------------------
+            // SHOOTING FRAME TIMER
+            // --------------------------------------------
+            if (shooting && !moving) begin
+                shooting_active <= 1'b1;
+                shooting_counter <= 23'd0;
+                shooting_direction <= facing_right;
+            end
+            else if (shooting_active) begin
+                if (shooting_counter == 23'd4999999) begin
+                    shooting_counter <= 23'd0;
+                    shooting_active <= 1'b0;
+                end
+                else begin
+                    shooting_counter <= shooting_counter + 1'b1;
+                end
+            end
+            else begin
+                shooting_counter <= 23'd0;
+            end
+            // --------------------------------------------
+            // WALKING ANIMATION TIMER
+            // --------------------------------------------
+            if (!moving || shooting_active || shooting) begin
+                animation_counter <= 23'd0;
+                animation_step <= 2'd0;
+            end
+            else if (animation_counter == 23'd4999999) begin
+                animation_counter <= 23'd0;
+                animation_step <= animation_step + 2'd1;
+            end
+            else begin
+                animation_counter <= animation_counter + 1'b1;
+            end
         end
     end
-    // Start -> Middle -> End -> Middle -> repeat.
+    // --------------------------------------------
+    // FRAME SELECTION
+    // --------------------------------------------
     always @(*) begin
-        if (shooting) begin
-            frame_select = facing_right ? 4'd9 : 4'd4;
+        if (shooting_active) begin
+            if (shooting_direction)
+                frame_select = 4'd9;
+            else
+                frame_select = 4'd4;
         end
         else if (!moving) begin
-            frame_select = facing_right ? 4'd5 : 4'd0;
+            if (facing_right)
+                frame_select = 4'd5;
+            else
+                frame_select = 4'd0;
         end
         else if (facing_right) begin
             case (animation_step)
@@ -39,6 +79,7 @@ module player_animation(
                 2'd1: frame_select = 4'd7;
                 2'd2: frame_select = 4'd8;
                 2'd3: frame_select = 4'd7;
+                default: frame_select = 4'd6;
             endcase
         end
         else begin
@@ -47,6 +88,7 @@ module player_animation(
                 2'd1: frame_select = 4'd2;
                 2'd2: frame_select = 4'd3;
                 2'd3: frame_select = 4'd2;
+                default: frame_select = 4'd1;
             endcase
         end
     end

@@ -29,18 +29,6 @@ state.START 0 0 1 1
 state.DATA 0 1 0 1 
 state.STOP 1 0 0 1 
 
-State Machine - |FrenzyRemastered|maze:MAZE|state
-Name state.GENERATE_WALLS state.MAKE_EXIT state.GENERATE_EXIT state.RESERVE_LOCATIONS state.SELECT_SPAWN state.CREATE_BORDER state.CLEAR_GRID state.IDLE state.DONE 
-state.IDLE 0 0 0 0 0 0 0 0 0 
-state.CLEAR_GRID 0 0 0 0 0 0 1 1 0 
-state.CREATE_BORDER 0 0 0 0 0 1 0 1 0 
-state.SELECT_SPAWN 0 0 0 0 1 0 0 1 0 
-state.RESERVE_LOCATIONS 0 0 0 1 0 0 0 1 0 
-state.GENERATE_EXIT 0 0 1 0 0 0 0 1 0 
-state.MAKE_EXIT 0 1 0 0 0 0 0 1 0 
-state.GENERATE_WALLS 1 0 0 0 0 0 0 1 0 
-state.DONE 0 0 0 0 0 0 0 1 1 
-
 State Machine - |FrenzyRemastered|room_state
 Name room_state.RESPAWN_GEN_HIGH room_state.RESPAWN_GEN_LOW room_state.PLAYING room_state.WAIT_GEN_HIGH room_state.WAIT_GEN_LOW room_state.WAIT_START 
 room_state.WAIT_START 0 0 0 0 0 0 
@@ -57,3 +45,15 @@ state.START_PROMPT 0 0 1 1 0
 state.PLAYING 0 1 0 1 0 
 state.WAIT_RESPAWN 1 0 0 1 0 
 state.GAME_OVER 0 0 0 1 1 
+
+State Machine - |FrenzyRemastered|maze:MAZE|state
+Name state.GENERATE_WALLS state.MAKE_EXIT state.GENERATE_EXIT state.RESERVE_LOCATIONS state.SELECT_SPAWN state.CREATE_BORDER state.CLEAR_GRID state.IDLE state.DONE 
+state.IDLE 0 0 0 0 0 0 0 0 0 
+state.CLEAR_GRID 0 0 0 0 0 0 1 1 0 
+state.CREATE_BORDER 0 0 0 0 0 1 0 1 0 
+state.SELECT_SPAWN 0 0 0 0 1 0 0 1 0 
+state.RESERVE_LOCATIONS 0 0 0 1 0 0 0 1 0 
+state.GENERATE_EXIT 0 0 1 0 0 0 0 1 0 
+state.MAKE_EXIT 0 1 0 0 0 0 0 1 0 
+state.GENERATE_WALLS 1 0 0 0 0 0 0 1 0 
+state.DONE 0 0 0 0 0 0 0 1 1 

@@ -74,6 +74,7 @@ module FrenzyRemastered(
 	wire [1:0] screen_state;
 	wire fire;
 	wire player_died;
+	wire player_died_for_controls;
 	wire new_game_reset;
 	wire game_reset_n;
 	assign game_reset_n = KEY[0] && !new_game_reset;
@@ -121,7 +122,7 @@ module FrenzyRemastered(
 	// ------------------------------------------------------------
 	// Laser connections
 	// Shooter 0 = Player
-	// Shooters 1-14 = Enemies
+	// Shooters 1-10 = Enemies
 	// ------------------------------------------------------------
 	wire [127:0] laser_active;
 	wire [127:0] laser_owner;
@@ -144,6 +145,18 @@ module FrenzyRemastered(
 	localparam RESPAWN_GEN_HIGH = 3'd5;
 	reg [2:0] room_state;
 	reg level_up;
+	// Handshake back to game_controls: pulses when a respawn request is taken
+	reg respawn_accepted;
+	// Generation watchdog. Maze generation plus enemy placement takes well under
+	// a millisecond; if a room has not finished after about one second the room
+	// controller asks the maze for a fresh one instead of waiting forever.
+	localparam [25:0] GEN_TIMEOUT = 26'd49999999;
+	reg [25:0] gen_watchdog;
+	// A death is only counted while the room is actually being played. Contact
+	// or laser hits computed from stale positions while a room is regenerating
+	// (or on the clock the player is teleported to the spawn point) must not
+	// cost a life or start a respawn that nothing is listening for.
+	assign player_died_for_controls = player_died && (room_state == PLAYING) && room_movement_enable && !spawn_player;
 	// ------------------------------------------------------------
 	// Room progression and respawning
 	// ------------------------------------------------------------
@@ -153,15 +166,24 @@ module FrenzyRemastered(
 			spawn_player <= 1'b0;
 			room_movement_enable <= 1'b0;
 			respawn_complete <= 1'b0;
+			respawn_accepted <= 1'b0;
 			room_state <= WAIT_START;
 			level_up <= 1'b0;
+			gen_watchdog <= 26'd0;
 		end
 		else begin
 			// Default pulse signals
 			new_room <= 1'b0;
 			spawn_player <= 1'b0;
 			respawn_complete <= 1'b0;
+			respawn_accepted <= 1'b0;
 			level_up <= 1'b0;
+			// Watchdog only runs while a room is being built
+			if (room_state == WAIT_GEN_LOW || room_state == WAIT_GEN_HIGH ||
+			    room_state == RESPAWN_GEN_LOW || room_state == RESPAWN_GEN_HIGH)
+				gen_watchdog <= gen_watchdog + 1'b1;
+			else
+				gen_watchdog <= 26'd0;
 			case (room_state)
 				// -----------------------------------------------
 				// Wait for the Start Game button
@@ -180,12 +202,21 @@ module FrenzyRemastered(
 					room_movement_enable <= 1'b0;
 					if (!generation_complete)
 						room_state <= WAIT_GEN_HIGH;
+					else if (gen_watchdog == GEN_TIMEOUT) begin
+						new_room <= 1'b1;
+						gen_watchdog <= 26'd0;
+					end
 				end
 				WAIT_GEN_HIGH: begin
 					if (generation_complete && enemies_ready) begin
 						spawn_player <= 1'b1;
 						room_movement_enable <= 1'b1;
 						room_state <= PLAYING;
+					end
+					else if (gen_watchdog == GEN_TIMEOUT) begin
+						new_room <= 1'b1;
+						gen_watchdog <= 26'd0;
+						room_state <= WAIT_GEN_LOW;
 					end
 				end
 				// -----------------------------------------------
@@ -199,10 +230,16 @@ module FrenzyRemastered(
 					end
 					else if (respawn_request) begin
 						room_movement_enable <= 1'b0;
+						respawn_accepted <= 1'b1;
 						new_room <= 1'b1;
 						room_state <= RESPAWN_GEN_LOW;
 					end
-					else if (exit_reached) begin
+					// spawn_player is high during the first PLAYING clock. The
+					// player is still at its OLD position on that clock, and
+					// exit_reached is computed from that old position against
+					// the NEW maze, so it can fire on the very first clock and
+					// skip straight into another room. Ignore it for that clock.
+					else if (exit_reached && !spawn_player) begin
 						room_movement_enable <= 1'b0;
 						level_up <= 1'b1;
 						new_room <= 1'b1;
@@ -216,13 +253,22 @@ module FrenzyRemastered(
 					room_movement_enable <= 1'b0;
 					if (!generation_complete)
 						room_state <= RESPAWN_GEN_HIGH;
+					else if (gen_watchdog == GEN_TIMEOUT) begin
+						new_room <= 1'b1;
+						gen_watchdog <= 26'd0;
 					end
+				end
 				RESPAWN_GEN_HIGH: begin
 					if (generation_complete && enemies_ready) begin
 						spawn_player <= 1'b1;
 						room_movement_enable <= 1'b1;
 						respawn_complete <= 1'b1;
 						room_state <= PLAYING;
+					end
+					else if (gen_watchdog == GEN_TIMEOUT) begin
+						new_room <= 1'b1;
+						gen_watchdog <= 26'd0;
+						room_state <= RESPAWN_GEN_LOW;
 					end
 				end
 				default: begin
@@ -335,8 +381,9 @@ module FrenzyRemastered(
 		.clk(CLOCK_50), 
 		.rst(KEY[0]), 
 		.start_button(start_button), 
-		.player_died(player_died), 
+		.player_died(player_died_for_controls), 
 		.respawn_complete(respawn_complete), 
+		.respawn_accepted(respawn_accepted),
 		.game_start(game_start), 
 		.game_active(game_active), 
 		.respawn_request(respawn_request), 
@@ -383,12 +430,12 @@ module FrenzyRemastered(
 		.enemies_ready(enemies_ready)
 	);
 	// ------------------------------------------------------------
-	// Enemy pool: 14 independent enemy instances
+	// Enemy pool: 10 independent enemy instances
 	// Each slot supports robots, skeletons, and tanks
 	// ------------------------------------------------------------
 	genvar enemy_i;
 	generate
-		 for (enemy_i = 0; enemy_i < 14; enemy_i = enemy_i + 1) begin : ENEMY_POOL
+		 for (enemy_i = 0; enemy_i < 10; enemy_i = enemy_i + 1) begin : ENEMY_POOL
 			  localparam [1:0] ROBOT_TYPE = 2'b00;
 			  localparam [1:0] SKELETON_TYPE = 2'b01;
 			  localparam [1:0] TANK_TYPE = 2'b10;
@@ -399,7 +446,6 @@ module FrenzyRemastered(
 			  assign is_robot = (enemy_type[enemy_i * 2 +: 2] == ROBOT_TYPE);
 			  assign is_skeleton = (enemy_type[enemy_i * 2 +: 2] == SKELETON_TYPE);
 			  assign is_tank = (enemy_type[enemy_i * 2 +: 2] == TANK_TYPE);
-
 			  // ---------------------------------------------------
 			  // Individual enemy controller connections
 			  // ----------------------------------------------------
@@ -565,20 +611,20 @@ module FrenzyRemastered(
 		 end
 	endgenerate
 	// ------------------------------------------------------------
-	// Unused enemy slots (14-17)
+	// Unused enemy slots (10-17)
 	// ------------------------------------------------------------
-	assign enemy_x[179:140] = 40'd0;
-	assign enemy_y[179:140] = 40'd0;
-	assign enemy_next_x[179:140] = 40'd0;
-	assign enemy_next_y[179:140] = 40'd0;
-	assign enemy_frame[71:56] = 16'd0;
-	assign enemy_moving[17:14] = 4'd0;
-	assign enemy_facing_right[17:14] = 4'd0;
-	assign enemy_shooting[17:14] = 4'd0;
-	assign enemy_fire[17:14] = 4'd0;
-	assign enemy_shot_x[179:140] = 40'd0;
-	assign enemy_shot_y[179:140] = 40'd0;
-	assign enemy_shot_dir[71:56] = 16'd0;
+	assign enemy_x[179:100] = 80'd0;
+	assign enemy_y[179:100] = 80'd0;
+	assign enemy_next_x[179:100] = 80'd0;
+	assign enemy_next_y[179:100] = 80'd0;
+	assign enemy_frame[71:40] = 32'd0;
+	assign enemy_moving[17:10] = 8'd0;
+	assign enemy_facing_right[17:10] = 8'd0;
+	assign enemy_shooting[17:10] = 8'd0;
+	assign enemy_fire[17:10] = 8'd0;
+	assign enemy_shot_x[179:100] = 80'd0;
+	assign enemy_shot_y[179:100] = 80'd0;
+	assign enemy_shot_dir[71:40] = 32'd0;
 	// ------------------------------------------------------------
 	// Collisions
 	// ------------------------------------------------------------		  
@@ -617,6 +663,8 @@ module FrenzyRemastered(
 	// ------------------------------------------------------------
 	// Player
 	// ------------------------------------------------------------
+	wire player_animation_shooting;
+	assign player_animation_shooting = fire;
 	player PLAYER(
 		.CLOCK_50(CLOCK_50), 
 		.reset_n(game_reset_n), 
@@ -626,6 +674,8 @@ module FrenzyRemastered(
 		.spawn_y(spawn_y), 
 		.player_x_movement_allowed(player_x_movement_allowed), 
 		.player_y_movement_allowed(player_y_movement_allowed),
+		.shooting(player_animation_shooting),
+		.shot_dir(player_shot_direction),
 		.joystick_x_uart(joystick_x_uart), 
 		.joystick_y_uart(joystick_y_uart), 
 		.joystick_valid(joystick_valid), 
@@ -646,7 +696,7 @@ module FrenzyRemastered(
 		.reset_n(game_reset_n), 
 		.moving(moving), 
 		.facing_right(facing_right), 
-		.shooting(1'b0), 
+		.shooting(fire), 
 		.frame_select(player_frame)
 	);
 	laser_manager laser_manager_inst (
@@ -678,10 +728,10 @@ module FrenzyRemastered(
 		.player_y(player_y),
 		.player_frame(player_frame),
 		.player_visible(player_visible),
-		.robot_active(enemy_active),
-		.robot_x(enemy_x),
-		.robot_y(enemy_y),
-		.robot_frame(enemy_frame),
+		.enemy_active(enemy_active),
+		.enemy_x(enemy_x),
+		.enemy_y(enemy_y),
+		.enemy_frame(enemy_frame),
 		.enemy_type(enemy_type),
 		.enemy_width(enemy_width),
 		.enemy_height(enemy_height),

@@ -7,10 +7,10 @@ module maze_renderer(
 	input [9:0] player_y,
 	input [3:0] player_frame,
 	input player_visible,
-	input [17:0] robot_active,
-	input [179:0] robot_x,
-	input [179:0] robot_y,
-	input [71:0] robot_frame,
+	input [17:0] enemy_active,
+	input [179:0] enemy_x,
+	input [179:0] enemy_y,
+	input [71:0] enemy_frame,
 	input [35:0] enemy_type,
    input [143:0] enemy_width,
    input [143:0] enemy_height,
@@ -72,40 +72,35 @@ module maze_renderer(
 		.pixel_addr(sprite_addr), 
 		.sprite_pixel(sprite_pixel)
 	);
-	// ------------------------------------------------------------
+   // ------------------------------------------------------------
    // Enemy sprite selection
    // ------------------------------------------------------------
    reg [4:0] enemy_index;
    reg enemy_in_bounds;
    reg [9:0] selected_enemy_x;
    reg [9:0] selected_enemy_y;
-   reg [7:0] selected_enemy_width;
-   reg [7:0] selected_enemy_height;
    wire [1:0] current_enemy_type;
    wire [3:0] current_enemy_frame;
    assign current_enemy_type = enemy_type[enemy_index * 2 +: 2];
-   assign current_enemy_frame = robot_frame[enemy_index * 4 +: 4];
+   assign current_enemy_frame = enemy_frame[enemy_index * 4 +: 4];
    integer enemy_i;
    always @(*) begin
        enemy_index = 5'd0;
        enemy_in_bounds = 1'b0;
        selected_enemy_x = 10'd0;
        selected_enemy_y = 10'd0;
-       selected_enemy_width = 8'd0;
-       selected_enemy_height = 8'd0;
-       // Check all 18 enemy hitboxes.
-       for (enemy_i = 0; enemy_i < 18; enemy_i = enemy_i + 1) begin
-           if (robot_active[enemy_i] && pixel_x >= robot_x[enemy_i * 10 +: 10] && pixel_x < (robot_x[enemy_i * 10 +: 10] + enemy_width[enemy_i * 8 +: 8]) &&
-               pixel_y >= robot_y[enemy_i * 10 +: 10] && pixel_y < (robot_y[enemy_i * 10 +: 10] + enemy_height[enemy_i * 8 +: 8])) begin
+       // Check all 10 active enemy slots
+       for (enemy_i = 0; enemy_i < 10; enemy_i = enemy_i + 1) begin
+           if (!enemy_in_bounds && enemy_active[enemy_i] && pixel_x >= enemy_x[enemy_i * 10 +: 10] && pixel_x < (enemy_x[enemy_i * 10 +: 10] +
+               enemy_width[enemy_i * 8 +: 8]) && pixel_y >= enemy_y[enemy_i * 10 +: 10] && pixel_y < (enemy_y[enemy_i * 10 +: 10] + enemy_height[enemy_i * 8 +: 8])) begin
                enemy_index = enemy_i;
                enemy_in_bounds = 1'b1;
-               selected_enemy_x = robot_x[enemy_i * 10 +: 10];
-               selected_enemy_y = robot_y[enemy_i * 10 +: 10];
-               selected_enemy_width = enemy_width[enemy_i * 8 +: 8];
-               selected_enemy_height = enemy_height[enemy_i * 8 +: 8];
+               selected_enemy_x = enemy_x[enemy_i * 10 +: 10];
+               selected_enemy_y = enemy_y[enemy_i * 10 +: 10];
            end
        end
    end
+
    wire [9:0] enemy_dx;
    wire [9:0] enemy_dy;
    assign enemy_dx = pixel_x - selected_enemy_x;
@@ -154,17 +149,11 @@ module maze_renderer(
     // Determine whether the current pixel is inside the maze
     // ------------------------------------------------------------
     always @(*) begin
-        if (
-            (pixel_x >= MAZE_START_X) &&
-            (pixel_x < MAZE_START_X + MAZE_W) &&
-            (pixel_y >= MAZE_START_Y) &&
-            (pixel_y < MAZE_START_Y + MAZE_H)
-        )
+        if ((pixel_x >= MAZE_START_X) && (pixel_x < MAZE_START_X + MAZE_W) && (pixel_y >= MAZE_START_Y) && (pixel_y < MAZE_START_Y + MAZE_H))
             in_maze_pixel = 1'b1;
         else
             in_maze_pixel = 1'b0;
     end
-
     // ------------------------------------------------------------
     // Convert pixel coordinates into maze cell coordinates
     // ------------------------------------------------------------
@@ -182,10 +171,8 @@ module maze_renderer(
             local_y = 6'd0;
         end
     end
-
     assign read_row = maze_row;
     assign read_col = maze_col;
-
     // ------------------------------------------------------------
     // Wall line positions
     //
@@ -210,7 +197,7 @@ module maze_renderer(
     // ------------------------------------------------------------
     // Laser pixel detection
     // First 8 shots = player
-    // Next 18 shots = enemies
+    // Next 10 shots = enemies
     // Each laser is 4x4 pixels
     // ------------------------------------------------------------
     integer laser_i;
@@ -281,7 +268,7 @@ module maze_renderer(
                 PLAYER_SPAWN: begin
                     r = 8'd0;
                     g = 8'd0;
-                    b = 8'd255;
+                    b = 8'd0;
                 end
                 default: begin
                     r = 8'd0;

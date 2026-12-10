@@ -30,8 +30,8 @@ module skeleton(
     // Fixed skeleton shooting configuration
     // ------------------------------------------------------------
     localparam [26:0] FIRST_SHOT_DELAY = 27'd100000000; // 2.0 s
-    localparam [26:0] SHOT_COOLDOWN    = 27'd75000000;  // 1.5 s
-    localparam ALLOW_DIAGONAL = 1;
+    localparam [26:0] SHOT_COOLDOWN = 27'd125000000;  // 2.5 s
+    localparam ALLOW_DIAGONAL = 1'b1;
     reg [19:0] move_counter;
     reg [9:0] horizontal_distance;
     reg [9:0] vertical_distance;
@@ -120,10 +120,6 @@ module skeleton(
             else begin
                 move_counter <= move_counter + 1'b1;
             end
-        end
-        else if (movement_enable && !shooting) begin
-            move_counter <= 20'd0;
-            moving <= 1'b0;
         end
         else begin
             move_counter <= 20'd0;

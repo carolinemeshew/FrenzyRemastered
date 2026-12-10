@@ -1,14 +1,14 @@
-Analysis & Synthesis Status : Successful - Wed Dec  9 22:40:03 2026
+Analysis & Synthesis Status : Successful - Thu Dec 10 15:24:27 2026
 Quartus Prime Version : 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 Revision Name : FrenzyRemastered
 Top-level Entity Name : FrenzyRemastered
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 8473
+Total registers : 6947
 Total pins : 55
 Total virtual pins : 0
 Total block memory bits : 1,679,616
-Total DSP Blocks : 86
+Total DSP Blocks : 82
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0
 Total HSSI TX PCSs : 0

@@ -7,6 +7,8 @@ module player(
 	input [9:0] spawn_y,
 	input wire player_x_movement_allowed,
 	input wire player_y_movement_allowed,
+	input wire shooting,
+	input wire [3:0] shot_dir,
 	// UART connections
 	input [9:0] joystick_x_uart,
 	input [9:0] joystick_y_uart,
@@ -121,32 +123,41 @@ module player(
 			moving <= 1'b0;
 			facing_right <= 1'b1;
 		end
-			// Player movement is enabled
-		else if (movement_enable) begin
-			// Animation only runs when movement is possible
-			moving <= (move_left && player_x_movement_allowed) || (move_right && player_x_movement_allowed) || 
-						 (move_up && player_y_movement_allowed) || (move_down && player_y_movement_allowed);
-			// Only accepted horizontal movement changes facing
-			if (move_left && player_x_movement_allowed)
-				facing_right <= 1'b0;
-			else if (move_right && player_x_movement_allowed)
-				facing_right <= 1'b1;
-			// Movement timing
-			if (move_counter == 20'd999999) begin
-				move_counter <= 20'd0;
-				if (player_x_movement_allowed)
-					player_x <= next_x;
-				if (player_y_movement_allowed)
-					player_y <= next_y;
+		else begin
+			// --------------------------------------------
+			// FACING DIRECTION
+			// --------------------------------------------
+			if (shooting) begin
+				if (shot_dir == 4'd1 || shot_dir == 4'd5 || shot_dir == 4'd7)
+					facing_right <= 1'b0;
+				else if (shot_dir == 4'd0 || shot_dir == 4'd4 || shot_dir == 4'd6)
+					facing_right <= 1'b1;
+				end
+				else if (movement_enable && move_left && player_x_movement_allowed)
+					facing_right <= 1'b0;
+				else if (movement_enable && move_right && player_x_movement_allowed)
+					facing_right <= 1'b1;
+				// --------------------------------------------
+				// PLAYER MOVEMENT
+				// --------------------------------------------
+				if (movement_enable) begin
+					moving <= (move_left && player_x_movement_allowed) || (move_right && player_x_movement_allowed) ||
+								 (move_up && player_y_movement_allowed) ||(move_down && player_y_movement_allowed);
+					if (move_counter == 20'd999999) begin
+						move_counter <= 20'd0;
+					if (player_x_movement_allowed)
+						player_x <= next_x;
+					if (player_y_movement_allowed)
+						player_y <= next_y;
+				end
+				else begin
+					move_counter <= move_counter + 1'b1;
+				end
 			end
 			else begin
-				move_counter <= move_counter + 1'b1;
+				move_counter <= 20'd0;
+				moving <= 1'b0;
 			end
-		end
-		// Movement disabled
-		else begin
-			move_counter <= 20'd0;
-			moving <= 1'b0;
 		end
 	end
 endmodule

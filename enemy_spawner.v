@@ -75,20 +75,21 @@ module enemy_spawner(
     reg [1:0] selected_type;
     reg [7:0] selected_width;
     reg [7:0] selected_height;
+
     always @(*) begin
         selected_type = ROBOT;
-        // Levels 1-10: robot count increases on every even level
+        // Levels 1-10: 6 robots
         if (level <= 10) begin
             selected_type = ROBOT;
         end
-        // Levels 11-12: 8 robots and 2 skeletons.
+        // Levels 11-12: 6 robots and 2 skeletons
         else if (level <= 12) begin
-            if (spawned_count < 8)
+            if (spawned_count < 6)
                 selected_type = ROBOT;
             else
                 selected_type = SKELETON;
         end
-        // Levels 13-14: 6 robots, 2 skeletons, 2 tanks.
+        // Levels 13-14: 6 robots, 2 skeletons, 2 tanks
         else if (level <= 14) begin
             if (spawned_count < 6)
                 selected_type = ROBOT;
@@ -97,11 +98,11 @@ module enemy_spawner(
             else
                 selected_type = TANK;
         end
-        // Levels 15-16: 4 robots, 4 skeletons, 2 tanks
+        // Levels 15-16: 4 robots, 3 skeletons, 3 tanks
         else if (level <= 16) begin
             if (spawned_count < 4)
                 selected_type = ROBOT;
-            else if (spawned_count < 8)
+            else if (spawned_count < 7)
                 selected_type = SKELETON;
             else
                 selected_type = TANK;
@@ -123,9 +124,9 @@ module enemy_spawner(
         else if (level == 20) begin
             selected_type = TANK;
         end
-        // Every fifth level beginning at level 55:
-        // 55 = robots, 60 = tanks, 65 = skeletons, then repeat
-        else if ((level >= 55) && (((level - 10'd55) % 10'd5) == 0)) begin
+        // Every fifth level beginning at level 30:
+        // 30 = robots, 35 = skeleton, 40 = tanks, then repeat
+        else if ((level >= 31) && (((level - 10'd55) % 10'd5) == 0)) begin
             case (((level - 10'd55) / 10'd5) % 10'd3)
                 0: selected_type = ROBOT;
                 1: selected_type = TANK;
@@ -147,7 +148,7 @@ module enemy_spawner(
                 end
             endcase
         end
-        // Set the hitbox dimensions for the selected enemy
+        // Set the hitbox dimensions for the selected enemy.
         case (selected_type)
             ROBOT: begin
                 selected_width = ROBOT_WIDTH;
@@ -202,22 +203,26 @@ module enemy_spawner(
     assign candidate_x = MAZE_START_X + (candidate_col * CELL_SIZE) + candidate_offset_x;
     assign candidate_y = MAZE_START_Y + (candidate_row * CELL_SIZE) + candidate_offset_y;
     // ------------------------------------------------
-    // Find the player's protected 4x4 spawn area
-    //
-    // maze spawn_x = cell X + 12
-    // maze spawn_y = cell Y + 6
-    // ------------------------------------------------
-    wire [4:0] player_spawn_col;
+	 // Find the player's protected 6x6 spawn area
+	 //
+	 // maze spawn_x = cell X + 12
+	 // maze spawn_y = cell Y + 6
+	 //
+	 // The protected area extends one cell beyond the
+	 // original 4x4 player spawn area in every direction.
+	 // ------------------------------------------------
+	 wire [4:0] player_spawn_col;
 	 wire [4:0] player_spawn_row;
 	 wire [9:0] player_spawn_col_full;
 	 wire [9:0] player_spawn_row_full;
+
 	 assign player_spawn_col_full = (spawn_x - 10'd116) / CELL_SIZE;
 	 assign player_spawn_row_full = (spawn_y - 10'd30) / CELL_SIZE;
 	 assign player_spawn_col = player_spawn_col_full[4:0];
 	 assign player_spawn_row = player_spawn_row_full[4:0];
-    wire inside_player_spawn_area;
-    assign inside_player_spawn_area = (candidate_col >= player_spawn_col) && (candidate_col < player_spawn_col + 5'd4) && 
-												  (candidate_row >= player_spawn_row) && (candidate_row < player_spawn_row + 5'd4);
+	 wire inside_player_spawn_area;
+	 assign inside_player_spawn_area = (candidate_col >= player_spawn_col - 5'd1) && (candidate_col < player_spawn_col + 5'd5) &&
+												  (candidate_row >= player_spawn_row - 5'd1) && (candidate_row < player_spawn_row + 5'd5);
     // ------------------------------------------------
     // Look up the candidate maze cell
     // ------------------------------------------------
@@ -233,7 +238,7 @@ module enemy_spawner(
     integer j;
     always @(*) begin
         overlaps_existing_enemy = 1'b0;
-        for (j = 0; j < 14; j = j + 1) begin
+        for (j = 0; j < 10; j = j + 1) begin
             if (enemy_active[j]) begin
                 if ((candidate_x < (enemy_x[j * 10 +: 10] + enemy_width[j * 8 +: 8])) && ((candidate_x + selected_width) > enemy_x[j * 10 +: 10]) &&
                     (candidate_y < (enemy_y[j * 10 +: 10] + enemy_height[j * 8 +: 8])) &&((candidate_y + selected_height) > enemy_y[j * 10 +: 10]))
@@ -276,7 +281,7 @@ module enemy_spawner(
             enemy_width <= 144'd0;
             enemy_height <= 144'd0;
             enemies_ready <= 1'b0;
-            for (i = 0; i < 14; i = i + 1) begin
+            for (i = 0; i < 10; i = i + 1) begin
                 enemy_width[i * 8 +: 8] <= ROBOT_WIDTH;
                 enemy_height[i * 8 +: 8] <= ROBOT_HEIGHT;
             end
@@ -285,7 +290,7 @@ module enemy_spawner(
             // Spawn signals are one-clock pulses
             enemy_spawn <= 18'd0;
             // Deactivate defeated enemies
-            for (i = 0; i < 14; i = i + 1) begin
+            for (i = 0; i < 10; i = i + 1) begin
                 if (enemy_defeated[i])
                     enemy_active[i] <= 1'b0;
             end
@@ -305,25 +310,25 @@ module enemy_spawner(
                         state <= PICK_COUNT;
                     end
                     PICK_COUNT: begin
-                        // Levels 1-10: begin with 5 robots and add one robot for every even-numbered level
+                        // Levels 1-10: exactly 6 robots
                         if (level <= 10) begin
-                            target_count <= 5'd5 + (level / 10'd2);
+                            target_count <= 5'd6;
                         end
-                        // Levels 11-20 have fixed enemy counts
+                        // Levels 11-12: 6 robots and 2 skeletons
+                        else if (level <= 12) begin
+                            target_count <= 5'd8;
+                        end
+                        // Levels 13-20: exactly 10 enemies
                         else if (level <= 20) begin
                             target_count <= 5'd10;
                         end
-                        // Levels 21-30: random 8-14 enemies
+                        // Levels 21-30: random 8-10 enemies
                         else if (level <= 30) begin
-                            target_count <= 5'd8 + (lfsr[3:0] % 4'd7);
+                            target_count <= 5'd8 + (lfsr[3:0] % 4'd3);
                         end
-                        // Levels 31-54 and non-special levels after 55: random 10-14 enemies
-                        else if ( (level < 55) || (((level - 10'd55) % 10'd5) != 0)) begin
-									 target_count <= 5'd10 + (lfsr[4:0] % 5'd5);
-                        end
-                        // Special levels: all 14 enemies are one type
+                        // Levels 31 onward: exactly 10 enemies, other than special levels
                         else begin
-                            target_count <= 5'd14;
+                            target_count <= 5'd10;
                         end
                         spawned_count <= 0;
                         slot_index <= 0;
