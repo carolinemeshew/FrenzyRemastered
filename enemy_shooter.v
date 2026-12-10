@@ -33,7 +33,11 @@ module enemy_shooter(
     input wire [9:0] target_x,
     input wire [9:0] target_y,
     // Shooting configuration supplied by the enemy module
-    input wire allow_diagonal,
+	 input wire [7:0] enemy_width,
+    input wire [7:0] enemy_height,
+	 input wire [9:0] detection_range,
+	 input wire allow_diagonal,
+	 input wire fire_allowed,
     input wire [26:0] first_shot_delay,
     input wire [26:0] cooldown,
     output reg fire,        
@@ -46,12 +50,9 @@ module enemy_shooter(
     // ------------------------------------------------------------
     // Fixed enemy and target dimensions
     // ------------------------------------------------------------
-    localparam [7:0] ENEMY_W = 8'd12;
-    localparam [7:0] ENEMY_H = 8'd24;
     localparam [7:0] TARGET_W = 8'd12;
     localparam [7:0] TARGET_H = 8'd24;
     localparam [9:0] ALIGN_TOLERANCE = 10'd4;
-    localparam [9:0] MAX_RANGE = 10'd0;  // 0 = unlimited range
     localparam [26:0] SHOOT_HOLD = 27'd12500000; // 0.25 s
     // ------------------------------------------------------------
     // Centers of the enemy and the target
@@ -60,8 +61,8 @@ module enemy_shooter(
     wire [9:0] enemy_cy;
     wire [9:0] target_cx;
     wire [9:0] target_cy;
-    assign enemy_cx  = enemy_x  + {3'b000, ENEMY_W[7:1]};
-    assign enemy_cy  = enemy_y  + {3'b000, ENEMY_H[7:1]};
+    assign enemy_cx  = enemy_x  + {3'b000, enemy_width[7:1]};
+    assign enemy_cy  = enemy_y  + {3'b000, enemy_height[7:1]};
     assign target_cx = target_x + {3'b000, TARGET_W[7:1]};
     assign target_cy = target_y + {3'b000, TARGET_H[7:1]};
     // ------------------------------------------------------------
@@ -87,16 +88,25 @@ module enemy_shooter(
     wire [9:0] diag_error;
     assign diag_error = (adx > ady) ? (adx - ady) : (ady - adx);
     // ------------------------------------------------------------
-    // Line-up tests
+    // Line-up tests and detection range tests
     // ------------------------------------------------------------
     wire aligned_h;
     wire aligned_v;
     wire aligned_d;
     wire in_range;
+	 wire [19:0] adx_squared;
+    wire [19:0] ady_squared;
+    wire [19:0] range_squared;
+    wire [20:0] distance_squared;
+	 assign adx_squared = adx * adx;
+    assign ady_squared = ady * ady;
+    assign range_squared = detection_range * detection_range;
+    assign distance_squared = {1'b0, adx_squared} + {1'b0, ady_squared};
     assign aligned_h = (ady <= ALIGN_TOLERANCE);
     assign aligned_v = (adx <= ALIGN_TOLERANCE);
     assign aligned_d = (allow_diagonal != 0) && (diag_error <= ALIGN_TOLERANCE);
-    assign in_range  = (MAX_RANGE == 10'd0) || ((adx <= MAX_RANGE) && (ady <= MAX_RANGE));
+    // A detection range of zero means unlimited range.
+    assign in_range = (detection_range == 10'd0) || (distance_squared <= {1'b0, range_squared});
     reg aim_valid;
     reg [3:0] aim_dir;
     always @(*) begin
@@ -145,7 +155,7 @@ module enemy_shooter(
                     WAITING: begin
                         if (timer != 27'd0)
                             timer <= timer - 27'd1;
-                        else if (target_valid && laser_ready && aim_valid && in_range) begin
+                        else if (target_valid && laser_ready && aim_valid && in_range && fire_allowed) begin
                             fire <= 1'b1;
                             // Laser is 4x4, so start it centered on the enemy
                             shot_x <= enemy_cx - 10'd2;
@@ -163,6 +173,10 @@ module enemy_shooter(
                             state <= WAITING;
                             timer <= cooldown;
                         end
+                    end
+						  default: begin
+                        state <= WAITING;
+                        timer <= first_shot_delay;
                     end
                 endcase
             end

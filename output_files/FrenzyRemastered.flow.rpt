@@ -1,5 +1,5 @@
 Flow report for FrenzyRemastered
-Tue Dec  8 17:50:01 2026
+Wed Dec  9 22:45:51 2026
 Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
@@ -41,19 +41,19 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Flow Summary                                                                     ;
 +---------------------------------+------------------------------------------------+
-; Flow Status                     ; Successful - Tue Dec  8 17:49:42 2026          ;
+; Flow Status                     ; Successful - Wed Dec  9 22:45:21 2026          ;
 ; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; FrenzyRemastered                               ;
 ; Top-level Entity Name           ; FrenzyRemastered                               ;
 ; Family                          ; Cyclone V                                      ;
 ; Device                          ; 5CSEMA5F31C6                                   ;
 ; Timing Models                   ; Final                                          ;
-; Logic utilization (in ALMs)     ; 20,319 / 32,070 ( 63 % )                       ;
-; Total registers                 ; 6251                                           ;
+; Logic utilization (in ALMs)     ; 29,835 / 32,070 ( 93 % )                       ;
+; Total registers                 ; 10257                                          ;
 ; Total pins                      ; 55 / 457 ( 12 % )                              ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 1,679,616 / 4,065,280 ( 41 % )                 ;
-; Total DSP Blocks                ; 2 / 87 ( 2 % )                                 ;
+; Total DSP Blocks                ; 86 / 87 ( 99 % )                               ;
 ; Total HSSI RX PCSs              ; 0                                              ;
 ; Total HSSI PMA RX Deserializers ; 0                                              ;
 ; Total HSSI TX PCSs              ; 0                                              ;
@@ -68,7 +68,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/08/2026 17:45:32 ;
+; Start date & time ; 12/09/2026 22:39:02 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; FrenzyRemastered    ;
 +-------------------+---------------------+
@@ -79,7 +79,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name ; Section Id                        ;
 +-------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID               ; 184978422678649.179676993216312        ; --            ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID               ; 184978422678649.179687394210616        ; --            ; --          ; --                                ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_boundary_scan    ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --            ; --          ; eda_board_design_signal_integrity ;
@@ -101,11 +101,11 @@ https://fpgasoftware.intel.com/eula.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:39     ; 3.1                     ; 5267 MB             ; 00:01:13                           ;
-; Fitter               ; 00:03:13     ; 1.4                     ; 7693 MB             ; 00:15:57                           ;
-; Assembler            ; 00:00:10     ; 1.0                     ; 5476 MB             ; 00:00:10                           ;
-; Timing Analyzer      ; 00:00:18     ; 4.2                     ; 5877 MB             ; 00:01:03                           ;
-; Total                ; 00:04:20     ; --                      ; --                  ; 00:18:23                           ;
+; Analysis & Synthesis ; 00:01:00     ; 2.5                     ; 5495 MB             ; 00:01:43                           ;
+; Fitter               ; 00:04:55     ; 1.5                     ; 7951 MB             ; 00:21:48                           ;
+; Assembler            ; 00:00:13     ; 1.0                     ; 5621 MB             ; 00:00:13                           ;
+; Timing Analyzer      ; 00:00:29     ; 4.4                     ; 6172 MB             ; 00:01:51                           ;
+; Total                ; 00:06:37     ; --                      ; --                  ; 00:25:35                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

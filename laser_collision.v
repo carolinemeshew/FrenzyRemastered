@@ -116,8 +116,12 @@ module laser_collision(
        ly = laser_y_pos[scan_index * 10 +: 10];
        lr = lx + 3;
        lb = ly + 3;
-       px = player_x; py = player_y;
-       ex = 0; ey = 0; er = 0; eb = 0;
+       px = player_x; 
+		 py = player_y;
+       ex = 0; 
+		 ey = 0; 
+		 er = 0; 
+		 eb = 0;
        if (maze_ready && laser_active[scan_index]) begin
            // A laser that hits a wall disappears and cannot also
            // damage an entity behind that wall on the same check
@@ -134,7 +138,7 @@ module laser_collision(
                end
                // Player-owned laser can hit enemies, never the player
                else begin
-                   for (i = 0; i < 8; i = i + 1) begin // Temporarily reduced from 18
+                   for (i = 0; i < 18; i = i + 1) begin
                        if (enemy_active[i]) begin
                            ex = enemy_x[i * 10 +: 10];
                            ey = enemy_y[i * 10 +: 10];

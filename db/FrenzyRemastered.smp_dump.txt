@@ -7,131 +7,11 @@ state.SEARCH 0 1 0 1 0
 state.COMMIT 1 0 0 1 0 
 state.DONE 0 0 0 1 1 
 
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[17].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[16].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[15].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[14].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[13].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[12].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[11].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[10].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[9].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[8].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[7].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[6].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[5].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[4].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[3].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[2].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[1].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
-
-State Machine - |FrenzyRemastered|robot:ROBOT_POOL[0].ROBOT_UNIT|direction
-Name direction.ROBOT_UP direction.ROBOT_LEFT direction.ROBOT_DOWN direction.ROBOT_RIGHT 
-direction.ROBOT_RIGHT 0 0 0 0 
-direction.ROBOT_DOWN 0 0 1 1 
-direction.ROBOT_LEFT 0 1 0 1 
-direction.ROBOT_UP 1 0 0 1 
+State Machine - |FrenzyRemastered|enemy_spawner:ENEMY_SPAWNER|pending_type
+Name pending_type.ROBOT pending_type.TANK pending_type.SKELETON 
+pending_type.ROBOT 0 0 0 
+pending_type.SKELETON 1 0 1 
+pending_type.TANK 1 1 0 
 
 State Machine - |FrenzyRemastered|joystick_uart:JOYSTICK|packet_state
 Name packet_state.READ_BUTTON packet_state.READ_Y_LO packet_state.READ_Y_HI packet_state.READ_X_LO packet_state.READ_X_HI packet_state.WAIT_START 
@@ -149,6 +29,18 @@ state.START 0 0 1 1
 state.DATA 0 1 0 1 
 state.STOP 1 0 0 1 
 
+State Machine - |FrenzyRemastered|maze:MAZE|state
+Name state.GENERATE_WALLS state.MAKE_EXIT state.GENERATE_EXIT state.RESERVE_LOCATIONS state.SELECT_SPAWN state.CREATE_BORDER state.CLEAR_GRID state.IDLE state.DONE 
+state.IDLE 0 0 0 0 0 0 0 0 0 
+state.CLEAR_GRID 0 0 0 0 0 0 1 1 0 
+state.CREATE_BORDER 0 0 0 0 0 1 0 1 0 
+state.SELECT_SPAWN 0 0 0 0 1 0 0 1 0 
+state.RESERVE_LOCATIONS 0 0 0 1 0 0 0 1 0 
+state.GENERATE_EXIT 0 0 1 0 0 0 0 1 0 
+state.MAKE_EXIT 0 1 0 0 0 0 0 1 0 
+state.GENERATE_WALLS 1 0 0 0 0 0 0 1 0 
+state.DONE 0 0 0 0 0 0 0 1 1 
+
 State Machine - |FrenzyRemastered|room_state
 Name room_state.RESPAWN_GEN_HIGH room_state.RESPAWN_GEN_LOW room_state.PLAYING room_state.WAIT_GEN_HIGH room_state.WAIT_GEN_LOW room_state.WAIT_START 
 room_state.WAIT_START 0 0 0 0 0 0 
@@ -165,15 +57,3 @@ state.START_PROMPT 0 0 1 1 0
 state.PLAYING 0 1 0 1 0 
 state.WAIT_RESPAWN 1 0 0 1 0 
 state.GAME_OVER 0 0 0 1 1 
-
-State Machine - |FrenzyRemastered|maze:MAZE|state
-Name state.GENERATE_WALLS state.MAKE_EXIT state.GENERATE_EXIT state.RESERVE_LOCATIONS state.SELECT_SPAWN state.CREATE_BORDER state.CLEAR_GRID state.IDLE state.DONE 
-state.IDLE 0 0 0 0 0 0 0 0 0 
-state.CLEAR_GRID 0 0 0 0 0 0 1 1 0 
-state.CREATE_BORDER 0 0 0 0 0 1 0 1 0 
-state.SELECT_SPAWN 0 0 0 0 1 0 0 1 0 
-state.RESERVE_LOCATIONS 0 0 0 1 0 0 0 1 0 
-state.GENERATE_EXIT 0 0 1 0 0 0 0 1 0 
-state.MAKE_EXIT 0 1 0 0 0 0 0 1 0 
-state.GENERATE_WALLS 1 0 0 0 0 0 0 1 0 
-state.DONE 0 0 0 0 0 0 0 1 1 

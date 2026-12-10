@@ -3,131 +3,131 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -38.297
-TNS   : -69237.254
+Slack : -45.731
+TNS   : -149116.453
 
 Type  : Slow 1100mV 85C Model Setup 'vga_controller:VGA|pixel_clk'
-Slack : -8.598
-TNS   : -20256.126
+Slack : -8.842
+TNS   : -21048.896
 
 Type  : Slow 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.301
+Slack : 0.295
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Hold 'vga_controller:VGA|pixel_clk'
-Slack : 0.827
+Slack : 0.746
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Recovery 'CLOCK_50'
-Slack : -5.180
-TNS   : -27490.334
+Slack : -5.177
+TNS   : -48047.372
 
 Type  : Slow 1100mV 85C Model Removal 'CLOCK_50'
-Slack : 2.443
+Slack : 2.436
 TNS   : 0.000
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
 Slack : -2.225
-TNS   : -4122.485
+TNS   : -6681.325
 
 Type  : Slow 1100mV 85C Model Minimum Pulse Width 'vga_controller:VGA|pixel_clk'
 Slack : -2.174
-TNS   : -10473.164
+TNS   : -10482.718
 
 Type  : Slow 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -38.917
-TNS   : -66900.645
+Slack : -45.939
+TNS   : -144708.673
 
 Type  : Slow 1100mV 0C Model Setup 'vga_controller:VGA|pixel_clk'
-Slack : -8.539
-TNS   : -20230.386
+Slack : -8.768
+TNS   : -21019.913
 
 Type  : Slow 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.282
+Slack : 0.276
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Hold 'vga_controller:VGA|pixel_clk'
-Slack : 0.801
+Slack : 0.725
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Recovery 'CLOCK_50'
-Slack : -5.151
-TNS   : -27339.128
+Slack : -5.138
+TNS   : -47701.768
 
 Type  : Slow 1100mV 0C Model Removal 'CLOCK_50'
-Slack : 2.425
+Slack : 2.404
 TNS   : 0.000
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
 Slack : -2.225
-TNS   : -3767.468
+TNS   : -6098.150
 
 Type  : Slow 1100mV 0C Model Minimum Pulse Width 'vga_controller:VGA|pixel_clk'
 Slack : -2.174
-TNS   : -10493.225
+TNS   : -10487.805
 
 Type  : Fast 1100mV 85C Model Setup 'CLOCK_50'
-Slack : -21.729
-TNS   : -42467.271
+Slack : -26.534
+TNS   : -90658.073
 
 Type  : Fast 1100mV 85C Model Setup 'vga_controller:VGA|pixel_clk'
-Slack : -5.044
-TNS   : -11020.480
+Slack : -5.133
+TNS   : -11522.348
 
 Type  : Fast 1100mV 85C Model Hold 'CLOCK_50'
-Slack : 0.176
+Slack : 0.177
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Hold 'vga_controller:VGA|pixel_clk'
-Slack : 0.281
+Slack : 0.331
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Recovery 'CLOCK_50'
-Slack : -2.467
-TNS   : -13101.847
+Slack : -2.466
+TNS   : -22892.540
 
 Type  : Fast 1100mV 85C Model Removal 'CLOCK_50'
-Slack : 1.398
+Slack : 1.390
 TNS   : 0.000
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'vga_controller:VGA|pixel_clk'
 Slack : -2.174
-TNS   : -10411.595
+TNS   : -10422.196
 
 Type  : Fast 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'
 Slack : -1.702
-TNS   : -2705.175
+TNS   : -4357.253
 
 Type  : Fast 1100mV 0C Model Setup 'CLOCK_50'
-Slack : -20.116
-TNS   : -37095.894
+Slack : -24.493
+TNS   : -79901.378
 
 Type  : Fast 1100mV 0C Model Setup 'vga_controller:VGA|pixel_clk'
-Slack : -4.524
-TNS   : -10016.300
+Slack : -4.613
+TNS   : -10449.274
 
 Type  : Fast 1100mV 0C Model Hold 'CLOCK_50'
-Slack : 0.164
+Slack : 0.162
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Hold 'vga_controller:VGA|pixel_clk'
-Slack : 0.386
+Slack : 0.350
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Recovery 'CLOCK_50'
-Slack : -2.404
-TNS   : -12767.152
+Slack : -2.399
+TNS   : -22270.476
 
 Type  : Fast 1100mV 0C Model Removal 'CLOCK_50'
-Slack : 1.340
+Slack : 1.334
 TNS   : 0.000
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'vga_controller:VGA|pixel_clk'
 Slack : -2.174
-TNS   : -10391.789
+TNS   : -10397.412
 
 Type  : Fast 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'
 Slack : -1.702
-TNS   : -3256.464
+TNS   : -5276.497
 
 ------------------------------------------------------------
