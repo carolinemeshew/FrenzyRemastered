@@ -3,22 +3,40 @@ module wall_collision(
 	input wire reset_n,
 	input wire maze_ready,
    input wire [575:0] collision_map,
-
+	// Player movement
 	input wire [9:0] player_x,
 	input wire [9:0] player_y,
    input wire [9:0] player_next_x,
    input wire [9:0] player_next_y,
    output reg player_x_movement_allowed,
 	output reg player_y_movement_allowed,
-
+	// Enemy data
    input wire [17:0] enemy_active,
+	input wire [179:0] enemy_x,
+	input wire [179:0] enemy_y,
    input wire [179:0] enemy_next_x,
    input wire [179:0] enemy_next_y,
    input wire [143:0] enemy_width,
    input wire [143:0] enemy_height,
-   output reg [17:0] enemy_movement_allowed
+	// Robot movement
+   output reg [17:0] robot_movement_allowed,
+	// Skeleton and Tank movement
+	output reg [17:0] enemy_move_left_allowed,
+   output reg [17:0] enemy_move_right_allowed,
+   output reg [17:0] enemy_move_up_allowed,
+   output reg [17:0] enemy_move_down_allowed
 );
 
+   // floor(v / 36) for 0 <= v <= 431 without a divider.
+   // (v * 1821) >> 16 equals v / 36 for every v in 0..511.
+   function [3:0] div36;
+       input [8:0] v;
+       reg [19:0] p;
+       begin
+           p = v * 11'd1821;
+           div36 = p[19:16];
+       end
+   endfunction
    // Returns 1 when the proposed hitbox is blocked
    // enemy_mode = 1 also treats exit cells as blocked
    function box_blocked;
@@ -50,29 +68,25 @@ module wall_collision(
        begin
 			  // Default values for all temporary variables
 			  blocked = 1'b0;
-
 			  left_edge = 0;
 			  right_edge = 0;
 			  top_edge = 0;
 			  bottom_edge = 0;
-
 			  first_col = 0;
 			  last_col = 0;
 			  first_row = 0;
 			  last_row = 0;
-
 			  row_offset = 0;
 			  col_offset = 0;
 			  check_row = 0;
 			  check_col = 0;
-
 			  cell_index = 0;
 			  cell_left = 0;
 			  cell_top = 0;
 			  wall_x = 0;
 			  wall_y = 0;
 			  cell_value = 4'b0000;
-
+			  
 			  left_edge = box_x;
            top_edge = box_y;
            right_edge = box_x + box_w - 1;
@@ -82,10 +96,10 @@ module wall_collision(
                blocked = 1'b1;
            end
            else begin
-               first_col = (left_edge - 104) / 36;
-               last_col  = (right_edge - 104) / 36;
-               first_row = (top_edge - 24) / 36;
-               last_row  = (bottom_edge - 24) / 36;
+               first_col = div36(left_edge - 104);
+               last_col  = div36(right_edge - 104);
+               first_row = div36(top_edge - 24);
+               last_row  = div36(bottom_edge - 24);
                // Supported hitboxes are smaller than one cell, so at most
                // two rows and two columns can be overlapped
                for (row_offset = 0; row_offset < 2; row_offset = row_offset + 1) begin
@@ -122,40 +136,142 @@ module wall_collision(
        end
    endfunction
    // ------------------------------------------------------------
-   // Player: checked every clock (only 2 copies of box_blocked)
+   // Player: checked every clock (only 2 copies of box_blocked).
+   // The results are registered. The player only moves every 1,000,000
+   // clocks, so one clock of latency is invisible, and the long path
+   // player_x -> next_x -> box_blocked now ends in a flip-flop instead of
+   // running on into the player position registers.
    // ------------------------------------------------------------
-	always @(*) begin
-		 player_x_movement_allowed = 1'b0;
-		 player_y_movement_allowed = 1'b0;
-		 if (maze_ready) begin
-			  player_x_movement_allowed = !box_blocked(player_next_x, player_y, 8'd12, 8'd24, 1'b0, collision_map);
-			  player_y_movement_allowed = !box_blocked( player_x, player_next_y, 8'd12, 8'd24, 1'b0, collision_map);
-		 end
-	end
-   // ------------------------------------------------------------
-   // Enemies: time-multiplexed, one enemy per clock.
-   // Robots only move once every 1,000,000 clocks, so refreshing
-   // each robot's answer every 18 clocks is effectively instant,
-   // and only ONE copy of box_blocked is built instead of 18.
-   // ------------------------------------------------------------
-	reg [4:0] enemy_scan;
-	reg enemy_result;
-	always @(*) begin
-		 enemy_result = 1'b0;
-		 if (maze_ready && enemy_active[enemy_scan])
-			  enemy_result = !box_blocked(enemy_next_x[enemy_scan * 10 +: 10], enemy_next_y[enemy_scan * 10 +: 10], enemy_width[enemy_scan * 8 +: 8], enemy_height[enemy_scan * 8 +: 8], 1'b1, collision_map);
-	end
 	always @(posedge clk or negedge reset_n) begin
 		 if (!reset_n) begin
-			  enemy_scan <= 5'd0;
-			  enemy_movement_allowed <= 18'b0;
+			  player_x_movement_allowed <= 1'b0;
+			  player_y_movement_allowed <= 1'b0;
 		 end
 		 else begin
-			  enemy_movement_allowed[enemy_scan] <= enemy_result;
-			  if (enemy_scan == 5'd17)
-				   enemy_scan <= 5'd0;
-			  else
-				   enemy_scan <= enemy_scan + 5'd1;
+			  player_x_movement_allowed <= maze_ready && !box_blocked(player_next_x, player_y, 8'd12, 8'd24, 1'b0, collision_map);
+			  player_y_movement_allowed <= maze_ready && !box_blocked(player_x, player_next_y, 8'd12, 8'd24, 1'b0, collision_map);
 		 end
 	end
+   // ------------------------------------------------------------
+   // Enemies: time-multiplexed, one enemy and one direction per clock.
+   // Robots only move once every 1,000,000 clocks, so refreshing
+   // each enemy's answers every 72 clocks is effectively instant,
+   // and only ONE directional copy of box_blocked is built.
+   //
+   // Two pipeline stages so the enemy select / candidate-position logic
+   // and the box_blocked logic are not chained in a single clock:
+   //   A: pick the enemy + direction, build the candidate boxes (registered)
+   //   B: run box_blocked on the registered boxes and store the answers
+   // ------------------------------------------------------------
+   reg [4:0] enemy_scan;
+   reg [1:0] direction_scan;
+   reg [9:0] sel_x;
+   reg [9:0] sel_y;
+   reg [9:0] candidate_x;
+   reg [9:0] candidate_y;
+   // Create the candidate position for the direction being scanned
+   always @(*) begin
+       sel_x = enemy_x[enemy_scan * 10 +: 10];
+       sel_y = enemy_y[enemy_scan * 10 +: 10];
+       candidate_x = sel_x;
+       candidate_y = sel_y;
+       case (direction_scan)
+           2'b00: candidate_x = sel_x - 10'd2;
+           2'b01: candidate_x = sel_x + 10'd2;
+           2'b10: candidate_y = sel_y - 10'd2;
+           2'b11: candidate_y = sel_y + 10'd2;
+           default: begin
+               candidate_x = sel_x;
+               candidate_y = sel_y;
+           end
+       endcase
+   end
+   // Stage A registers
+   reg a_valid;
+   reg [4:0] a_enemy;
+   reg [1:0] a_dir;
+   reg [9:0] a_next_x;
+   reg [9:0] a_next_y;
+   reg [9:0] a_cand_x;
+   reg [9:0] a_cand_y;
+   reg [7:0] a_w;
+   reg [7:0] a_h;
+   always @(posedge clk or negedge reset_n) begin
+       if (!reset_n) begin
+           enemy_scan <= 5'd0;
+           direction_scan <= 2'b00;
+           a_valid <= 1'b0;
+           a_enemy <= 5'd0;
+           a_dir <= 2'b00;
+           a_next_x <= 10'd0;
+           a_next_y <= 10'd0;
+           a_cand_x <= 10'd0;
+           a_cand_y <= 10'd0;
+           a_w <= 8'd0;
+           a_h <= 8'd0;
+       end
+       else begin
+           a_valid <= maze_ready && enemy_active[enemy_scan];
+           a_enemy <= enemy_scan;
+           a_dir <= direction_scan;
+           a_next_x <= enemy_next_x[enemy_scan * 10 +: 10];
+           a_next_y <= enemy_next_y[enemy_scan * 10 +: 10];
+           a_cand_x <= candidate_x;
+           a_cand_y <= candidate_y;
+           a_w <= enemy_width[enemy_scan * 8 +: 8];
+           a_h <= enemy_height[enemy_scan * 8 +: 8];
+           // Advance to the next direction, then the next enemy
+           if (direction_scan == 2'b11) begin
+               direction_scan <= 2'b00;
+               if (enemy_scan == 5'd17)
+                   enemy_scan <= 5'd0;
+               else
+                   enemy_scan <= enemy_scan + 5'd1;
+           end
+           else begin
+               direction_scan <= direction_scan + 2'd1;
+           end
+       end
+   end
+   // Stage B: existing proposed-position check for robots
+   reg enemy_result;
+   always @(*) begin
+       enemy_result = 1'b0;
+       if (a_valid)
+           enemy_result = !box_blocked(a_next_x, a_next_y, a_w, a_h, 1'b1, collision_map);
+   end
+   // Stage B: check the candidate position for the scanned direction
+   reg directional_result;
+   always @(*) begin
+       directional_result = 1'b0;
+       if (a_valid)
+           directional_result = !box_blocked(a_cand_x, a_cand_y, a_w, a_h, 1'b1, collision_map);
+   end
+   // Store the permissions for each enemy
+   always @(posedge clk or negedge reset_n) begin
+       if (!reset_n) begin
+           robot_movement_allowed <= 18'b0;
+           enemy_move_left_allowed <= 18'b0;
+           enemy_move_right_allowed <= 18'b0;
+           enemy_move_up_allowed <= 18'b0;
+           enemy_move_down_allowed <= 18'b0;
+       end
+       else begin
+           // Preserve the existing proposed-position permission
+           robot_movement_allowed[a_enemy] <= enemy_result;
+           // Store the permission for the selected direction
+           case (a_dir)
+               2'b00: enemy_move_left_allowed[a_enemy] <= directional_result;
+               2'b01: enemy_move_right_allowed[a_enemy] <= directional_result;
+               2'b10: enemy_move_up_allowed[a_enemy] <= directional_result;
+               2'b11: enemy_move_down_allowed[a_enemy] <= directional_result;
+               default: begin
+                   enemy_move_left_allowed[a_enemy] <= 1'b0;
+                   enemy_move_right_allowed[a_enemy] <= 1'b0;
+                   enemy_move_up_allowed[a_enemy] <= 1'b0;
+                   enemy_move_down_allowed[a_enemy] <= 1'b0;
+               end
+           endcase
+       end
+   end
 endmodule

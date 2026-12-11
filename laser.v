@@ -21,6 +21,9 @@ module laser(
 				 LASER_D_R = 4'd6,
 				 LASER_D_L = 4'd7;
 	reg [19:0] move_counter;
+	reg [3:0] laser_direction;
+	
+	//Handles calls to create lasers, move, and deactivate
 	always @(posedge CLOCK_50 or negedge reset_n)
 	begin
 		if(!reset_n) begin
@@ -28,12 +31,14 @@ module laser(
 			laser_y <= 10'd0;
 			move_counter <= 20'd0;
 			active <= 1'b0;
+			laser_direction <= LASER_R;
 		end
 		else if(spawn) begin
 			laser_x <= start_x;
 			laser_y <= start_y;
 			move_counter <= 20'd0;
 			active <= 1'b1;
+			laser_direction <= direction;
 		end
 		else if (active && kill) begin
 			active <= 1'b0;
@@ -43,7 +48,7 @@ module laser(
 		begin
 			if(move_counter == 20'd499999) begin
 				move_counter <= 20'd0;
-				case(direction)
+				case(laser_direction)
 					LASER_R: begin
 						if(laser_x >= 10'd638)
 							active <= 1'b0;

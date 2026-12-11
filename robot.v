@@ -33,7 +33,7 @@ module robot(
 	// ------------------------------------------------------------
 	localparam [26:0] FIRST_SHOT_DELAY = 27'd100000000; // 2.0 s
 	localparam [26:0] SHOT_COOLDOWN    = 27'd75000000;  // 1.5 s
-	localparam ALLOW_DIAGONAL = 1;
+	localparam ALLOW_DIAGONAL = 1'b1;
 	// Direction Definitions
 	localparam ROBOT_UP = 2'b00;
 	localparam ROBOT_DOWN = 2'b01;
@@ -44,10 +44,19 @@ module robot(
 	reg last_horizontal_right;
 	// LFSR Random Direction Generator
 	reg [3:0] random_state;
-	always @ (posedge CLOCK_50 or negedge reset_n) begin
-		if(!reset_n) begin
+	wire [3:0] spawn_seed;
+	assign spawn_seed = spawn_x[3:0] ^ spawn_x[7:4] ^ spawn_y[3:0] ^ spawn_y[7:4];
+	always @(posedge CLOCK_50 or negedge reset_n) begin
+		if (!reset_n) begin
 			// Initial Random Value
 			random_state <= 4'b1011;
+		end
+		else if (spawn_robot) begin
+			// Give each robot a different random starting sequence
+			if (spawn_seed == 4'b0000)
+				random_state <= 4'b1011;
+			else
+				random_state <= spawn_seed;
 		end
 		else begin
 			// Shifts rand by using the bottom 2 digits and XOR to calculate a new set
@@ -55,14 +64,14 @@ module robot(
 		end
 	end
 	// Movement timer (Smooth Movement)
-	reg [19:0] move_counter;
+	reg [20:0] move_counter;
 	always @(posedge CLOCK_50 or negedge reset_n) begin
 		if (!reset_n)
-			move_counter <= 20'd0;
+			move_counter <= 21'd0;
 		else if (!robot_enable || spawn_robot)
-			move_counter <= 20'd0;
-		else if (move_counter == 20'd999999)
-			move_counter <= 20'd0;
+			move_counter <= 21'd0;
+		else if (move_counter == 21'd1333332)
+			move_counter <= 21'd0;
 		else
 			move_counter <= move_counter + 1'b1;
 	end
@@ -83,10 +92,10 @@ module robot(
 			robot_x <= spawn_x;
 			robot_y <= spawn_y;
 			direction <= ROBOT_RIGHT;
-			last_horizontal_right <= 1'b1;
-			direction_counter <= 0;
+			direction <= spawn_seed[1:0];
+			last_horizontal_right <= spawn_seed[0];
 		end
-		else if(robot_enable && !shooting && move_counter == 20'd999999) begin
+		else if(robot_enable && !shooting && move_counter == 21'd1333332) begin
 			if (direction == ROBOT_LEFT)
 				last_horizontal_right <= 1'b0;
 			else if (direction == ROBOT_RIGHT)
@@ -139,8 +148,8 @@ module robot(
 	end
 	assign moving = robot_enable && !shooting && movement_allowed;
 	// ------------------------------------------------------------
-	// Shooting: generic enemy shooter brain
-	// The robot stands still and faces the player while shooting.
+	// Shooting: The robot stands still and faces the player 
+	// while shooting
 	// ------------------------------------------------------------
 	wire aim_right;
 	enemy_shooter SHOOTER (
@@ -154,7 +163,11 @@ module robot(
 		.enemy_y(robot_y),
 		.target_x(player_x),
 		.target_y(player_y),
+		.enemy_width(8'd12),
+		.enemy_height(8'd24),
+		.detection_range(10'd144),
 		.allow_diagonal(ALLOW_DIAGONAL),
+		.fire_allowed(1'b1),
 		.first_shot_delay(FIRST_SHOT_DELAY),
 		.cooldown(SHOT_COOLDOWN),
 		.fire(fire),

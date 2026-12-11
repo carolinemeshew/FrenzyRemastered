@@ -48,103 +48,103 @@ module maze(
 	// ------------------------------------------------------------
 	// Cell types
 	// ------------------------------------------------------------
-	parameter EMPTY        = 4'b0000,
-	WALL_H       = 4'b0001,
-	WALL_V       = 4'b0010,
-	EXIT         = 4'b0011,
-	PLAYER_SPAWN = 4'b0100,
-	WALL_H_MID 	= 4'b1010,
-	WALL_V_MID 	= 4'b1011,
-	WALL_CROSS   = 4'b0101,
-	WALL_H_END   = 4'b0110,
-	WALL_V_END   = 4'b0111,
-	EXIT_H_END   = 4'b1000,
-	EXIT_V_END   = 4'b1001;
+	parameter EMPTY = 4'b0000,
+				 WALL_H = 4'b0001,
+				 WALL_V = 4'b0010,
+				 EXIT = 4'b0011,
+				 PLAYER_SPAWN = 4'b0100,
+				 WALL_H_MID = 4'b1010,
+				 WALL_V_MID = 4'b1011,
+				 WALL_CROSS = 4'b0101,
+				 WALL_H_END = 4'b0110,
+				 WALL_V_END = 4'b0111,
+				 EXIT_H_END = 4'b1000,
+				 EXIT_V_END = 4'b1001;
 	// ------------------------------------------------------------
 	// FSM states
 	// ------------------------------------------------------------
-	parameter IDLE              = 4'd0,
-	CLEAR_GRID        = 4'd1,
-	CREATE_BORDER     = 4'd2,
-	SELECT_SPAWN      = 4'd3,
-	RESERVE_LOCATIONS = 4'd4,
-	GENERATE_EXIT     = 4'd5,
-	MAKE_EXIT         = 4'd6,
-	GENERATE_WALLS    = 4'd7,
-	DONE              = 4'd8;
+	parameter IDLE = 4'd0,
+				 CLEAR_GRID = 4'd1,
+				 CREATE_BORDER = 4'd2,
+				 SELECT_SPAWN = 4'd3,
+				 RESERVE_LOCATIONS = 4'd4,
+				 GENERATE_EXIT = 4'd5,
+				 MAKE_EXIT = 4'd6,
+				 GENERATE_WALLS = 4'd7,
+				 DONE = 4'd8;
 	// ------------------------------------------------------------
 	// Next-state logic
 	// ------------------------------------------------------------
 	always @(*) begin
-	next_state = state;
-	case (state)
-	IDLE: begin
-	if (new_room)
-	next_state = CLEAR_GRID;
-	else
-	next_state = IDLE;
-	end
-	CLEAR_GRID: begin
-	if (gen_row == 5'd11 && gen_col == 5'd11)
-	next_state = CREATE_BORDER;
-	else
-	next_state = CLEAR_GRID;
-	end
-	CREATE_BORDER: begin
-	if (gen_row == 5'd11 && gen_col == 5'd11)
-	next_state = SELECT_SPAWN;
-	else
-	next_state = CREATE_BORDER;
-	end
-	SELECT_SPAWN:
-	next_state = RESERVE_LOCATIONS;
-	RESERVE_LOCATIONS:
-	next_state = GENERATE_EXIT;
-	GENERATE_EXIT: begin
-	if (exit_candidate_valid)
-	next_state = MAKE_EXIT;
-	else
-	next_state = GENERATE_EXIT;
-	end
-	MAKE_EXIT: begin
-	if (exit_count == 3'd4)
-	next_state = GENERATE_WALLS;
-	else
-	next_state = GENERATE_EXIT;
-	end
-	GENERATE_WALLS: begin
-	if (gen_row == 5'd11 && gen_col == 5'd11)
-	next_state = DONE;
-	else
-	next_state = GENERATE_WALLS;
-	end
-	DONE: begin
-	if (new_room)
-	next_state = CLEAR_GRID;
-	else
-	next_state = DONE;
-	end
-	default:
-	next_state = IDLE;
-	endcase
+		next_state = state;
+		case (state)
+			IDLE: begin
+				if (new_room)
+					next_state = CLEAR_GRID;
+				else
+					next_state = IDLE;
+				end
+				CLEAR_GRID: begin
+					if (gen_row == 5'd11 && gen_col == 5'd11)
+						next_state = CREATE_BORDER;
+					else
+						next_state = CLEAR_GRID;
+			end
+			CREATE_BORDER: begin
+				if (gen_row == 5'd11 && gen_col == 5'd11)
+					next_state = SELECT_SPAWN;
+				else
+					next_state = CREATE_BORDER;
+			end
+			SELECT_SPAWN:
+				next_state = RESERVE_LOCATIONS;
+			RESERVE_LOCATIONS:
+				next_state = GENERATE_EXIT;
+			GENERATE_EXIT: begin
+				if (exit_candidate_valid)
+					next_state = MAKE_EXIT;
+				else
+					next_state = GENERATE_EXIT;
+			end
+			MAKE_EXIT: begin
+				if (exit_count == 3'd4)
+					next_state = GENERATE_WALLS;
+				else
+					next_state = GENERATE_EXIT;
+			end
+			GENERATE_WALLS: begin
+				if (gen_row == 5'd11 && gen_col == 5'd11)
+					next_state = DONE;
+				else
+					next_state = GENERATE_WALLS;
+			end
+			DONE: begin
+				if (new_room)
+					next_state = CLEAR_GRID;
+				else
+					next_state = DONE;
+			end
+			default:
+				next_state = IDLE;
+		endcase
 	end
 	// ------------------------------------------------------------
 	// State register
 	// ------------------------------------------------------------
 	always @(posedge clk or negedge rst) begin
-	if (!rst)
-	state <= IDLE;
-	else
-	state <= next_state;
+		if (!rst)
+			state <= IDLE;
+		else
+			state <= next_state;
 	end
 	// ------------------------------------------------------------
 	// LFSR random-number generator
 	// ------------------------------------------------------------
 	initial begin
-	lfsr = 16'd68;
+		lfsr = 16'd68;
 	end
 	always @(posedge clk) begin
-	lfsr <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};
+		lfsr <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};
 	end
 	// ------------------------------------------------------------
 	// Random exit candidate generation
@@ -156,51 +156,43 @@ module maze(
 	// or be immediately adjacent.
 	// -----------------------------------------------------------
 	always @(*) begin
-	candidate_side = lfsr[1:0];
-	candidate_row  = 5'd0;
-	candidate_col  = 5'd0;
-	case (candidate_side)
-	2'b00: begin // Top
-	candidate_row = 5'd0;
-	candidate_col = (lfsr[6:2] % 5'd9) + 5'd1;
-	end 
-	2'b01: begin // Bottom
-	candidate_row = 5'd11;
-	candidate_col = (lfsr[6:2] % 5'd9) + 5'd1;
-	end
-	2'b10: begin // Left
-	candidate_row = (lfsr[6:2] % 5'd9) + 5'd1;
-	candidate_col = 5'd0;
-	end
-	2'b11: begin // Right
-	candidate_row = (lfsr[6:2] % 5'd9) + 5'd1;
-	candidate_col = 5'd11;
-	end
-	endcase
-	exit_candidate_valid = 1'b1;
-	for (exit_check = 0; exit_check < 5;
-	exit_check = exit_check + 1) begin
-	if (exit_check < exit_count) begin
-	if (candidate_side == exit_sides[exit_check]) begin
-	// Top and bottom exits: compare columns.
-	if ((candidate_side == 2'b00 ||
-	candidate_side == 2'b01) &&
-	candidate_row == exit_rows[exit_check] &&
-	((candidate_col == exit_cols[exit_check]) ||
-	(candidate_col == exit_cols[exit_check] + 5'd1) ||
-	(candidate_col + 5'd1 == exit_cols[exit_check])))
-	exit_candidate_valid = 1'b0;
-	// Left and right exits: compare rows.
-	if ((candidate_side == 2'b10 ||
-	candidate_side == 2'b11) &&
-	candidate_col == exit_cols[exit_check] &&
-	((candidate_row == exit_rows[exit_check]) ||
-	(candidate_row == exit_rows[exit_check] + 5'd1) ||
-	(candidate_row + 5'd1 == exit_rows[exit_check])))
-	exit_candidate_valid = 1'b0;
-	end
-	end
-	end
+		candidate_side = lfsr[1:0];
+		candidate_row  = 5'd0;
+		candidate_col  = 5'd0;
+		case (candidate_side)
+			2'b00: begin // Top
+				candidate_row = 5'd0;
+				candidate_col = (lfsr[6:2] % 5'd9) + 5'd1;
+			end 
+			2'b01: begin // Bottom
+				candidate_row = 5'd11;
+				candidate_col = (lfsr[6:2] % 5'd9) + 5'd1;
+			end
+			2'b10: begin // Left
+				candidate_row = (lfsr[6:2] % 5'd9) + 5'd1;
+				candidate_col = 5'd0;
+			end
+			2'b11: begin // Right
+				candidate_row = (lfsr[6:2] % 5'd9) + 5'd1;
+				candidate_col = 5'd11;
+			end
+		endcase
+		exit_candidate_valid = 1'b1;
+		for (exit_check = 0; exit_check < 5;
+			exit_check = exit_check + 1) begin
+			if (exit_check < exit_count) begin
+				if (candidate_side == exit_sides[exit_check]) begin
+				// Top and bottom exits: compare columns.
+					if ((candidate_side == 2'b00 || candidate_side == 2'b01) && candidate_row == exit_rows[exit_check] &&
+						((candidate_col == exit_cols[exit_check]) || (candidate_col == exit_cols[exit_check] + 5'd1) || (candidate_col + 5'd1 == exit_cols[exit_check])))
+						exit_candidate_valid = 1'b0;
+					// Left and right exits: compare rows.
+					if ((candidate_side == 2'b10 || candidate_side == 2'b11) && candidate_col == exit_cols[exit_check] &&
+						((candidate_row == exit_rows[exit_check]) || (candidate_row == exit_rows[exit_check] + 5'd1) || (candidate_row + 5'd1 == exit_rows[exit_check])))
+						exit_candidate_valid = 1'b0;
+				end
+			end
+		end
 	end
 	// ------------------------------------------------------------
 	// Random obstacle-generation logic
@@ -211,49 +203,49 @@ module maze(
 	// obstacle is started at each eligible cell.
 	// ------------------------------------------------------------
 	always @(*) begin
-	current_cell = maze_memory[(gen_row * 12) + gen_col];
-	near_spawn = (gen_row >= spawn_row) && (gen_row <= spawn_row + 5'd3) && (gen_col >= spawn_col) && (gen_col <= spawn_col + 5'd3);
-	wall_h_here = 1'b0;
-	wall_v_here = 1'b0;
-	new_cell = current_cell;
-	if ((gen_row > 5'd1) && (gen_row < 5'd10) && (gen_col > 5'd1) && (gen_col < 5'd10) && !near_spawn && (current_cell == EMPTY)) begin
-	// HORIZONTAL WALL: three cells long
-	if ((gen_col < 5'd9) && (maze_memory[(gen_row * 12) + gen_col + 1] == EMPTY) && (maze_memory[(gen_row * 12) + gen_col + 2] == EMPTY) &&
-	(maze_memory[((gen_row - 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row - 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row - 1) * 12) + gen_col + 2] == EMPTY) &&
-	(maze_memory[((gen_row + 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 2] == EMPTY) &&
-	!((gen_row >= spawn_row) && (gen_row <= spawn_row + 5'd3) && (gen_col + 5'd1 >= spawn_col) && (gen_col + 5'd1 <= spawn_col + 5'd3)) && !((gen_row >= spawn_row) &&
-	(gen_row <= spawn_row + 5'd3) && (gen_col + 5'd2 >= spawn_col) && (gen_col + 5'd2 <= spawn_col + 5'd3)) && (lfsr[3:0] < 4'd5))
-	wall_h_here = 1'b1;
-	// VERTICAL WALL: three cells long
-	if ((gen_row < 5'd9) && (maze_memory[((gen_row + 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col] == EMPTY) &&
-	(maze_memory[(gen_row * 12) + gen_col - 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col - 1] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col - 1] == EMPTY) &&
-	(maze_memory[(gen_row * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col + 1] == EMPTY) &&
-	!((gen_row + 5'd1 >= spawn_row) && (gen_row + 5'd1 <= spawn_row + 5'd3) && (gen_col >= spawn_col) && (gen_col <= spawn_col + 5'd3)) && !((gen_row + 5'd2 >= spawn_row) &&
-	(gen_row + 5'd2 <= spawn_row + 5'd3) && (gen_col >= spawn_col) && gen_col <= spawn_col + 5'd3) && (lfsr[7:4] <= 4'd5))
-	wall_v_here = 1'b1;
-	if (wall_h_here && wall_v_here)
-	new_cell = WALL_CROSS;
-	else if (wall_h_here)
-	new_cell = WALL_H;
-	else if (wall_v_here)
-	new_cell = WALL_V;
-	if (wall_h_here && wall_v_here)
-	new_cell = WALL_CROSS;
-	else if (wall_h_here)
-	new_cell = WALL_H;
-	else if (wall_v_here)
-	new_cell = WALL_V;
-	end
+		current_cell = maze_memory[(gen_row * 12) + gen_col];
+		near_spawn = (gen_row >= spawn_row) && (gen_row <= spawn_row + 5'd3) && (gen_col >= spawn_col) && (gen_col <= spawn_col + 5'd3);
+		wall_h_here = 1'b0;
+		wall_v_here = 1'b0;
+		new_cell = current_cell;
+		if ((gen_row > 5'd1) && (gen_row < 5'd10) && (gen_col > 5'd1) && (gen_col < 5'd10) && !near_spawn && (current_cell == EMPTY)) begin
+			// HORIZONTAL WALL: three cells long
+			if ((gen_col < 5'd9) && (maze_memory[(gen_row * 12) + gen_col + 1] == EMPTY) && (maze_memory[(gen_row * 12) + gen_col + 2] == EMPTY) &&
+				(maze_memory[((gen_row - 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row - 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row - 1) * 12) + gen_col + 2] == EMPTY) &&
+				(maze_memory[((gen_row + 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 2] == EMPTY) &&
+				!((gen_row >= spawn_row) && (gen_row <= spawn_row + 5'd3) && (gen_col + 5'd1 >= spawn_col) && (gen_col + 5'd1 <= spawn_col + 5'd3)) && !((gen_row >= spawn_row) &&
+				(gen_row <= spawn_row + 5'd3) && (gen_col + 5'd2 >= spawn_col) && (gen_col + 5'd2 <= spawn_col + 5'd3)) && (lfsr[3:0] < 4'd5))
+				wall_h_here = 1'b1;
+			// VERTICAL WALL: three cells long
+			if ((gen_row < 5'd9) && (maze_memory[((gen_row + 1) * 12) + gen_col] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col] == EMPTY) &&
+				(maze_memory[(gen_row * 12) + gen_col - 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col - 1] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col - 1] == EMPTY) &&
+				(maze_memory[(gen_row * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 1) * 12) + gen_col + 1] == EMPTY) && (maze_memory[((gen_row + 2) * 12) + gen_col + 1] == EMPTY) &&
+				!((gen_row + 5'd1 >= spawn_row) && (gen_row + 5'd1 <= spawn_row + 5'd3) && (gen_col >= spawn_col) && (gen_col <= spawn_col + 5'd3)) && !((gen_row + 5'd2 >= spawn_row) &&
+				(gen_row + 5'd2 <= spawn_row + 5'd3) && (gen_col >= spawn_col) && gen_col <= spawn_col + 5'd3) && (lfsr[7:4] <= 4'd5))
+				wall_v_here = 1'b1;
+			if (wall_h_here && wall_v_here)
+				new_cell = WALL_CROSS;
+			else if (wall_h_here)
+				new_cell = WALL_H;
+			else if (wall_v_here)
+				new_cell = WALL_V;
+			if (wall_h_here && wall_v_here)
+				new_cell = WALL_CROSS;
+			else if (wall_h_here)
+				new_cell = WALL_H;
+			else if (wall_v_here)
+				new_cell = WALL_V;
+		end
 	end
 	// ------------------------------------------------------------
 	// Main generation process
 	// ------------------------------------------------------------
 	always @(posedge clk or negedge rst) begin
 		if (!rst) begin
-			gen_row    <= 5'd0;
-			gen_col    <= 5'd0;
-			spawn_row  <= 5'd0;
-			spawn_col  <= 5'd0;
+			gen_row <= 5'd0;
+			gen_col <= 5'd0;
+			spawn_row <= 5'd0;
+			spawn_col <= 5'd0;
 			exit_count <= 3'd0;
 		end
 		else begin

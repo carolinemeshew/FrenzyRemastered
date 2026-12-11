@@ -3,13 +3,11 @@ module collision(
     input wire reset_n,
     input wire maze_ready,
     input wire [575:0] collision_map,
-
     // Player current and proposed positions
     input wire [9:0] player_x,
     input wire [9:0] player_y,
     input wire [9:0] player_next_x,
     input wire [9:0] player_next_y,
-
     // Enemy pool
     input wire [17:0] enemy_active,
     input wire [179:0] enemy_x,
@@ -18,16 +16,22 @@ module collision(
     input wire [179:0] enemy_next_y,
     input wire [143:0] enemy_width,
     input wire [143:0] enemy_height,
-
     // Laser pool
     input wire [127:0] laser_active,
     input wire [127:0] laser_owner,
     input wire [1279:0] laser_x_pos,
     input wire [1279:0] laser_y_pos,
-
+	 // Player movement
     output wire player_x_movement_allowed,
     output wire player_y_movement_allowed,
-    output wire [17:0] enemy_movement_allowed,
+	 // Robot movement
+    output wire [17:0] robot_movement_allowed,
+	 // Skeleton and Tank movement
+	 output wire [17:0] enemy_move_left_allowed,
+    output wire [17:0] enemy_move_right_allowed,
+    output wire [17:0] enemy_move_up_allowed,
+    output wire [17:0] enemy_move_down_allowed,
+	 // Gameplay
     output wire exit_reached,
     output reg player_died,
     output wire [17:0] enemy_defeated,
@@ -55,11 +59,17 @@ module collision(
         .player_x_movement_allowed(player_x_movement_allowed),
         .player_y_movement_allowed(player_y_movement_allowed),
         .enemy_active(enemy_active),
+		  .enemy_x(enemy_x),
+        .enemy_y(enemy_y),
         .enemy_next_x(enemy_next_x),
         .enemy_next_y(enemy_next_y),
         .enemy_width(enemy_width),
         .enemy_height(enemy_height),
-        .enemy_movement_allowed(enemy_movement_allowed)
+        .robot_movement_allowed(robot_movement_allowed),
+        .enemy_move_left_allowed(enemy_move_left_allowed),
+        .enemy_move_right_allowed(enemy_move_right_allowed),
+        .enemy_move_up_allowed(enemy_move_up_allowed),
+        .enemy_move_down_allowed(enemy_move_down_allowed)
     );
     // ------------------------------------------------------------
     // Exit collision

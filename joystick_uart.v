@@ -19,6 +19,9 @@ module joystick_uart(
 	localparam READ_Y_LO   = 3'd4;
 	localparam READ_BUTTON = 3'd5;
 	uart_receiver UART(.CLOCK_50(CLOCK_50), .reset_n(reset_n), .uart_rx(uart_rx), .rx_data(rx_data), .rx_valid(rx_valid));
+	
+	//Recieves in data from uart_reciever (from joystick) and turns data into useable
+	//commands for player file
 	always @(posedge CLOCK_50 or negedge reset_n) begin
 		if (!reset_n) begin
 			packet_state <= WAIT_START;

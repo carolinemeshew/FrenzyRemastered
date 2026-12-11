@@ -3,7 +3,7 @@ module laser_manager(
 	input wire reset_n,
 	// Kills every laser (used when a new room is generated)
 	input wire clear_all,
-	// Shooter Information (shooter 0 = player, 1-18 = enemies)
+	// Shooter Information (shooter 0 = player, 1-14 = enemies)
 	input wire [18:0] shooter_fire,
 	input wire [189:0] shooter_start_x,
 	input wire [189:0] shooter_start_y,
@@ -19,7 +19,7 @@ module laser_manager(
 	// Laser configuration
 	// ------------------------------------------------------------
 	localparam PLAYER_LASERS = 8;
-	localparam ENEMY_SHOOTERS = 18;
+	localparam ENEMY_SHOOTERS = 14;
 	// Number of laser slots that really exist. The output buses stay
 	// 128 wide so nothing else has to change; unused slots read as 0.
 	localparam USED_LASERS = PLAYER_LASERS + ENEMY_SHOOTERS;

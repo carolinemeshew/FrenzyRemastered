@@ -1,4 +1,3 @@
-
 module score(
     input clk,
     input rst,
@@ -10,6 +9,7 @@ module score(
     input display_active,
     input wire game_over_display,
     input wire clear_score,
+    output wire [9:0] level,
     output pixel_active,
     output wire [7:0] VGA_R,
     output wire [7:0] VGA_G,
@@ -21,9 +21,14 @@ module score(
     reg [19:0] score_value;
     reg [9:0] level_value;
     reg [34:0] font_bits;
-    // Count the number of enemies defeated this cycle.
+
+    // Expose the current level to the enemy spawner
+    assign level = level_value;
+
+    // Count the number of enemies defeated this cycle
     reg [4:0] enemy_defeated_count;
     integer i;
+
     always @(*) begin
          enemy_defeated_count = 5'd0;
          for (i = 0; i < 18; i = i + 1) begin
@@ -31,27 +36,27 @@ module score(
                  enemy_defeated_count = enemy_defeated_count + 1'b1;
          end
      end
-     // Update score and level.
+     // Update score and level
      always @(posedge clk or negedge rst) begin
-		  if (!rst) begin
-			   score_value <= 20'd0;
-			   level_value <= 10'd1;
-		  end
-		  else if (clear_score) begin
-			   score_value <= 20'd0;
-			   level_value <= 10'd1;
-		  end
-		  else begin
-			   if (enemy_defeated_count != 0) begin
-					 if (score_value + (enemy_defeated_count * 20'd50) <= 20'd999999)
-						  score_value <= score_value + (enemy_defeated_count * 20'd50);
-					 else
-						  score_value <= 20'd999999;
-			   end
-			   if (level_up && level_value < 999)
-					 level_value <= level_value + 1'b1;
-		  end
-	 end
+          if (!rst) begin
+               score_value <= 20'd0;
+               level_value <= 10'd1;
+          end
+          else if (clear_score) begin
+               score_value <= 20'd0;
+               level_value <= 10'd1;
+          end
+          else begin
+               if (enemy_defeated_count != 0) begin
+                     if (score_value + (enemy_defeated_count * 20'd50) <= 20'd999999)
+                          score_value <= score_value + (enemy_defeated_count * 20'd50);
+                     else
+                          score_value <= 20'd999999;
+               end
+               if (level_up && level_value < 999)
+                    level_value <= level_value + 1'b1;
+          end
+     end
     // ------------------------------------------------
     // FONT
     // ------------------------------------------------
@@ -103,10 +108,11 @@ module score(
         font_index = 0;
         font_col = 0;
         // ------------------------------------------------
-        // GAME OVER: CENTERED FINAL SCORE
+        // GAME OVER: CENTERED FINAL SCORE AND LEVEL
         // ------------------------------------------------
         if (game_over_display) begin
-            if (pixel_y >= 250 && pixel_y < 264 &&
+            // FINAL SCORE
+            if (pixel_y >= 230 && pixel_y < 244 &&
                 pixel_x >= 242 && pixel_x < 398) begin
                 char_index = (pixel_x - 242) / 12;
                 case (char_index)
@@ -127,8 +133,32 @@ module score(
                 endcase
                 font_bits = font(character);
                 font_col = ((pixel_x - 242) % 12) / 2;
+
                 if (font_col < 5) begin
-                    font_index = (((pixel_y - 250) / 2) * 5) + font_col;
+                    font_index = (((pixel_y - 230) / 2) * 5) + font_col;
+                    text_pixel = font_bits[34 - font_index];
+                end
+            end
+            // FINAL LEVEL
+            else if (pixel_y >= 270 && pixel_y < 284 && pixel_x >= 242 && pixel_x < 398) begin
+                char_index = (pixel_x - 242) / 12;
+                case (char_index)
+                    0: character = "L";
+                    1: character = "E";
+                    2: character = "V";
+                    3: character = "E";
+                    4: character = "L";
+                    5: character = ":";
+                    6: character = " ";
+                    7: character = "0" + ((level_value / 100) % 10);
+                    8: character = "0" + ((level_value / 10) % 10);
+                    9: character = "0" + (level_value % 10);
+                    default: character = " ";
+                endcase
+                font_bits = font(character);
+                font_col = ((pixel_x - 242) % 12) / 2;
+                if (font_col < 5) begin
+                    font_index = (((pixel_y - 270) / 2) * 5) + font_col;
                     text_pixel = font_bits[34 - font_index];
                 end
             end
@@ -243,4 +273,5 @@ module score(
     assign VGA_R = pixel_active && text_pixel ? 8'hFF : 8'h00;
     assign VGA_G = pixel_active ? 8'hFF : 8'h00;
     assign VGA_B = pixel_active && text_pixel ? 8'hFF : 8'h00;
+
 endmodule
