@@ -34,6 +34,8 @@ module crazy_otto(
 	wire stop_finished;
 	assign stop_finished = (stop_counter == 27'd99999999);
 	
+	//Movement code for Otto: locks onto player coordinates and follows shortest path
+	//ignoring walls
 	always @(*)
 	begin
 		if(player_x >= otto_x)

@@ -22,6 +22,8 @@ module laser(
 				 LASER_D_L = 4'd7;
 	reg [19:0] move_counter;
 	reg [3:0] laser_direction;
+	
+	//Handles calls to create lasers, move, and deactivate
 	always @(posedge CLOCK_50 or negedge reset_n)
 	begin
 		if(!reset_n) begin

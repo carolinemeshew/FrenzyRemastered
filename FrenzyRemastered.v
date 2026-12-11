@@ -288,7 +288,7 @@ module FrenzyRemastered(
 	// Shooter slot 0 belongs to the player.
 	// Direction: 0 = right, 1 = left.
 	// ------------------------------------------------------------
-	// Shooters 1-18 are the enemies (from enemy_shooter inside each enemy).
+	// Shooters 1-10 are the enemies, shooters 11-18 are empty (from enemy_shooter inside each enemy).
 	assign shooter_fire = {enemy_fire, fire};
 	assign shooter_start_x = {enemy_shot_x, (player_x + 10'd6)};
 	assign shooter_start_y = {enemy_shot_y, (player_y + 10'd12)};

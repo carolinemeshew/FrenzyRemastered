@@ -126,8 +126,8 @@ module enemy_spawner(
         end
         // Every fifth level beginning at level 30:
         // 30 = robots, 35 = skeleton, 40 = tanks, then repeat
-        else if ((level >= 31) && (((level - 10'd55) % 10'd5) == 0)) begin
-            case (((level - 10'd55) / 10'd5) % 10'd3)
+        else if ((level >= 30) && (((level - 10'd30) % 10'd5) == 0)) begin
+            case (((level - 10'd30) / 10'd5) % 10'd3)
                 0: selected_type = ROBOT;
                 1: selected_type = TANK;
                 2: selected_type = SKELETON;

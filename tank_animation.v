@@ -8,7 +8,8 @@ module tank_animation(
 );
     reg [22:0] animation_counter;
     reg [1:0] animation_step;
-    // Each animation step lasts 0.1 seconds.
+    //Movement clock to count animation cycles
+	 // Each animation step lasts 0.1 seconds.
     // 50 MHz clock: 5,000,000 cycles.
     always @(posedge CLOCK_50 or negedge reset_n) begin
         if (!reset_n) begin
